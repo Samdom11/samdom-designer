@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patches Designs — SAM DOM DESIGNER</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-55N4PEHS8N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-55N4PEHS8N');
+    </script>
+
+    <!-- Google Fonts: Oswald, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Oswald"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#07090F',
+                        surface: '#0E121D',
+                        surfaceElevated: '#131826',
+                        indigoDeep: '#3E2B6B',
+                        indigoGlow: '#5B3FD9',
+                        indigoSoft: '#8B72FF',
+                        gold: '#D4AF37',
+                        goldLight: '#E6C767',
+                        txtPrimary: '#F5F7FA',
+                        txtSecondary: '#9BA6BC',
+                        txtMuted: '#64708A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== BASE & ATMOSFERA TÁTICA ==================== */
+        :root {
+            --bg-obsidian: #07090F;
+            --surface: #0E121D;
+            --surface-elevated: #131826;
+            --indigo-deep: #3E2B6B;
+            --indigo-glow: #5B3FD9;
+            --indigo-soft: #8B72FF;
+            --gold: #D4AF37;
+            --gold-light: #E6C767;
+        }
+
+        html, body {
+            background-color: var(--bg-obsidian);
+            color: #F5F7FA;
+            overflow-x: hidden;
+        }
+
+        /* Fundo tático aeroespacial com grelha HUD subtil */
+        .tactical-bg {
+            background-color: #07090F;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(62, 43, 107, 0.22) 0%, transparent 44%),
+                radial-gradient(circle at 88% 20%, rgba(91, 63, 217, 0.13) 0%, transparent 40%),
+                radial-gradient(circle at 50% 96%, rgba(212, 175, 55, 0.06) 0%, transparent 42%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+
+        /* ==================== NAVBAR STICKY ==================== */
+        .nav-bar {
+            background: rgba(7, 9, 15, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(139, 114, 255, 0.15);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .nav-bar.is-scrolled {
+            background: rgba(7, 9, 15, 0.95);
+            border-bottom-color: rgba(139, 114, 255, 0.25);
+        }
+
+        .nav-active-underline {
+            background: linear-gradient(90deg, #5B3FD9 0%, #D4AF37 100%);
+        }
+
+        .nav-dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        }
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown.open .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* ==================== HERO EDITORIAL + SELETOR 2 ABAS ==================== */
+        .page-hero-band {
+            background:
+                radial-gradient(ellipse 56% 95% at 15% 50%, rgba(91, 63, 217, 0.18) 0%, transparent 72%),
+                radial-gradient(ellipse 40% 80% at 88% 35%, rgba(212, 175, 55, 0.10) 0%, transparent 66%),
+                linear-gradient(180deg, rgba(14, 18, 29, 0.82) 0%, rgba(7, 9, 15, 0.96) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-accent-line {
+            background: linear-gradient(90deg, #5B3FD9 0%, #8B72FF 48%, #D4AF37 100%);
+        }
+
+        /* Segmented Switcher Militares / Civis */
+        .tab-switcher {
+            background: rgba(7, 9, 15, 0.85);
+            border: 1px solid rgba(139, 114, 255, 0.25);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 28px -12px rgba(0, 0, 0, 0.85);
+        }
+        .tab-btn {
+            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #3E2B6B 0%, #5B3FD9 100%);
+            color: #F5F7FA;
+            border-color: rgba(212, 175, 55, 0.6);
+            box-shadow: 0 6px 20px -6px rgba(91, 63, 217, 0.7);
+        }
+
+        /* ==================== BARRA STICKY DE FILTROS ==================== */
+        .filter-bar {
+            background: rgba(11, 15, 25, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .year-pill {
+            transition: all 0.2s ease;
+        }
+        .year-pill.active {
+            background: linear-gradient(135deg, rgba(62, 43, 107, 0.95) 0%, rgba(91, 63, 217, 0.92) 100%);
+            border-color: rgba(212, 175, 55, 0.55);
+            color: #E6C767;
+            box-shadow: 0 4px 14px -4px rgba(91, 63, 217, 0.55);
+        }
+
+        /* ==================== DIVISOR CRONOLÓGICO ==================== */
+        .year-rule {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(91, 63, 217, 0.65) 0%, rgba(212, 175, 55, 0.45) 38%, rgba(255, 255, 255, 0.04) 100%);
+        }
+
+        /* ==================== CARTÕES GRANDES DE DESIGN (~94%) ==================== */
+        .patch-card {
+            background: #0E121D;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .patch-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.52);
+            box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.9), 0 0 28px -10px rgba(91, 63, 217, 0.4);
+        }
+
+        .patch-card-dragging {
+            opacity: 0.42;
+            transform: scale(0.97);
+        }
+        .patch-card-drag-over {
+            border-color: #E6C767 !important;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.6), 0 24px 48px -18px rgba(0, 0, 0, 0.9) !important;
+        }
+
+        @keyframes highlightPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.8); border-color: #E6C767; }
+            60% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); border-color: #8B72FF; }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .card-highlight-pulse {
+            animation: highlightPulse 1.7s ease-out 2;
+        }
+
+        .patch-stage {
+            background: radial-gradient(circle at 50% 50%, rgba(62, 43, 107, 0.24) 0%, rgba(7, 9, 15, 0.88) 76%);
+        }
+
+        .patch-artwork {
+            width: 94%;
+            height: 94%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.78));
+            transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .patch-card:hover .patch-artwork {
+            transform: scale(1.045);
+        }
+        .patch-artwork > svg,
+        .patch-artwork > img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ==================== FUNDOS DE CONTRASTE NO INSPETOR ==================== */
+        .bg-contrast-obsidian {
+            background-color: #07090F;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(62, 43, 107, 0.28) 0%, rgba(7, 9, 15, 0.96) 76%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+        }
+        .bg-contrast-tactical {
+            background-color: #1F2A1D;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(92, 114, 78, 0.36) 0%, rgba(18, 25, 17, 0.9) 78%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.28) 0px, rgba(0, 0, 0, 0.28) 1px, transparent 1px, transparent 4px);
+        }
+        .bg-contrast-desert {
+            background-color: #8C7756;
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(212, 191, 154, 0.34) 0%, rgba(98, 82, 56, 0.92) 82%),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(-45deg, rgba(60, 46, 26, 0.22) 0px, rgba(60, 46, 26, 0.22) 1px, transparent 1px, transparent 4px);
+        }
+        .bg-contrast-light {
+            background-color: #E4E8F0;
+            background-image: radial-gradient(circle at 50% 45%, #F6F8FC 0%, #CFD6E3 82%);
+        }
+
+        .inspector-patch-wrap {
+            transition: transform 0.18s ease-out;
+            filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.65));
+        }
+
+        .contrast-btn.active {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.28);
+            color: #F5F7FA;
+            background: rgba(62, 43, 107, 0.58);
+        }
+
+        /* Divisória subtil do rodapé */
+        .footer-hairline {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(91, 63, 217, 0.55) 30%, rgba(212, 175, 55, 0.48) 50%, rgba(62, 43, 107, 0.52) 70%, transparent 100%);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #07090F; }
+        ::-webkit-scrollbar-thumb { background: #1F263B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    </style>
+
+    <!-- Gestor do Logo Original (imagens/New_Logo.png) sem imagem inicial de reserva -->
+    <script>
+        const BRAND_LOGO_CANDIDATES = [
+            'imagens/New_Logo.png',
+            'imagens/New_Logo.jpg',
+            'imagens/New_Logo.webp',
+            'imagens/New_Logo.svg'
+        ];
+
+        function isPreviewSandbox() {
+            try {
+                const proto = window.location.protocol;
+                if (proto === 'file:') return false;
+                const origin = window.location.origin;
+                const host = (window.location.hostname || '').toLowerCase();
+                return proto === 'about:' ||
+                    proto === 'blob:' ||
+                    proto === 'data:' ||
+                    origin === 'null' ||
+                    window.location.href === 'about:srcdoc' ||
+                    host.endsWith('usercontent.goog') ||
+                    host.endsWith('googleusercontent.com');
+            } catch (err) {
+                return true;
+            }
+        }
+
+        function handleBrandLogoError(imgEl) {
+            if (!imgEl) return;
+            const nextIdx = (parseInt(imgEl.dataset.try || '0', 10) || 0) + 1;
+            if (nextIdx < BRAND_LOGO_CANDIDATES.length) {
+                imgEl.dataset.try = String(nextIdx);
+                imgEl.src = BRAND_LOGO_CANDIDATES[nextIdx];
+            } else {
+                imgEl.onerror = null;
+                imgEl.remove();
+            }
+        }
+
+        function initBrandLogos() {
+            const slots = document.querySelectorAll('.brand-logo-slot');
+            if (isPreviewSandbox()) {
+                slots.forEach(slot => { slot.innerHTML = ''; });
+                return;
+            }
+            slots.forEach(slot => {
+                slot.innerHTML = `<img src="${BRAND_LOGO_CANDIDATES[0]}" data-try="0" alt="SAM DOM DESIGNER" class="w-full h-full object-contain" onerror="handleBrandLogoError(this)">`;
+            });
+        }
+    </script>
+</head>
+<body class="tactical-bg min-h-screen flex flex-col font-sans text-txtPrimary selection:bg-indigoGlow/35 selection:text-goldLight">
+
+    <!-- ==================== 1. NAVBAR STICKY ==================== -->
+    <header id="main-nav" class="nav-bar fixed top-0 inset-x-0 z-50 h-16">
+        <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+
+            <!-- Esquerda: Logo Original SAM DOM + Marca -->
+            <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+                <div class="brand-logo-slot w-9 h-9 rounded-lg bg-obsidian/90 border border-gold/40 group-hover:border-gold p-0.5 flex items-center justify-center overflow-hidden transition-colors"></div>
+                <span class="font-display font-bold text-lg sm:text-xl tracking-[0.12em] uppercase text-txtPrimary group-hover:text-goldLight transition-colors">
+                    SAM DOM <span class="text-gold">DESIGNER</span>
+                </span>
+            </a>
+
+            <!-- Direita: Links Desktop + Botão Mobile -->
+            <div class="flex items-center gap-2">
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
+                    <a href="index.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors">
+                        Página Inicial
+                    </a>
+
+                    <!-- Dropdown Patches Designs (Ativo + Troca Instantânea Militares / Civis) -->
+                    <div class="nav-dropdown relative">
+                        <button type="button" onclick="toggleNavDropdown(this)" aria-current="page" class="relative px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtPrimary inline-flex items-center gap-1">
+                            <span>Patches Designs</span>
+                            <svg class="w-3.5 h-3.5 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                            <span class="nav-active-underline absolute left-3 right-3 bottom-0.5 h-[2px] rounded-full"></span>
+                        </button>
+                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-48">
+                            <div class="rounded-xl bg-[#0B0F1A] border border-indigoSoft/30 shadow-[0_20px_40px_rgba(0,0,0,0.92)] p-1.5 space-y-0.5">
+                                <a href="#militares" id="nav-dd-militares" onclick="switchTabFromNav(event, 'Militar')" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-goldLight bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                    <span>Militares</span>
+                                    <span id="nav-count-militares" class="font-mono text-[10px] text-goldLight">0</span>
+                                </a>
+                                <a href="#civis" id="nav-dd-civis" onclick="switchTabFromNav(event, 'Civil')" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                    <span>Civis</span>
+                                    <span id="nav-count-civis" class="font-mono text-[10px] text-txtMuted">0</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown Challenge Coins -->
+                    <div class="nav-dropdown relative">
+                        <a href="challenge-coins.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors inline-flex items-center gap-1">
+                            <span>Challenge Coins</span>
+                            <svg class="w-3.5 h-3.5 text-txtMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-48">
+                            <div class="rounded-xl bg-[#0B0F1A] border border-indigoSoft/30 shadow-[0_20px_40px_rgba(0,0,0,0.92)] p-1.5 space-y-0.5">
+                                <a href="challenge-coins.html#designs" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                    <span>Sam Dom Designs</span>
+                                    <span class="text-gold text-[10px]">→</span>
+                                </a>
+                                <a href="challenge-coins.html#colecao" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                    <span>Coleção</span>
+                                    <span class="text-gold text-[10px]">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown Completo: Patches Coleção (Sincronizado automaticamente com dados-colecao.js) -->
+                    <div class="nav-dropdown relative">
+                        <a href="colecao.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors inline-flex items-center gap-1">
+                            <span>Patches Coleção</span>
+                            <svg class="w-3.5 h-3.5 text-txtMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-[590px]">
+                            <div class="rounded-2xl bg-[#0B0F1A] border border-indigoSoft/35 shadow-[0_24px_54px_rgba(0,0,0,0.96)] p-3 space-y-2.5">
+                                <a href="colecao.html" class="w-full px-3 py-2 rounded-xl text-xs font-semibold text-goldLight bg-indigoDeep/45 hover:bg-indigoDeep/70 border border-gold/25 flex items-center justify-between transition-colors">
+                                    <span>Início da Coleção</span>
+                                    <span class="font-mono text-[10px] tracking-wider uppercase">Ver Todas as Forças →</span>
+                                </a>
+                                <div class="grid grid-cols-12 gap-3 pt-1">
+                                    <!-- Coluna Esquerda: FAP -->
+                                    <div class="col-span-5 pr-2 border-r border-white/10 space-y-0.5">
+                                        <a href="colecao.html#af-pt" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.14em] text-gold hover:bg-indigoDeep/35 transition-colors">
+                                            <span id="nav-colecao-fap-title">FAP · 9 Categorias</span>
+                                            <span>→</span>
+                                        </a>
+                                        <div id="nav-colecao-fap" class="space-y-0.5 max-h-[300px] overflow-y-auto pr-0.5">
+                                            <a href="colecao.html#fap-samdom" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Sam Dom Designs</a>
+                                            <a href="colecao.html#fap-unidades" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Unidades</a>
+                                            <a href="colecao.html#fap-esquadras" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Esquadras de Voo</a>
+                                            <a href="colecao.html#fap-aeronaves" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Aeronaves</a>
+                                            <a href="colecao.html#fap-exercicios" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Exercícios</a>
+                                            <a href="colecao.html#fap-missoes" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Missões e Destacamentos</a>
+                                            <a href="colecao.html#fap-cursos" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Cursos</a>
+                                            <a href="colecao.html#fap-aniversarios" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Aniversários e Eventos</a>
+                                            <a href="colecao.html#fap-nao-oficiais" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Não Oficiais</a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Coluna Direita: Forças Aéreas + Outros Ramos -->
+                                    <div class="col-span-7 flex flex-col justify-between space-y-2.5">
+                                        <div>
+                                            <a href="colecao.html" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.14em] text-gold hover:bg-indigoDeep/35 transition-colors mb-0.5">
+                                                <span id="nav-colecao-af-title">Forças Aéreas (15)</span>
+                                                <span>→</span>
+                                            </a>
+                                            <div id="nav-colecao-af" class="grid grid-cols-2 gap-0.5 max-h-[220px] overflow-y-auto pr-0.5">
+                                                <a href="colecao.html#af-pt" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Força Aérea Portuguesa</a>
+                                                <a href="colecao.html#af-us" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">United States Air Force</a>
+                                                <a href="colecao.html#af-it" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Aeronautica Militare</a>
+                                                <a href="colecao.html#af-es" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">El Ejército del Aire</a>
+                                                <a href="colecao.html#af-tr" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Türk Hava Kuvvetleri</a>
+                                                <a href="colecao.html#af-gr" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Πολεμική Αεροπορία</a>
+                                                <a href="colecao.html#af-be" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Armée Belge</a>
+                                                <a href="colecao.html#af-pl" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Wojska Lotnicze</a>
+                                                <a href="colecao.html#af-nl" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Koninklijke Luchtmacht</a>
+                                                <a href="colecao.html#af-ch" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Schweizer Luftwaffe</a>
+                                                <a href="colecao.html#af-uk" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Royal Air Force</a>
+                                                <a href="colecao.html#af-de" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Luftwaffe</a>
+                                                <a href="colecao.html#af-br" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Força Aérea Brasileira</a>
+                                                <a href="colecao.html#af-cz" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Vzdušné síly AČR</a>
+                                                <a href="colecao.html#af-nato" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">NATO</a>
+                                            </div>
+                                        </div>
+                                        <div class="pt-2 border-t border-white/10">
+                                            <span id="nav-colecao-oth-title" class="block px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Outros Ramos / Outros (2)</span>
+                                            <div id="nav-colecao-oth" class="grid grid-cols-2 gap-0.5 max-h-[84px] overflow-y-auto pr-0.5">
+                                                <a href="colecao.html#oth-pt" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Portugal (Outros Ramos)</a>
+                                                <a href="colecao.html#oth-org" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Organizações</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="no-terreno.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors">
+                        No Terreno
+                    </a>
+
+                    <a href="sobre.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors">
+                        Sobre
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button type="button" onclick="toggleMobileNav()" aria-label="Abrir menu" class="lg:hidden p-2 rounded-lg bg-surface/80 border border-white/10 text-txtPrimary hover:border-gold/50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Drawer Mobile -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-indigoSoft/20 px-4 py-3 space-y-1 max-h-[82vh] overflow-y-auto">
+            <a href="index.html" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-txtSecondary hover:text-txtPrimary">Página Inicial</a>
+            <div class="rounded-lg bg-indigoDeep/25 border border-indigoGlow/30 p-2 space-y-1">
+                <span class="block px-1.5 font-mono text-[10px] uppercase tracking-widest text-goldLight">Patches Designs</span>
+                <a href="#militares" id="mob-dd-militares" onclick="switchTabFromNav(event, 'Militar', true)" class="block px-2.5 py-1.5 rounded text-xs font-semibold text-white bg-indigoDeep/60">Militares</a>
+                <a href="#civis" id="mob-dd-civis" onclick="switchTabFromNav(event, 'Civil', true)" class="block px-2.5 py-1.5 rounded text-xs text-txtSecondary hover:text-white">Civis</a>
+            </div>
+            <div class="pl-3 ml-2 border-l border-indigoDeep/70 space-y-1 py-1">
+                <a href="challenge-coins.html" onclick="toggleMobileNav()" class="block px-2 font-mono text-[10px] uppercase tracking-widest text-txtMuted hover:text-txtPrimary">Challenge Coins</a>
+                <a href="challenge-coins.html#designs" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Sam Dom Designs</a>
+                <a href="challenge-coins.html#colecao" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Coleção</a>
+            </div>
+            <!-- Patches Coleção Mobile com Acordeões (Sincronizado com dados-colecao.js) -->
+            <div class="pl-3 ml-2 border-l border-indigoDeep/70 space-y-1 py-1">
+                <a href="colecao.html" onclick="toggleMobileNav()" class="block px-2 font-mono text-[10px] uppercase tracking-widest text-txtMuted hover:text-txtPrimary">Patches Coleção</a>
+                <a href="colecao.html" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-goldLight hover:text-white">Início da Coleção</a>
+
+                <button type="button" onclick="toggleMobileSubmenu('mob-col-fap')" class="w-full text-left px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-white flex items-center justify-between">
+                    <span id="mob-col-fap-title">Força Aérea Portuguesa (9)</span><span class="font-mono text-[10px] text-gold">+</span>
+                </button>
+                <div id="mob-col-fap" class="hidden pl-3 border-l border-white/10 space-y-0.5 py-0.5">
+                    <a href="colecao.html#fap-samdom" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Sam Dom Designs</a>
+                    <a href="colecao.html#fap-unidades" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Unidades</a>
+                    <a href="colecao.html#fap-esquadras" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Esquadras de Voo</a>
+                    <a href="colecao.html#fap-aeronaves" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Aeronaves</a>
+                    <a href="colecao.html#fap-exercicios" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Exercícios</a>
+                    <a href="colecao.html#fap-missoes" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Missões e Destacamentos</a>
+                    <a href="colecao.html#fap-cursos" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Cursos</a>
+                    <a href="colecao.html#fap-aniversarios" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Aniversários e Eventos</a>
+                    <a href="colecao.html#fap-nao-oficiais" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Não Oficiais</a>
+                </div>
+
+                <button type="button" onclick="toggleMobileSubmenu('mob-col-af')" class="w-full text-left px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-white flex items-center justify-between">
+                    <span id="mob-col-af-title">Forças Aéreas (15)</span><span class="font-mono text-[10px] text-gold">+</span>
+                </button>
+                <div id="mob-col-af" class="hidden pl-3 border-l border-white/10 grid grid-cols-1 gap-0.5 py-0.5">
+                    <a href="colecao.html#af-pt" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Força Aérea Portuguesa</a>
+                    <a href="colecao.html#af-us" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">United States Air Force</a>
+                    <a href="colecao.html#af-it" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Aeronautica Militare</a>
+                    <a href="colecao.html#af-es" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">El Ejército del Aire</a>
+                    <a href="colecao.html#af-tr" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Türk Hava Kuvvetleri</a>
+                    <a href="colecao.html#af-gr" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Πολεμική Αεροπορία</a>
+                    <a href="colecao.html#af-be" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Armée Belge</a>
+                    <a href="colecao.html#af-pl" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Wojska Lotnicze</a>
+                    <a href="colecao.html#af-nl" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Koninklijke Luchtmacht</a>
+                    <a href="colecao.html#af-ch" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Schweizer Luftwaffe</a>
+                    <a href="colecao.html#af-uk" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Royal Air Force</a>
+                    <a href="colecao.html#af-de" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Luftwaffe</a>
+                    <a href="colecao.html#af-br" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Força Aérea Brasileira</a>
+                    <a href="colecao.html#af-cz" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Vzdušné síly AČR</a>
+                    <a href="colecao.html#af-nato" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">NATO</a>
+                </div>
+
+                <button type="button" onclick="toggleMobileSubmenu('mob-col-oth')" class="w-full text-left px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-white flex items-center justify-between">
+                    <span id="mob-col-oth-title">Outros Ramos / Outros (2)</span><span class="font-mono text-[10px] text-gold">+</span>
+                </button>
+                <div id="mob-col-oth" class="hidden pl-3 border-l border-white/10 space-y-0.5 py-0.5">
+                    <a href="colecao.html#oth-pt" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Portugal (Outros Ramos)</a>
+                    <a href="colecao.html#oth-org" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Organizações</a>
+                </div>
+            </div>
+            <a href="no-terreno.html" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-txtSecondary hover:text-txtPrimary">No Terreno</a>
+            <a href="sobre.html" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-txtSecondary hover:text-txtPrimary">Sobre</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO COMPACTO + SELETOR DE 2 ABAS ==================== -->
+    <section class="page-hero-band pt-24 pb-7 sm:pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <!-- Esquerda: Título Dinâmico & Descrição -->
+                <div class="flex-1 min-w-0 space-y-2.5">
+                    <div class="inline-flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_#D4AF37]"></span>
+                        <span id="hero-eyebrow" class="font-mono text-[11px] tracking-[0.22em] text-goldLight uppercase">
+                            PORTFÓLIO DE DESIGN VETORIAL
+                        </span>
+                    </div>
+
+                    <div>
+                        <h1 id="hero-heading" class="font-display font-bold text-3xl sm:text-4xl xl:text-[2.75rem] uppercase tracking-wide text-txtPrimary leading-none md:whitespace-nowrap">
+                            PATCHES DESIGNS — <span class="text-goldLight">MILITARES</span>
+                        </h1>
+                        <div class="hero-accent-line h-[3px] w-40 sm:w-52 rounded-full mt-2.5"></div>
+                    </div>
+
+                    <p id="hero-subtitle" class="text-sm sm:text-[15px] text-txtSecondary leading-relaxed pt-0.5 max-w-2xl">
+                        Arquivo cronológico de heráldica militar, esquadras e missões em desenho vetorial de precisão.
+                    </p>
+                </div>
+
+                <!-- Direita: Seletor Segmentado 2 Abas (Militares | Civis) -->
+                <div class="flex flex-col sm:items-end gap-3 shrink-0">
+                    <div class="tab-switcher inline-flex p-1.5 rounded-2xl gap-1.5 self-start sm:self-end" role="tablist" aria-label="Separar Designs Militares e Civis">
+                        <button type="button" id="tab-btn-militar" role="tab" aria-selected="true" onclick="switchTab('Militar')" class="tab-btn active px-5 py-2.5 rounded-xl border border-transparent text-xs sm:text-sm font-display font-semibold uppercase tracking-[0.12em] inline-flex items-center gap-2.5">
+                            <span>Militares</span>
+                            <span id="tab-count-militar" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-obsidian/55 text-goldLight border border-gold/30">0</span>
+                        </button>
+                        <button type="button" id="tab-btn-civil" role="tab" aria-selected="false" onclick="switchTab('Civil')" class="tab-btn px-5 py-2.5 rounded-xl border border-transparent text-xs sm:text-sm font-display font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary inline-flex items-center gap-2.5">
+                            <span>Civis</span>
+                            <span id="tab-count-civil" class="font-mono text-[11px] px-2 py-0.5 rounded-md bg-surfaceElevated text-txtSecondary border border-white/10">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Contadores Dinâmicos Exclusivos da Aba Ativa -->
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[11px] uppercase tracking-[0.14em]">
+                        <span class="px-3 py-1.5 rounded-lg bg-surface/90 border border-indigoSoft/25 text-txtPrimary inline-flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                            <strong id="stat-total" class="text-goldLight">0</strong>
+                            <span id="stat-total-label">Designs</span>
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-surface/90 border border-white/10 text-txtSecondary inline-flex items-center gap-1.5">
+                            <strong id="stat-years" class="text-txtPrimary">0</strong>
+                            <span>Anos</span>
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-surface/90 border border-white/10 text-txtSecondary inline-flex items-center gap-1.5">
+                            <strong id="stat-groups" class="text-txtPrimary">0</strong>
+                            <span id="stat-groups-label">Unidades</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. BARRA STICKY DE FILTROS & GESTÃO ==================== -->
+    <section class="filter-bar sticky top-16 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+
+            <!-- Linha 1: Pills Dinâmicos de Anos + Controlos -->
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+
+                <!-- Pills de Anos -->
+                <div id="year-pills-container" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por ano">
+                    <!-- Preenchido dinamicamente -->
+                </div>
+
+                <!-- Unidade/Entidade, Pesquisa, Densidade e Gerir Catálogo -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="group-filter" onchange="setGroupFilter(this.value)" aria-label="Filtrar por unidade ou entidade" class="px-3 py-1.5 rounded-lg bg-obsidian/90 border border-white/15 text-xs font-mono text-txtPrimary hover:border-indigoSoft/50 focus:outline-none focus:border-gold/70 cursor-pointer">
+                        <option value="todos">Todas as Unidades</option>
+                    </select>
+
+                    <!-- Pesquisa -->
+                    <div class="relative flex-1 sm:flex-initial min-w-[200px] sm:min-w-[225px]">
+                        <svg class="w-3.5 h-3.5 text-txtMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+                        </svg>
+                        <input id="gallery-search" type="search" oninput="setSearch(this.value)" placeholder="Pesquisar título, destino, unidade..." class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-obsidian/90 border border-white/15 text-xs text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold/70 transition-colors">
+                    </div>
+
+                    <!-- Densidade (3 Col / 4 Col) -->
+                    <div class="hidden lg:flex items-center bg-obsidian/85 border border-white/15 rounded-lg p-0.5" title="Densidade da grelha">
+                        <button type="button" id="btn-cols-3" onclick="setColumns(3)" class="px-2.5 py-1 rounded-md font-mono text-[10px] bg-indigoDeep/80 text-goldLight transition-colors">3 Col</button>
+                        <button type="button" id="btn-cols-4" onclick="setColumns(4)" class="px-2.5 py-1 rounded-md font-mono text-[10px] text-txtMuted hover:text-txtPrimary transition-colors">4 Col</button>
+                    </div>
+
+                    <!-- Toggle Gerir Catálogo -->
+                    <button type="button" id="btn-manage-mode" onclick="toggleManageMode()" class="px-3 py-1.5 rounded-lg border border-white/15 bg-surface/85 hover:border-gold/55 text-[11px] font-mono text-txtSecondary hover:text-goldLight inline-flex items-center gap-2 transition-all">
+                        <span id="manage-dot" class="w-1.5 h-1.5 rounded-full bg-txtMuted"></span>
+                        <span>Gerir Catálogo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Linha 2 (Oculta por defeito): Barra de Gestão -->
+            <div id="manage-toolbar" class="hidden pt-2.5 border-t border-indigoSoft/20 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openDesignModal()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/60 text-xs font-semibold text-white inline-flex items-center gap-1.5 shadow-md transition-all">
+                            <span class="text-goldLight font-bold text-sm leading-none">+</span>
+                            <span>Adicionar Design</span>
+                        </button>
+
+                        <button type="button" onclick="downloadSharedDesignsJs()" title="Grava todos os designs e imagens num ficheiro dados-designs.js na pasta do site (sem limite de espaço)" class="px-3 py-1.5 rounded-lg bg-indigoDeep/55 hover:bg-indigoGlow/80 border border-gold/55 font-mono text-[11px] text-goldLight transition-colors">
+                            Guardar dados-designs.js
+                        </button>
+
+                        <button type="button" onclick="optimizeAllStoredImages()" title="Comprime as imagens já guardadas para libertar ~50% de espaço no navegador sem perder nitidez" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-indigoSoft/40 hover:border-gold/60 font-mono text-[11px] text-indigoSoft hover:text-goldLight transition-colors">
+                            Otimizar Espaço
+                        </button>
+
+                        <button type="button" onclick="exportCatalogJson()" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-white/15 hover:border-indigoSoft/50 font-mono text-[11px] text-txtSecondary hover:text-txtPrimary transition-colors">
+                            Exportar JSON
+                        </button>
+
+                        <label class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-white/15 hover:border-indigoSoft/50 font-mono text-[11px] text-txtSecondary hover:text-txtPrimary cursor-pointer transition-colors">
+                            Importar JSON
+                            <input type="file" accept=".json,application/json" class="hidden" onchange="importCatalogJson(event)">
+                        </label>
+
+                        <button type="button" onclick="copyJsArrayCode()" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-gold/35 hover:border-gold/75 font-mono text-[11px] text-goldLight transition-colors">
+                            Copiar Código JS
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span id="storage-status-badge" class="font-mono text-[10px] text-txtMuted uppercase tracking-wider">
+                            Guardado localmente
+                        </span>
+                        <button type="button" onclick="askResetDefault()" class="px-3 py-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/50 border border-red-500/30 hover:border-red-400/60 font-mono text-[11px] text-red-300 transition-colors">
+                            Limpar Catálogo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alerta Persistente (apenas aparece se o limite do browser for excedido) -->
+                <div id="storage-warning-banner" class="hidden rounded-xl bg-amber-950/60 border border-amber-400/50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span id="storage-warning-text" class="text-amber-200">
+                        Limite de espaço do navegador atingido. Clica em "Otimizar Agora" ou "Guardar Ficheiro .js" para não perderes alterações.
+                    </span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="optimizeAllStoredImages()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-300/50 font-mono text-[10px] uppercase tracking-wider text-amber-100">
+                            Otimizar Agora
+                        </button>
+                        <button type="button" onclick="downloadSharedDesignsJs()" class="px-2.5 py-1 rounded-lg bg-indigoDeep hover:bg-indigoGlow border border-gold/60 font-mono text-[10px] uppercase tracking-wider text-goldLight">
+                            Guardar Ficheiro .js
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. GALERIA CRONOLÓGICA POR ANO ==================== -->
+    <main class="flex-1 py-10 sm:py-12">
+        <div id="gallery-container" class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+            <!-- Renderizado dinamicamente -->
+        </div>
+
+        <!-- Estado vazio -->
+        <div id="empty-state" class="hidden max-w-xl mx-auto px-4 py-16 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-surface border border-white/10 flex items-center justify-center text-gold">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                </svg>
+            </div>
+            <h2 id="empty-state-title" class="font-display font-bold text-2xl uppercase tracking-wider text-txtPrimary">Sem designs adicionados</h2>
+            <p id="empty-state-desc" class="text-sm text-txtSecondary">Esta secção está limpa e pronta para adicionares os teus patches manualmente.</p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <button type="button" id="empty-state-add-btn" onclick="openDesignModal()" class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/55 text-xs font-mono uppercase tracking-wider text-white transition-all">
+                    + Adicionar Primeiro Design
+                </button>
+                <button type="button" id="empty-state-clear-btn" onclick="resetCurrentTabFilters()" class="hidden px-5 py-2.5 rounded-xl bg-indigoDeep hover:bg-indigoGlow border border-gold/40 text-xs font-mono uppercase tracking-wider text-txtPrimary transition-colors">
+                    Limpar Filtros
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== 5. RODAPÉ ESTRUTURADO EM 3 COLUNAS ==================== -->
+    <footer class="bg-[#05070C] mt-auto">
+        <div class="footer-hairline w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+
+                <!-- Coluna 1: Marca & Subtítulo -->
+                <div class="space-y-3">
+                    <a href="index.html" class="inline-flex items-center gap-2.5 group focus:outline-none">
+                        <div class="brand-logo-slot w-9 h-9 rounded-lg bg-obsidian/90 border border-gold/40 group-hover:border-gold p-0.5 flex items-center justify-center overflow-hidden transition-colors"></div>
+                        <span class="font-display font-bold text-lg tracking-[0.12em] uppercase text-white group-hover:text-goldLight transition-colors">
+                            SAM DOM DESIGNER
+                        </span>
+                    </a>
+                    <p class="text-sm text-txtSecondary">
+                        Heráldica Militar, Patches &amp; Challenge Coins
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Navegação em 2 subcolunas -->
+                <div>
+                    <h3 class="font-mono text-[11px] tracking-[0.2em] text-txtMuted uppercase mb-4">
+                        NAVEGAÇÃO
+                    </h3>
+                    <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+                        <a href="index.html" class="text-slate-300 hover:text-white transition-colors">Página Inicial</a>
+                        <a href="patches-designs.html" class="text-goldLight font-medium transition-colors">Patches Designs</a>
+                        <a href="challenge-coins.html" class="text-slate-300 hover:text-white transition-colors">Challenge Coins</a>
+                        <a href="colecao.html" class="text-slate-300 hover:text-white transition-colors">Patches Coleção</a>
+                        <a href="no-terreno.html" class="text-slate-300 hover:text-white transition-colors">No Terreno</a>
+                        <a href="sobre.html" class="text-slate-300 hover:text-white transition-colors">Sobre</a>
+                    </div>
+                </div>
+
+                <!-- Coluna 3: Redes Sociais & Contacto -->
+                <div class="md:text-right">
+                    <h3 class="font-mono text-[11px] tracking-[0.2em] text-txtMuted uppercase mb-4">
+                        REDES SOCIAIS &amp; CONTACTO
+                    </h3>
+                    <div class="flex items-center md:justify-end gap-2.5">
+                        <a id="footer-instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.02] hover:border-indigoSoft hover:text-white flex items-center justify-center text-slate-300 transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                            </svg>
+                        </a>
+                        <a id="footer-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.02] hover:border-indigoSoft hover:text-white flex items-center justify-center text-slate-300 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.46 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.61V19.5H20.44V13.02Z"/>
+                            </svg>
+                        </a>
+                        <a id="footer-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.02] hover:border-indigoSoft hover:text-white flex items-center justify-center text-slate-300 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.17 2.1 15.94 2 14.64 2C11.93 2 10 3.66 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <a href="sobre.html" class="mt-4 inline-block font-mono text-[11px] tracking-[0.18em] text-gold hover:text-goldLight uppercase transition-colors">
+                        CONHECER O AUTOR &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Barra Inferior -->
+            <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] font-mono text-txtMuted">
+                <p>&copy; 2026 Sam Dom Design. Todos os direitos reservados.</p>
+                <p class="tracking-[0.18em] uppercase">PT-PT // HERÁLDICA &amp; AVIAÇÃO</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 6. MODAL INSPETOR LIGHTBOX ==================== -->
+    <div id="inspector-modal" class="hidden fixed inset-0 z-[80] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+        <div class="relative w-full max-w-6xl max-h-[92vh] bg-surface border border-indigoSoft/25 rounded-2xl shadow-[0_30px_80px_rgba(0,0,0,0.92)] overflow-hidden flex flex-col lg:flex-row">
+
+            <!-- Fechar -->
+            <button type="button" onclick="closeInspector()" aria-label="Fechar inspetor" class="absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-lg bg-obsidian/85 hover:bg-indigoDeep border border-white/15 hover:border-gold/55 text-txtSecondary hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Esquerda: Visualizador + 4 Fundos de Contraste -->
+            <div class="lg:w-[60%] flex flex-col border-b lg:border-b-0 lg:border-r border-white/10">
+                <div id="inspector-stage" class="bg-contrast-obsidian relative flex-1 min-h-[300px] sm:min-h-[440px] flex items-center justify-center p-6 sm:p-10 overflow-hidden select-none cursor-zoom-in" onclick="toggleInspectorZoom()">
+                    <span id="zoom-badge" class="pointer-events-none absolute top-3.5 left-3.5 z-20 px-3 py-1.5 rounded-lg bg-obsidian/85 border border-white/15 font-mono text-[11px] text-txtSecondary">
+                        Zoom: 1.0x (Clicar para ampliar)
+                    </span>
+
+                    <button type="button" onclick="event.stopPropagation(); navigateInspector(-1)" aria-label="Anterior" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-obsidian/80 hover:bg-indigoDeep border border-white/15 hover:border-gold/50 text-txtPrimary flex items-center justify-center transition-colors">
+                        &lsaquo;
+                    </button>
+                    <button type="button" onclick="event.stopPropagation(); navigateInspector(1)" aria-label="Seguinte" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-obsidian/80 hover:bg-indigoDeep border border-white/15 hover:border-gold/50 text-txtPrimary flex items-center justify-center transition-colors">
+                        &rsaquo;
+                    </button>
+
+                    <div id="inspector-patch-target" class="inspector-patch-wrap w-[260px] h-[260px] sm:w-[390px] sm:h-[390px] flex items-center justify-center">
+                        <!-- Injetado via JS -->
+                    </div>
+                </div>
+
+                <!-- Seletores de Contraste -->
+                <div class="bg-obsidian/95 px-4 py-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-txtMuted">
+                        Contraste de Fundo
+                    </span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-contrast="bg-contrast-obsidian" onclick="setInspectorContrast('bg-contrast-obsidian', this)" class="contrast-btn active px-2.5 py-1.5 rounded-lg border border-white/15 bg-surface/80 text-[11px] font-medium text-txtSecondary inline-flex items-center gap-1.5 transition-all">
+                            <span class="w-3 h-3 rounded-full bg-[#07090F] border border-indigoSoft/60"></span>
+                            <span>Obsidiana</span>
+                        </button>
+                        <button type="button" data-contrast="bg-contrast-tactical" onclick="setInspectorContrast('bg-contrast-tactical', this)" class="contrast-btn px-2.5 py-1.5 rounded-lg border border-white/15 bg-surface/80 text-[11px] font-medium text-txtSecondary inline-flex items-center gap-1.5 transition-all">
+                            <span class="w-3 h-3 rounded-full bg-[#2C3A28] border border-white/25"></span>
+                            <span>Verde Tático</span>
+                        </button>
+                        <button type="button" data-contrast="bg-contrast-desert" onclick="setInspectorContrast('bg-contrast-desert', this)" class="contrast-btn px-2.5 py-1.5 rounded-lg border border-white/15 bg-surface/80 text-[11px] font-medium text-txtSecondary inline-flex items-center gap-1.5 transition-all">
+                            <span class="w-3 h-3 rounded-full bg-[#A8916A] border border-white/25"></span>
+                            <span>Deserto</span>
+                        </button>
+                        <button type="button" data-contrast="bg-contrast-light" onclick="setInspectorContrast('bg-contrast-light', this)" class="contrast-btn px-2.5 py-1.5 rounded-lg border border-white/15 bg-surface/80 text-[11px] font-medium text-txtSecondary inline-flex items-center gap-1.5 transition-all">
+                            <span class="w-3 h-3 rounded-full bg-[#E5E9F0] border border-black/30"></span>
+                            <span>Estúdio Claro</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Direita: Ficha do Design Vetorial -->
+            <div class="lg:w-[40%] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto max-h-[46vh] lg:max-h-[92vh] space-y-6">
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center gap-2 pr-10">
+                        <span id="inspector-group" class="px-2.5 py-1 rounded-md bg-indigoDeep/80 border border-gold/45 font-mono text-[11px] font-semibold tracking-wider text-goldLight uppercase">BA5</span>
+                        <span id="inspector-year" class="px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/15 font-mono text-[11px] text-txtPrimary">2026</span>
+                        <span id="inspector-type" class="px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/10 font-mono text-[11px] uppercase tracking-wider text-txtSecondary">Militar</span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <h2 id="inspector-title" class="font-display font-bold text-3xl uppercase tracking-[0.04em] text-txtPrimary leading-tight"></h2>
+                        <p id="inspector-subtitle" class="text-sm text-indigoSoft font-medium"></p>
+                    </div>
+
+                    <div class="rounded-xl bg-obsidian/70 border border-white/10 p-4">
+                        <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-xs">
+                            <div>
+                                <dt id="meta-group-label" class="text-txtMuted font-mono text-[10px] uppercase tracking-wider">Unidade</dt>
+                                <dd id="meta-group" class="text-goldLight font-mono font-semibold mt-0.5"></dd>
+                            </div>
+                            <div>
+                                <dt class="text-txtMuted font-mono text-[10px] uppercase tracking-wider">Ano</dt>
+                                <dd id="meta-year" class="text-txtPrimary font-mono font-medium mt-0.5"></dd>
+                            </div>
+                            <div>
+                                <dt class="text-txtMuted font-mono text-[10px] uppercase tracking-wider">Secção</dt>
+                                <dd id="meta-type" class="text-txtPrimary font-medium mt-0.5"></dd>
+                            </div>
+                            <div>
+                                <dt class="text-txtMuted font-mono text-[10px] uppercase tracking-wider">Destino</dt>
+                                <dd id="meta-purpose" class="text-txtPrimary font-medium mt-0.5"></dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <h3 class="font-mono text-[10px] uppercase tracking-[0.2em] text-txtMuted">Descrição &amp; Contexto</h3>
+                        <p id="inspector-notes" class="text-sm text-txtSecondary leading-relaxed"></p>
+                    </div>
+
+                    <!-- Variante Relacionada -->
+                    <div id="inspector-variant-box" class="hidden">
+                        <button type="button" id="inspector-variant-btn" class="w-full px-4 py-2.5 rounded-xl bg-indigoDeep/45 hover:bg-indigoDeep/75 border border-indigoSoft/40 hover:border-gold/60 text-xs font-mono text-goldLight flex items-center justify-between transition-all">
+                            <span id="inspector-variant-label">Ver Variante</span>
+                            <span>⇄</span>
+                        </button>
+                    </div>
+
+                    <!-- Ações Rápidas quando Gerir Catálogo está ativo -->
+                    <div id="inspector-manage-actions" class="hidden pt-2 border-t border-white/10 grid grid-cols-2 gap-2">
+                        <button type="button" onclick="editActiveInspectorDesign()" class="px-3 py-2 rounded-xl bg-surfaceElevated hover:bg-indigoDeep/55 border border-indigoSoft/35 text-xs font-mono text-txtPrimary transition-colors">
+                            Editar Design
+                        </button>
+                        <label class="px-3 py-2 rounded-xl bg-obsidian hover:bg-indigoDeep/45 border border-dashed border-gold/50 text-xs font-mono text-goldLight text-center cursor-pointer transition-colors">
+                            Substituir Imagem
+                            <input type="file" accept="image/*,.svg" class="hidden" onchange="replaceCurrentInspectorImage(event)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navegação Inferior -->
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                    <button type="button" onclick="navigateInspector(-1)" class="px-4 py-2 rounded-lg bg-obsidian hover:bg-indigoDeep/50 border border-white/10 hover:border-gold/40 text-xs font-mono text-txtSecondary hover:text-txtPrimary transition-colors">
+                        &larr; Anterior
+                    </button>
+                    <span id="inspector-counter" class="font-mono text-[11px] text-txtMuted">0 / 0</span>
+                    <button type="button" onclick="navigateInspector(1)" class="px-4 py-2 rounded-lg bg-obsidian hover:bg-indigoDeep/50 border border-white/10 hover:border-gold/40 text-xs font-mono text-txtSecondary hover:text-txtPrimary transition-colors">
+                        Seguinte &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. MODAL ADICIONAR / EDITAR DESIGN ==================== -->
+    <div id="design-form-modal" class="hidden fixed inset-0 z-[85] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="design-modal-title">
+        <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface border border-indigoSoft/30 rounded-2xl p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">Gestão de Catálogo</span>
+                    <h3 id="design-modal-title" class="font-display font-bold text-2xl uppercase tracking-wider text-txtPrimary">Adicionar Novo Design</h3>
+                </div>
+                <button type="button" onclick="closeDesignModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-obsidian border border-white/10 text-txtMuted hover:text-white flex items-center justify-center">&times;</button>
+            </div>
+
+            <form id="design-form" onsubmit="submitDesignForm(event)" class="space-y-4 text-xs">
+                <input type="hidden" id="form-design-id" value="">
+
+                <!-- Tipo (Militar / Civil) -->
+                <div>
+                    <label class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Tipo de Portfólio *</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="form-type" value="Militar" checked onchange="syncFormTypeLabels()" class="peer sr-only">
+                            <div class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 peer-checked:bg-indigoDeep/70 peer-checked:border-gold/65 peer-checked:text-goldLight text-center font-mono text-xs font-semibold uppercase tracking-wider text-txtSecondary transition-all">
+                                Militar
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="form-type" value="Civil" onchange="syncFormTypeLabels()" class="peer sr-only">
+                            <div class="px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 peer-checked:bg-indigoDeep/70 peer-checked:border-gold/65 peer-checked:text-goldLight text-center font-mono text-xs font-semibold uppercase tracking-wider text-txtSecondary transition-all">
+                                Civil
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Título -->
+                <div>
+                    <label for="form-title" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Título do Design *</label>
+                    <input type="text" id="form-title" required placeholder="Ex: Esquadra 301 — Jaguares" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                </div>
+
+                <!-- Ano + Unidade / Entidade -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="form-year" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Ano (qualquer ano) *</label>
+                        <input type="number" id="form-year" required min="1980" max="2099" step="1" oninput="refreshDesignPositionFromForm()" placeholder="Ex: 2026, 2027, 2018" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                        <p class="mt-1 text-[10px] text-txtMuted">Se for um ano novo, cria logo a secção e o filtro.</p>
+                    </div>
+
+                    <div>
+                        <label id="form-group-label" for="form-group" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Unidade *</label>
+                        <input type="text" id="form-group" list="group-suggestions-list" required maxlength="32" placeholder="Escolhe ou escreve nova..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                        <datalist id="group-suggestions-list"></datalist>
+                        <p id="form-group-hint" class="mt-1 text-[10px] text-txtMuted">Podes escrever qualquer nova unidade — entra logo nos filtros.</p>
+                    </div>
+                </div>
+
+                <!-- Posição no Ano -->
+                <div>
+                    <label for="form-design-position" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Posição no Ano</label>
+                    <select id="form-design-position" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-txtPrimary focus:outline-none focus:border-gold">
+                        <option value="0">Início do ano (1.º lugar)</option>
+                    </select>
+                    <p class="mt-1 text-[10px] text-txtMuted">Escolhe exatamente onde colocar o patch (também podes reordenar diretamente na grelha com ← → ou arrastando).</p>
+                </div>
+
+                <!-- Destino do Patch (aparece por baixo do título na galeria) -->
+                <div>
+                    <label for="form-purpose" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Destino do Patch</label>
+                    <input type="text" id="form-purpose" list="purpose-suggestions-list" maxlength="48" placeholder="Ex: Esquadra de Voo, Formação, Instrução, Manutenção, Espacial..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                    <datalist id="purpose-suggestions-list"></datalist>
+                    <p class="mt-1 text-[10px] text-txtMuted">Mostrado por baixo do título do patch. Podes escolher uma sugestão ou escrever livremente.</p>
+                </div>
+
+                <!-- Descrição -->
+                <div>
+                    <label for="form-notes" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Descrição / Notas (opcional)</label>
+                    <textarea id="form-notes" rows="2" placeholder="Breve contexto sobre a missão, entidade ou simbologia vetorial..." class="w-full px-3.5 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold resize-none"></textarea>
+                </div>
+
+                <!-- Imagem: Upload Direto OU Caminho Relativo -->
+                <div class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">Imagem Vetorial (PNG / SVG / WebP / JPG)</span>
+                        <button type="button" id="form-clear-img-btn" onclick="clearFormImagePreview()" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Remover imagem</button>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] text-txtSecondary mb-1">1. Carregar ficheiro do computador (otimizado automaticamente):</label>
+                        <input type="file" id="form-image-file" accept="image/*,.svg" onchange="handleFormFileUpload(event)" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
+                    </div>
+
+                    <div>
+                        <label for="form-image-path" class="block text-[11px] text-txtSecondary mb-1">2. Ou indicar caminho relativo (para alojamento permanente):</label>
+                        <input type="text" id="form-image-path" oninput="handleFormPathInput(this.value)" placeholder="Ex: imagens/patches/2026/novo-patch.png" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div id="form-preview-wrap" class="hidden pt-1 flex items-center gap-3">
+                        <div class="w-16 h-16 rounded-lg bg-surfaceElevated border border-white/10 p-1.5 flex items-center justify-center shrink-0">
+                            <img id="form-preview-img" alt="Pré-visualização" class="max-w-full max-h-full object-contain">
+                        </div>
+                        <span id="form-preview-info" class="font-mono text-[10px] text-txtMuted break-all"></span>
+                    </div>
+                </div>
+
+                <!-- Botões -->
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeDesignModal()" class="px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-txtSecondary hover:text-white transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="form-submit-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/60 text-xs font-semibold text-white transition-all">
+                        Guardar Design
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 8. MODAL DE CONFIRMAÇÃO PERSONALIZADO ==================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="w-full max-w-sm bg-surface border border-indigoSoft/35 rounded-2xl p-6 space-y-4 shadow-2xl">
+            <h3 id="confirm-title" class="font-display font-bold text-xl uppercase tracking-wider text-txtPrimary">Confirmar Ação</h3>
+            <p id="confirm-message" class="text-sm text-txtSecondary leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-txtSecondary hover:text-white transition-colors">
+                    Cancelar
+                </button>
+                <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-600 border border-red-400/50 text-xs font-semibold text-white transition-colors">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST DISCRETO ==================== -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-4 py-2.5 rounded-xl bg-surface/95 backdrop-blur-xl border border-gold/50 shadow-2xl flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+            <span id="toast-msg" class="text-xs font-medium text-txtPrimary"></span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================================
+           CATÁLOGO PADRÃO — LIMPO (TODOS OS PATCHES SÃO ADICIONADOS MANUALMENTE)
+           ========================================================================= */
+        const DEFAULT_DESIGNS = [];
+
+        const STORAGE_KEY = 'samdom_patches_designs_v3';
+        const CLEAN_RESET_FLAG_KEY = 'samdom_patches_designs_clean_v1';
+        const PRESET_MILITARY_UNITS = ['BA1', 'BA4', 'BA5', 'BA6', 'BA11', 'CFMTFA', 'CA', 'AFA', 'CTSFA', 'DAT', 'DI', 'Outros'];
+        const PRESET_CIVIL_ENTITIES = ['Desporto', 'Empresas', 'Associações', 'Eventos', 'Outros'];
+        const PRESET_MILITARY_PURPOSES = [
+            'Esquadra de Voo',
+            'Formação',
+            'Instrução',
+            'Manutenção',
+            'Espacial',
+            'Exercício',
+            'Missão / Destacamento',
+            'Comando & Operações',
+            'Unidade / Base Aérea',
+            'Logística',
+            'Engenharia & Infraestruturas',
+            'Proteção da Força',
+            'Comemorativo'
+        ];
+        const PRESET_CIVIL_PURPOSES = [
+            'Aviação Desportiva',
+            'Engenharia & Empresas',
+            'Associação / Clube',
+            'Evento Aeronáutico',
+            'Expedição / Lazer',
+            'Desporto',
+            'Comemorativo'
+        ];
+
+        /* Atribui destino padrão caso algum registo importado não traga o campo preenchido */
+        function inferDesignPurpose(item) {
+            if (!item) return '';
+            const hay = `${item.title || ''} ${item.group || ''} ${item.notes || ''}`.toLowerCase();
+            if (item.type === 'Civil') {
+                if (hay.includes('desport')) return 'Aviação Desportiva';
+                if (hay.includes('empres') || hay.includes('engenharia')) return 'Engenharia & Empresas';
+                if (hay.includes('assoc') || hay.includes('modelismo')) return 'Associação / Clube';
+                if (hay.includes('festival') || hay.includes('evento')) return 'Evento Aeronáutico';
+                return 'Projeto Civil';
+            }
+            if (hay.includes('espac') || hay.includes('satélite') || hay.includes('satelite') || hay.includes('iceye')) return 'Espacial';
+            if (hay.includes('manuten') || hay.includes('técnica') || hay.includes('tecnica')) return 'Manutenção';
+            if (hay.includes('formação') || hay.includes('formacao') || hay.includes('curso') || hay.includes('promoção') || hay.includes('promocao') || hay.includes('cadetes')) return 'Formação';
+            if (hay.includes('instru') || hay.includes('sobreviv') || hay.includes('sere') || hay.includes('voo básico')) return 'Instrução';
+            if (hay.includes('exerc') || hay.includes('real thaw') || hay.includes('hot blade') || hay.includes('falcon leap') || hay.includes('tiger meet') || hay.includes('etm')) return 'Exercício';
+            if (hay.includes('proteção da força') || hay.includes('polícia aérea —')) return 'Proteção da Força';
+            if (hay.includes('eap') || hay.includes('destacamento') || hay.includes('polícia aérea') || hay.includes('báltico') || hay.includes('islândia')) return 'Missão / Destacamento';
+            if (hay.includes('logístic') || hay.includes('logistic') || hay.includes('transportes especiais')) return 'Logística';
+            if (hay.includes('infraestrut') || hay.includes('engenharia')) return 'Engenharia & Infraestruturas';
+            if (hay.includes('comando') || hay.includes('radar') || hay.includes('defesa aérea')) return 'Comando & Operações';
+            if (hay.includes('esquadra')) return 'Esquadra de Voo';
+            if (hay.includes('aniv') || hay.includes('anos') || hay.includes('comemorativo')) return 'Comemorativo';
+            return 'Operacional';
+        }
+
+        /* ==================== ESTADO GLOBAL ==================== */
+        const IDB_NAME = 'SamDomDesignerDB';
+        const IDB_STORE = 'catalogs';
+        const IDB_KEY = 'patches_designs_v3';
+
+        let designs = [];
+        let state = {
+            activeTab: 'Militar',
+            year: 'todos',
+            group: 'todos',
+            search: '',
+            columns: 3,
+            manageMode: false,
+            activeInspectorId: null,
+            inspectorZoom: false,
+            inspectorContrast: 'bg-contrast-obsidian',
+            formPendingImage: '',
+            isProcessingImage: false,
+            isAutoCompacting: false,
+            draggingDesignId: null,
+            draggingYearKey: null,
+            loadedTimestamp: 0,
+            storageBackend: 'localStorage',
+            confirmCallback: null
+        };
+
+        /* ==================== INDEXEDDB (ARMAZENAMENTO AMPLO SEM LIMITE DE 5 MB) ==================== */
+        function openCatalogDb() {
+            return new Promise((resolve, reject) => {
+                if (typeof indexedDB === 'undefined') {
+                    reject(new Error('IndexedDB indisponível'));
+                    return;
+                }
+                try {
+                    const req = indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) {
+                            db.createObjectStore(IDB_STORE);
+                        }
+                    };
+                    req.onsuccess = (e) => resolve(e.target.result);
+                    req.onerror = (e) => reject(e.target.error || new Error('Erro ao abrir IndexedDB'));
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+
+        function idbGetCatalog() {
+            return openCatalogDb().then(db => new Promise((resolve, reject) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                } catch (err) {
+                    reject(err);
+                }
+            }));
+        }
+
+        function idbSetCatalog(payload) {
+            return openCatalogDb().then(db => new Promise((resolve, reject) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).put(payload, IDB_KEY);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => reject(tx.error);
+                } catch (err) {
+                    reject(err);
+                }
+            }));
+        }
+
+        function idbClearCatalog() {
+            return openCatalogDb().then(db => new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).delete(IDB_KEY);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (err) {
+                    resolve(false);
+                }
+            })).catch(() => false);
+        }
+
+        function normalizeDesignList(arr) {
+            return arr.map((d, idx) => ({
+                ...d,
+                id: d.id || `d-${Date.now()}-${idx}`,
+                type: d.type === 'Civil' || d.category === 'Civis & Outros' ? 'Civil' : 'Militar',
+                year: parseInt(d.year, 10) || 2026,
+                group: d.group || d.unit || 'Outros',
+                purpose: d.purpose !== undefined ? d.purpose : inferDesignPurpose(d),
+                title: d.title || `Design #${idx + 1}`,
+                notes: d.notes || '',
+                image: d.image || ''
+            }));
+        }
+
+        function getPayloadSizeMb(data) {
+            try {
+                const bytes = JSON.stringify(data).length * 2;
+                return bytes / (1024 * 1024);
+            } catch (err) {
+                return 0;
+            }
+        }
+
+        function updateStorageStatusUI(savedVia, sizeMb, showWarning = false, warningMsg = '') {
+            const badge = document.getElementById('storage-status-badge');
+            const banner = document.getElementById('storage-warning-banner');
+            const warnTxt = document.getElementById('storage-warning-text');
+
+            if (badge) {
+                const sizeTxt = `${sizeMb.toFixed(1)} MB`;
+                if (savedVia === 'idb') {
+                    badge.textContent = `Guardado em Base Local (${designs.length} · ${sizeTxt})`;
+                    badge.className = 'font-mono text-[10px] text-emerald-400 uppercase tracking-wider';
+                } else if (savedVia === 'file') {
+                    badge.textContent = `Carregado de dados-designs.js (${designs.length})`;
+                    badge.className = 'font-mono text-[10px] text-goldLight uppercase tracking-wider';
+                } else if (savedVia === 'local') {
+                    badge.textContent = `Guardado (${designs.length} · ${sizeTxt} / 5 MB)`;
+                    badge.className = sizeMb > 4.0
+                        ? 'font-mono text-[10px] text-amber-300 uppercase tracking-wider'
+                        : 'font-mono text-[10px] text-txtMuted uppercase tracking-wider';
+                } else if (savedVia === 'failed') {
+                    badge.textContent = `ERRO AO GRAVAR (${sizeTxt} > 5 MB)`;
+                    badge.className = 'font-mono text-[10px] text-red-400 font-semibold uppercase tracking-wider';
+                }
+            }
+            if (banner) {
+                banner.classList.toggle('hidden', !showWarning);
+                if (showWarning && warnTxt && warningMsg) {
+                    warnTxt.textContent = warningMsg;
+                }
+            }
+        }
+
+        function getLocalSavedTimestamp() {
+            try {
+                const ts = localStorage.getItem(STORAGE_KEY + '_ts');
+                return ts ? (Date.parse(ts) || 0) : 0;
+            } catch (err) {
+                return 0;
+            }
+        }
+
+        function getUserClearedTimestamp() {
+            try {
+                const ts = localStorage.getItem(STORAGE_KEY + '_user_cleared');
+                return ts ? (Date.parse(ts) || 0) : 0;
+            } catch (err) {
+                return 0;
+            }
+        }
+
+        function extractSharedDesignsPayload() {
+            const shared = window.SAMDOM_DESIGNS_DATA;
+            if (!shared) return { list: null, ts: 0 };
+            if (Array.isArray(shared)) {
+                return { list: shared, ts: 0 };
+            }
+            if (Array.isArray(shared.designs)) {
+                return {
+                    list: shared.designs,
+                    ts: shared.updatedAt ? (Date.parse(shared.updatedAt) || 0) : 0
+                };
+            }
+            return { list: null, ts: 0 };
+        }
+
+        /* Remove apenas a marcação vazia anterior sem bloquear a leitura de dados-designs.js */
+        function applyOneTimeCleanResetIfNeeded() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const userClearedTs = getUserClearedTimestamp();
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length === 0 && !userClearedTs) {
+                        localStorage.removeItem(STORAGE_KEY);
+                        localStorage.removeItem(STORAGE_KEY + '_ts');
+                    }
+                }
+                if (localStorage.getItem(CLEAN_RESET_FLAG_KEY) !== '1') {
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.removeItem(STORAGE_KEY + '_ts');
+                    localStorage.setItem(CLEAN_RESET_FLAG_KEY, '1');
+                    idbClearCatalog();
+                    return true;
+                }
+            } catch (err) {
+                return false;
+            }
+            return false;
+        }
+
+        function loadCatalog() {
+            applyOneTimeCleanResetIfNeeded();
+
+            let loadedFromLocal = false;
+            let localDesigns = null;
+            const localTs = getLocalSavedTimestamp();
+            const userClearedTs = getUserClearedTimestamp();
+
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && (parsed.length > 0 || userClearedTs > 0)) {
+                        localDesigns = normalizeDesignList(parsed);
+                        loadedFromLocal = true;
+                    }
+                }
+            } catch (err) {
+                console.warn('Erro ao ler localStorage:', err);
+            }
+
+            const { list: sharedList, ts: sharedTs } = extractSharedDesignsPayload();
+            const hasShared = Array.isArray(sharedList) && sharedList.length > 0;
+            const effectiveLocalTs = Math.max(localTs, userClearedTs);
+
+            if (loadedFromLocal && (!hasShared || effectiveLocalTs >= sharedTs)) {
+                designs = localDesigns;
+                state.loadedTimestamp = effectiveLocalTs;
+                state.storageBackend = 'localStorage';
+                updateStorageStatusUI('local', getPayloadSizeMb(designs), false);
+            } else if (hasShared && (!userClearedTs || sharedTs > userClearedTs)) {
+                designs = normalizeDesignList(sharedList);
+                state.loadedTimestamp = sharedTs;
+                state.storageBackend = 'file';
+                updateStorageStatusUI('file', getPayloadSizeMb(designs), false);
+            } else {
+                designs = DEFAULT_DESIGNS.map(d => ({ ...d }));
+                state.loadedTimestamp = userClearedTs || 0;
+                state.storageBackend = 'default';
+                updateStorageStatusUI('local', getPayloadSizeMb(designs), false);
+            }
+        }
+
+        function loadCatalogFromIndexedDBAsync() {
+            idbGetCatalog().then(record => {
+                if (!record || !Array.isArray(record.designs) || record.designs.length === 0) return;
+                const idbTs = record.updatedAt ? (Date.parse(record.updatedAt) || 0) : 0;
+                const { ts: sharedTs } = extractSharedDesignsPayload();
+                const bestOtherTs = Math.max(state.loadedTimestamp, getLocalSavedTimestamp(), getUserClearedTimestamp(), sharedTs);
+
+                if (idbTs > bestOtherTs || (designs.length === 0 && idbTs >= getUserClearedTimestamp())) {
+                    designs = normalizeDesignList(record.designs);
+                    state.loadedTimestamp = Math.max(state.loadedTimestamp, idbTs);
+                    state.storageBackend = 'idb';
+                    renderAll();
+                    updateStorageStatusUI('idb', getPayloadSizeMb(designs), false);
+                }
+            }).catch(() => {
+                // IndexedDB indisponível neste contexto — mantém localStorage
+            });
+        }
+
+        function saveCatalog(allowAutoCompact = true) {
+            const nowIso = new Date().toISOString();
+            state.loadedTimestamp = Date.parse(nowIso) || Date.now();
+            const sizeMb = getPayloadSizeMb(designs);
+            let localSaved = false;
+
+            try {
+                if (designs.length > 0) {
+                    localStorage.removeItem(STORAGE_KEY + '_user_cleared');
+                }
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(designs));
+                localStorage.setItem(STORAGE_KEY + '_ts', nowIso);
+                localSaved = true;
+                updateStorageStatusUI('local', sizeMb, false);
+            } catch (err) {
+                console.warn('localStorage cheio ao gravar catálogo:', err);
+            }
+
+            // Guarda também em IndexedDB (sem limite de 5 MB)
+            idbSetCatalog({ updatedAt: nowIso, designs }).then(() => {
+                state.storageBackend = 'idb';
+                updateStorageStatusUI('idb', sizeMb, false);
+                if (!localSaved) {
+                    showToast(`Guardado em base alargada (${designs.length} designs · ${sizeMb.toFixed(1)} MB).`);
+                }
+            }).catch(() => {
+                if (!localSaved) {
+                    if (allowAutoCompact && !state.isAutoCompacting) {
+                        autoCompactAndRetrySave();
+                    } else {
+                        updateStorageStatusUI(
+                            'failed',
+                            sizeMb,
+                            true,
+                            `O espaço local do navegador (5 MB) está cheio (${sizeMb.toFixed(1)} MB) e o último patch NÃO foi gravado! Clica em "Otimizar Agora" ou "Guardar Ficheiro .js".`
+                        );
+                        showToast('Atenção: espaço cheio (5 MB)! Clica em "Otimizar Espaço" ou "Guardar dados-designs.js".');
+                    }
+                }
+            });
+
+            return localSaved;
+        }
+
+        function recompressDataUrl(dataUrl, maxDim, quality) {
+            return new Promise(resolve => {
+                if (!dataUrl || !dataUrl.startsWith('data:image/') || dataUrl.startsWith('data:image/svg')) {
+                    resolve(dataUrl);
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => {
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    let out;
+                    try {
+                        out = canvas.toDataURL('image/webp', quality);
+                        if (!out || !out.startsWith('data:image/webp')) {
+                            out = canvas.toDataURL('image/jpeg', quality);
+                        }
+                    } catch (err) {
+                        out = dataUrl;
+                    }
+                    resolve(out && out.length < dataUrl.length ? out : dataUrl);
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
+            });
+        }
+
+        async function runImageCompaction(maxDim, quality) {
+            let count = 0;
+            for (const item of designs) {
+                if (item.image && item.image.startsWith('data:image/') && !item.image.startsWith('data:image/svg')) {
+                    const nextUrl = await recompressDataUrl(item.image, maxDim, quality);
+                    if (nextUrl !== item.image) {
+                        item.image = nextUrl;
+                        count++;
+                    }
+                }
+            }
+            return count;
+        }
+
+        async function autoCompactAndRetrySave() {
+            state.isAutoCompacting = true;
+            showToast('Espaço local cheio — a otimizar imagens automaticamente para gravar...');
+            try {
+                await runImageCompaction(440, 0.74);
+                let ok = saveCatalog(false);
+                if (!ok) {
+                    await runImageCompaction(340, 0.68);
+                    ok = saveCatalog(false);
+                }
+                if (ok) {
+                    renderAll();
+                    showToast('Espaço libertado e alterações gravadas com sucesso!');
+                }
+            } finally {
+                state.isAutoCompacting = false;
+            }
+        }
+
+        async function optimizeAllStoredImages() {
+            if (state.isAutoCompacting) return;
+            const beforeMb = getPayloadSizeMb(designs);
+            state.isAutoCompacting = true;
+            showToast('A otimizar imagens guardadas...');
+            try {
+                await runImageCompaction(460, 0.76);
+                const afterMb = getPayloadSizeMb(designs);
+                saveCatalog(false);
+                renderAll();
+                showToast(`Otimização concluída: ${beforeMb.toFixed(1)} MB → ${afterMb.toFixed(1)} MB.`);
+            } finally {
+                state.isAutoCompacting = false;
+            }
+        }
+
+        function downloadSharedDesignsJs() {
+            try {
+                const payload = {
+                    updatedAt: new Date().toISOString(),
+                    designs
+                };
+                const jsContent =
+`/* =========================================================================
+   SAM DOM DESIGNER — DADOS GUARDADOS DE PATCHES DESIGNS (dados-designs.js)
+   -------------------------------------------------------------------------
+   Guarda este ficheiro na pasta principal do site (ao lado de patches-designs.html).
+   Permite gravar dezenas ou centenas de patches sem qualquer limite do navegador.
+   ========================================================================= */
+
+window.SAMDOM_DESIGNS_DATA = ${JSON.stringify(payload, null, 4)};
+`;
+                const blob = new Blob([jsContent], { type: 'application/javascript;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'dados-designs.js';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`dados-designs.js descarregado (${designs.length} designs)! Coloca-o na pasta do site.`);
+            } catch (err) {
+                showToast('Não foi possível gerar o ficheiro dados-designs.js.');
+            }
+        }
+
+        /* ==================== UTILITÁRIOS ==================== */
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJsAttr(str) {
+            return escapeHtml(String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+        }
+
+        function findDesignById(id) {
+            return designs.find(d => d.id === id);
+        }
+
+        function handleDesignImgError(imgEl) {
+            if (!imgEl) return;
+            imgEl.onerror = null;
+            if (imgEl.parentElement) {
+                imgEl.parentElement.innerHTML = '';
+            }
+        }
+
+        function getArtworkMarkup(item) {
+            if (item && item.image) {
+                return `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="handleDesignImgError(this)">`;
+            }
+            return '';
+        }
+
+        function getItemsForTab(tab = state.activeTab) {
+            return designs.filter(d => d.type === tab);
+        }
+
+        function getDesignsInYear(type, year) {
+            return designs.filter(d => d.type === type && String(d.year) === String(year));
+        }
+
+        function getSortedYears(list) {
+            return [...new Set(list.map(d => Number(d.year)))].filter(Boolean).sort((a, b) => b - a);
+        }
+
+        function getSortedGroups(list, tab) {
+            const preset = tab === 'Militar' ? PRESET_MILITARY_UNITS : PRESET_CIVIL_ENTITIES;
+            const set = new Set(list.map(d => (d.group || 'Outros').trim()).filter(Boolean));
+            return [...set].sort((a, b) => {
+                const ia = preset.indexOf(a);
+                const ib = preset.indexOf(b);
+                if (ia !== -1 && ib !== -1) return ia - ib;
+                if (ia !== -1) return -1;
+                if (ib !== -1) return 1;
+                return a.localeCompare(b, 'pt');
+            });
+        }
+
+        /* ==================== SINCRONIZAÇÃO DO MENU "PATCHES COLEÇÃO" COM dados-colecao.js ==================== */
+        function getSharedCollectionFolders() {
+            const shared = window.SAMDOM_COLECAO_DATA;
+            const sharedFolders = (shared && Array.isArray(shared.folders) && shared.folders.length > 0) ? shared.folders : null;
+            const sharedTs = shared && shared.updatedAt ? Date.parse(shared.updatedAt) || 0 : 0;
+
+            try {
+                const raw = localStorage.getItem('samdom_patches_colecao_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.folders) && parsed.folders.length > 0) {
+                        const localTs = parsed.updatedAt ? Date.parse(parsed.updatedAt) || 0 : 0;
+                        if (!sharedFolders || localTs >= sharedTs) {
+                            return parsed.folders;
+                        }
+                    }
+                }
+            } catch (err) {
+                // Ignora erro de localStorage
+            }
+            return sharedFolders;
+        }
+
+        function syncCollectionNavMenu() {
+            const folders = getSharedCollectionFolders();
+            if (!folders || folders.length === 0) return;
+
+            const fapCats = folders.filter(f => f.parentId === 'af-pt');
+            const airForces = folders.filter(f => !f.parentId && f.rootGroup !== 'other');
+            const otherBranches = folders.filter(f => !f.parentId && f.rootGroup === 'other');
+
+            const fapTitle = document.getElementById('nav-colecao-fap-title');
+            const fapBox = document.getElementById('nav-colecao-fap');
+            if (fapTitle) fapTitle.textContent = `FAP · ${fapCats.length} Categorias`;
+            if (fapBox && fapCats.length > 0) {
+                fapBox.innerHTML = fapCats.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const afTitle = document.getElementById('nav-colecao-af-title');
+            const afBox = document.getElementById('nav-colecao-af');
+            if (afTitle) afTitle.textContent = `Forças Aéreas (${airForces.length})`;
+            if (afBox && airForces.length > 0) {
+                afBox.innerHTML = airForces.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const othTitle = document.getElementById('nav-colecao-oth-title');
+            const othBox = document.getElementById('nav-colecao-oth');
+            if (othTitle) othTitle.textContent = `Outros Ramos / Outros (${otherBranches.length})`;
+            if (othBox && otherBranches.length > 0) {
+                othBox.innerHTML = otherBranches.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const mobFapTitle = document.getElementById('mob-col-fap-title');
+            const mobFapBox = document.getElementById('mob-col-fap');
+            if (mobFapTitle) mobFapTitle.textContent = `Força Aérea Portuguesa (${fapCats.length})`;
+            if (mobFapBox && fapCats.length > 0) {
+                mobFapBox.innerHTML = fapCats.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const mobAfTitle = document.getElementById('mob-col-af-title');
+            const mobAfBox = document.getElementById('mob-col-af');
+            if (mobAfTitle) mobAfTitle.textContent = `Forças Aéreas (${airForces.length})`;
+            if (mobAfBox && airForces.length > 0) {
+                mobAfBox.innerHTML = airForces.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const mobOthTitle = document.getElementById('mob-col-oth-title');
+            const mobOthBox = document.getElementById('mob-col-oth');
+            if (mobOthTitle) mobOthTitle.textContent = `Outros Ramos / Outros (${otherBranches.length})`;
+            if (mobOthBox && otherBranches.length > 0) {
+                mobOthBox.innerHTML = otherBranches.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+        }
+
+        /* ==================== TROCA DE ABAS (MILITARES / CIVIS) & HASH ==================== */
+        function switchTab(tab, updateHash = true) {
+            if (tab !== 'Militar' && tab !== 'Civil') tab = 'Militar';
+            state.activeTab = tab;
+            state.year = 'todos';
+            state.group = 'todos';
+            state.search = '';
+            const searchInput = document.getElementById('gallery-search');
+            if (searchInput) searchInput.value = '';
+
+            if (updateHash) {
+                const desiredHash = tab === 'Civil' ? '#civis' : '#militares';
+                if (window.location.hash !== desiredHash) {
+                    try {
+                        history.replaceState(null, '', desiredHash);
+                    } catch (err) {
+                        try { window.location.hash = desiredHash; } catch (e2) {}
+                    }
+                }
+            }
+            renderAll();
+        }
+
+        function switchTabFromNav(event, tab, closeMobile = false) {
+            event.preventDefault();
+            switchTab(tab, true);
+            document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            if (closeMobile) {
+                document.getElementById('mobile-nav').classList.add('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function syncTabFromHash() {
+            const hash = (window.location.hash || '').toLowerCase();
+            if (hash === '#civis') {
+                switchTab('Civil', false);
+            } else {
+                switchTab('Militar', false);
+            }
+        }
+
+        window.addEventListener('hashchange', syncTabFromHash);
+        window.addEventListener('popstate', syncTabFromHash);
+
+        /* ==================== RENDERIZAÇÃO COMPLETA ==================== */
+        function getFilteredItems() {
+            const tabItems = getItemsForTab(state.activeTab);
+            const q = state.search.trim().toLowerCase();
+            return tabItems.filter(item => {
+                if (state.year !== 'todos' && String(item.year) !== String(state.year)) return false;
+                if (state.group !== 'todos' && item.group !== state.group) return false;
+                if (q) {
+                    const hay = `${item.title} ${item.purpose || ''} ${item.group} ${item.year} ${item.notes || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function updateHeaderAndControls() {
+            const isMilitar = state.activeTab === 'Militar';
+            const milItems = getItemsForTab('Militar');
+            const civItems = getItemsForTab('Civil');
+            const tabItems = isMilitar ? milItems : civItems;
+            const tabYears = getSortedYears(tabItems);
+            const tabGroups = getSortedGroups(tabItems, state.activeTab);
+
+            document.getElementById('tab-count-militar').textContent = milItems.length;
+            document.getElementById('tab-count-civil').textContent = civItems.length;
+            document.getElementById('nav-count-militares').textContent = milItems.length;
+            document.getElementById('nav-count-civis').textContent = civItems.length;
+
+            const btnMil = document.getElementById('tab-btn-militar');
+            const btnCiv = document.getElementById('tab-btn-civil');
+            btnMil.classList.toggle('active', isMilitar);
+            btnMil.classList.toggle('text-txtSecondary', !isMilitar);
+            btnMil.setAttribute('aria-selected', String(isMilitar));
+            btnCiv.classList.toggle('active', !isMilitar);
+            btnCiv.classList.toggle('text-txtSecondary', isMilitar);
+            btnCiv.setAttribute('aria-selected', String(!isMilitar));
+
+            const ddMil = document.getElementById('nav-dd-militares');
+            const ddCiv = document.getElementById('nav-dd-civis');
+            if (isMilitar) {
+                ddMil.className = 'w-full px-3 py-2 rounded-lg text-xs font-medium text-goldLight bg-indigoDeep/45 flex items-center justify-between transition-colors';
+                ddCiv.className = 'w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors';
+                document.getElementById('mob-dd-militares').className = 'block px-2.5 py-1.5 rounded text-xs font-semibold text-white bg-indigoDeep/60';
+                document.getElementById('mob-dd-civis').className = 'block px-2.5 py-1.5 rounded text-xs text-txtSecondary hover:text-white';
+            } else {
+                ddCiv.className = 'w-full px-3 py-2 rounded-lg text-xs font-medium text-goldLight bg-indigoDeep/45 flex items-center justify-between transition-colors';
+                ddMil.className = 'w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors';
+                document.getElementById('mob-dd-civis').className = 'block px-2.5 py-1.5 rounded text-xs font-semibold text-white bg-indigoDeep/60';
+                document.getElementById('mob-dd-militares').className = 'block px-2.5 py-1.5 rounded text-xs text-txtSecondary hover:text-white';
+            }
+
+            document.getElementById('hero-heading').innerHTML = isMilitar
+                ? 'PATCHES DESIGNS — <span class="text-goldLight">MILITARES</span>'
+                : 'PATCHES DESIGNS — <span class="text-goldLight">CIVIS</span>';
+            document.getElementById('hero-subtitle').textContent = isMilitar
+                ? 'Arquivo cronológico de heráldica militar, esquadras e missões em desenho vetorial de precisão.'
+                : 'Projetos vetoriais desenvolvidos para clubes, empresas, associações, eventos e expedições civis.';
+
+            document.getElementById('stat-total').textContent = tabItems.length;
+            document.getElementById('stat-total-label').textContent = tabItems.length === 1 ? 'Design' : 'Designs';
+            document.getElementById('stat-years').textContent = tabYears.length;
+            document.getElementById('stat-groups').textContent = tabGroups.length;
+            document.getElementById('stat-groups-label').textContent = isMilitar
+                ? (tabGroups.length === 1 ? 'Unidade' : 'Unidades')
+                : (tabGroups.length === 1 ? 'Entidade' : 'Entidades');
+
+            document.getElementById('gallery-search').placeholder = isMilitar
+                ? 'Pesquisar título, destino, unidade, ano...'
+                : 'Pesquisar título, destino, entidade, ano...';
+
+            if (state.group !== 'todos' && !tabGroups.includes(state.group)) {
+                state.group = 'todos';
+            }
+            const groupSelect = document.getElementById('group-filter');
+            const defaultLabel = isMilitar ? 'Todas as Unidades' : 'Todas as Entidades';
+            groupSelect.innerHTML = `<option value="todos">${defaultLabel}</option>` +
+                tabGroups.map(g => {
+                    const cnt = tabItems.filter(d => d.group === g).length;
+                    return `<option value="${escapeHtml(g)}" ${state.group === g ? 'selected' : ''}>${escapeHtml(g)} (${cnt})</option>`;
+                }).join('');
+
+            if (state.year !== 'todos' && !tabYears.includes(Number(state.year))) {
+                state.year = 'todos';
+            }
+            const pillsWrap = document.getElementById('year-pills-container');
+            let pillsHtml = `
+                <button type="button" onclick="setYear('todos')" class="year-pill ${state.year === 'todos' ? 'active' : 'bg-obsidian/80 text-txtSecondary hover:text-txtPrimary'} px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px] inline-flex items-center">
+                    <span>Todos</span>
+                </button>
+            `;
+            pillsHtml += tabYears.map(yr => {
+                const activeCls = String(state.year) === String(yr) ? 'active' : 'bg-obsidian/80 text-txtSecondary hover:text-txtPrimary';
+                return `
+                    <button type="button" onclick="setYear('${yr}')" class="year-pill ${activeCls} px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px] inline-flex items-center">
+                        <span>${yr}</span>
+                    </button>
+                `;
+            }).join('');
+            pillsWrap.innerHTML = pillsHtml;
+        }
+
+        function renderAll() {
+            updateHeaderAndControls();
+            const filtered = getFilteredItems();
+            const container = document.getElementById('gallery-container');
+            const emptyState = document.getElementById('empty-state');
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+
+                const tabTotal = getItemsForTab(state.activeTab).length;
+                const titleEl = document.getElementById('empty-state-title');
+                const descEl = document.getElementById('empty-state-desc');
+                const addBtn = document.getElementById('empty-state-add-btn');
+                const clearBtn = document.getElementById('empty-state-clear-btn');
+                const tabLabel = state.activeTab === 'Civil' ? 'Civis' : 'Militares';
+
+                if (tabTotal === 0) {
+                    if (titleEl) titleEl.textContent = `Sem designs em ${tabLabel}`;
+                    if (descEl) descEl.textContent = 'Esta secção está limpa e pronta para adicionares os teus patches manualmente.';
+                    if (addBtn) addBtn.classList.toggle('hidden', !isEditModeAllowed());
+                    if (clearBtn) clearBtn.classList.add('hidden');
+                } else {
+                    if (titleEl) titleEl.textContent = 'Nenhum design encontrado';
+                    if (descEl) descEl.textContent = 'Não existem designs correspondentes aos filtros ou pesquisa atuais nesta secção.';
+                    if (addBtn) addBtn.classList.add('hidden');
+                    if (clearBtn) clearBtn.classList.remove('hidden');
+                }
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            const years = getSortedYears(filtered);
+            const gridColsClass = state.columns === 4
+                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+                : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+
+            container.innerHTML = years.map(yr => {
+                const items = filtered.filter(d => Number(d.year) === yr);
+                const canReorder = state.manageMode && items.length > 1;
+                const yrKey = String(yr);
+
+                const reorderHint = canReorder ? `
+                    <span class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-indigoDeep/35 border border-indigoSoft/30 font-mono text-[10px] text-indigoSoft shrink-0">
+                        Arrasta ou usa ← → para ordenar
+                    </span>
+                ` : '';
+
+                const quickAddBtn = state.manageMode ? `
+                    <button type="button" onclick="openDesignModal(null, ${yr})" class="px-2.5 py-1 rounded-lg bg-indigoDeep/65 hover:bg-indigoGlow border border-gold/50 font-mono text-[10px] uppercase tracking-wider text-goldLight shrink-0 transition-colors">
+                        + Adicionar a ${yr}
+                    </button>
+                ` : '';
+
+                const cardsHtml = items.map((item, idx) => {
+                    const purposeText = (item.purpose !== undefined ? item.purpose : inferDesignPurpose(item)).trim();
+                    const manageActions = state.manageMode ? `
+                        <div onclick="event.stopPropagation()" class="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity absolute top-2.5 right-2.5 z-20 flex items-center gap-1">
+                            <label title="Trocar Imagem" class="px-2 py-1 rounded-md bg-obsidian/92 hover:bg-indigoDeep border border-gold/55 font-mono text-[10px] text-goldLight cursor-pointer transition-colors">
+                                Trocar Imagem
+                                <input type="file" accept="image/*,.svg" class="hidden" onchange="quickReplaceImage(event, '${escapeJsAttr(item.id)}')">
+                            </label>
+                            <button type="button" onclick="openDesignModal('${escapeJsAttr(item.id)}')" title="Editar Design" class="px-2 py-1 rounded-md bg-obsidian/92 hover:bg-indigoDeep border border-indigoSoft/45 font-mono text-[10px] text-txtPrimary transition-colors">
+                                Editar
+                            </button>
+                            <button type="button" onclick="askDeleteDesign('${escapeJsAttr(item.id)}')" title="Eliminar Design" class="px-2 py-1 rounded-md bg-obsidian/92 hover:bg-red-900/80 border border-red-500/45 font-mono text-[10px] text-red-300 transition-colors">
+                                Eliminar
+                            </button>
+                        </div>
+                    ` : '';
+
+                    const reorderControls = canReorder ? `
+                        <div onclick="event.stopPropagation()" class="absolute bottom-2.5 left-2.5 z-20 inline-flex items-center gap-1 px-1.5 py-1 rounded-lg bg-obsidian/92 border border-indigoSoft/45 backdrop-blur-sm shadow-md">
+                            <button type="button" onclick="moveDesignInYear('${escapeJsAttr(item.id)}', '${escapeJsAttr(yrKey)}', -1)" ${idx === 0 ? 'disabled' : ''} title="Mover para trás (esquerda)" class="w-6 h-6 rounded bg-surfaceElevated hover:bg-indigoDeep disabled:opacity-30 disabled:cursor-not-allowed border border-white/10 hover:border-gold/55 font-mono text-xs text-txtPrimary hover:text-goldLight flex items-center justify-center transition-colors">←</button>
+                            <span class="font-mono text-[10px] text-goldLight px-1 select-none" title="Posição atual neste ano">#${idx + 1}</span>
+                            <button type="button" onclick="moveDesignInYear('${escapeJsAttr(item.id)}', '${escapeJsAttr(yrKey)}', 1)" ${idx === items.length - 1 ? 'disabled' : ''} title="Mover para a frente (direita)" class="w-6 h-6 rounded bg-surfaceElevated hover:bg-indigoDeep disabled:opacity-30 disabled:cursor-not-allowed border border-white/10 hover:border-gold/55 font-mono text-xs text-txtPrimary hover:text-goldLight flex items-center justify-center transition-colors">→</button>
+                        </div>
+                    ` : '';
+
+                    const dragAttrs = canReorder
+                        ? `draggable="true" ondragstart="onDesignDragStart(event, '${escapeJsAttr(item.id)}', '${escapeJsAttr(yrKey)}')" ondragover="onDesignDragOver(event, '${escapeJsAttr(item.id)}', '${escapeJsAttr(yrKey)}')" ondragleave="onDesignDragLeave(event)" ondrop="onDesignDrop(event, '${escapeJsAttr(item.id)}', '${escapeJsAttr(yrKey)}')" ondragend="onDesignDragEnd(event)"`
+                        : '';
+
+                    return `
+                        <article id="card-${escapeHtml(item.id)}" ${dragAttrs} onclick="openInspector('${escapeJsAttr(item.id)}')" class="patch-card rounded-2xl overflow-hidden ${canReorder ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'} group flex flex-col">
+                            <div class="patch-stage relative h-72 sm:h-80 p-2.5 flex items-center justify-center overflow-hidden">
+                                <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-1 rounded-md bg-obsidian/90 border border-gold/40 font-mono text-[11px] font-semibold tracking-[0.11em] text-goldLight uppercase shadow-md backdrop-blur-sm">
+                                    ${escapeHtml(item.group)}
+                                </span>
+
+                                ${manageActions}
+
+                                <div class="patch-artwork">
+                                    ${getArtworkMarkup(item)}
+                                </div>
+
+                                ${reorderControls}
+
+                                <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-2.5 right-2.5 z-10 px-2.5 py-1 rounded-lg bg-obsidian/90 border border-indigoSoft/40 font-mono text-[10px] uppercase tracking-wider text-txtPrimary inline-flex items-center gap-1.5">
+                                    <svg class="w-3 h-3 text-goldLight" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <circle cx="11" cy="11" r="7"></circle>
+                                        <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+                                    </svg>
+                                    <span>Ampliar</span>
+                                </div>
+                            </div>
+
+                            <div class="px-5 py-4 border-t border-white/[0.06] bg-surfaceElevated/55 flex-1 flex flex-col justify-center gap-1.5">
+                                <h3 class="font-display font-bold text-xl uppercase tracking-[0.04em] leading-snug text-txtPrimary group-hover:text-goldLight transition-colors line-clamp-3" title="${escapeHtml(item.title)}">
+                                    ${escapeHtml(item.title)}
+                                </h3>
+                                ${purposeText ? `<p class="font-mono text-[11px] uppercase tracking-[0.12em] text-indigoSoft truncate" title="${escapeHtml(purposeText)}">${escapeHtml(purposeText)}</p>` : ''}
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                return `
+                    <section id="year-sec-${yr}" aria-label="Designs de ${yr}" class="space-y-5">
+                        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                            <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-[0.06em] text-txtPrimary leading-none">
+                                ${yr}
+                            </h2>
+                            <div class="year-rule flex-1 min-w-[60px]"></div>
+                            ${reorderHint}
+                            <span class="px-2.5 py-1 rounded-md bg-surface border border-white/10 font-mono text-[11px] uppercase tracking-[0.14em] text-goldLight shrink-0">
+                                ${items.length} ${items.length === 1 ? 'design' : 'designs'}
+                            </span>
+                            ${quickAddBtn}
+                        </div>
+
+                        <div class="grid ${gridColsClass} gap-6">
+                            ${cardsHtml}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        /* ==================== ORDENAÇÃO E INSERÇÃO DE DESIGNS EM QUALQUER POSIÇÃO ==================== */
+        function insertDesignInYearAt(designObj, targetIndexInYear) {
+            const existingIdx = designs.findIndex(d => d.id === designObj.id);
+            if (existingIdx !== -1) {
+                designs.splice(existingIdx, 1);
+            }
+
+            const yrKey = String(designObj.year);
+            const yearIndices = [];
+            for (let i = 0; i < designs.length; i++) {
+                if (designs[i].type === designObj.type && String(designs[i].year) === yrKey) {
+                    yearIndices.push(i);
+                }
+            }
+
+            if (yearIndices.length === 0) {
+                designs.unshift(designObj);
+                return;
+            }
+
+            const pos = parseInt(targetIndexInYear, 10);
+            if (isNaN(pos) || pos <= 0) {
+                designs.splice(yearIndices[0], 0, designObj);
+            } else if (pos >= yearIndices.length) {
+                designs.splice(yearIndices[yearIndices.length - 1] + 1, 0, designObj);
+            } else {
+                designs.splice(yearIndices[pos], 0, designObj);
+            }
+        }
+
+        function moveDesignInYear(designId, yearKey, delta) {
+            const visibleItems = getFilteredItems().filter(d => String(d.year) === String(yearKey));
+            const currIdx = visibleItems.findIndex(d => d.id === designId);
+            const nextIdx = currIdx + delta;
+            if (currIdx === -1 || nextIdx < 0 || nextIdx >= visibleItems.length) return;
+
+            const targetDesign = visibleItems[nextIdx];
+            const fromMasterIdx = designs.findIndex(d => d.id === designId);
+            const toMasterIdx = designs.findIndex(d => d.id === targetDesign.id);
+            if (fromMasterIdx === -1 || toMasterIdx === -1) return;
+
+            const [moved] = designs.splice(fromMasterIdx, 1);
+            designs.splice(toMasterIdx, 0, moved);
+
+            saveCatalog();
+            renderAll();
+
+            const movedCard = document.getElementById(`card-${designId}`);
+            if (movedCard) {
+                movedCard.classList.add('card-highlight-pulse');
+                setTimeout(() => movedCard.classList.remove('card-highlight-pulse'), 1400);
+            }
+        }
+
+        function onDesignDragStart(event, designId, yearKey) {
+            state.draggingDesignId = designId;
+            state.draggingYearKey = String(yearKey);
+            if (event.dataTransfer) {
+                event.dataTransfer.effectAllowed = 'move';
+                try { event.dataTransfer.setData('text/plain', designId); } catch (err) {}
+            }
+            const card = event.currentTarget;
+            if (card) setTimeout(() => card.classList.add('patch-card-dragging'), 0);
+        }
+
+        function onDesignDragOver(event, targetDesignId, yearKey) {
+            if (!state.draggingDesignId || state.draggingDesignId === targetDesignId) return;
+            if (state.draggingYearKey !== String(yearKey)) return;
+            event.preventDefault();
+            if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+            if (event.currentTarget) event.currentTarget.classList.add('patch-card-drag-over');
+        }
+
+        function onDesignDragLeave(event) {
+            if (event.currentTarget) event.currentTarget.classList.remove('patch-card-drag-over');
+        }
+
+        function onDesignDrop(event, targetDesignId, yearKey) {
+            event.preventDefault();
+            if (event.currentTarget) event.currentTarget.classList.remove('patch-card-drag-over');
+            const draggedId = state.draggingDesignId;
+            const draggedYear = state.draggingYearKey;
+            state.draggingDesignId = null;
+            state.draggingYearKey = null;
+            if (!draggedId || draggedId === targetDesignId || draggedYear !== String(yearKey)) return;
+
+            const fromIdx = designs.findIndex(d => d.id === draggedId);
+            const toIdx = designs.findIndex(d => d.id === targetDesignId);
+            if (fromIdx === -1 || toIdx === -1) return;
+
+            const [draggedDesign] = designs.splice(fromIdx, 1);
+            designs.splice(toIdx, 0, draggedDesign);
+
+            saveCatalog();
+            renderAll();
+
+            const visibleInYear = getFilteredItems().filter(d => String(d.year) === String(yearKey));
+            const newPos = visibleInYear.findIndex(d => d.id === draggedId) + 1;
+            showToast(`"${draggedDesign.title}" movido para a posição #${newPos || 1}.`);
+
+            setTimeout(() => {
+                const movedCard = document.getElementById(`card-${draggedId}`);
+                if (movedCard) {
+                    movedCard.classList.add('card-highlight-pulse');
+                    setTimeout(() => movedCard.classList.remove('card-highlight-pulse'), 1600);
+                }
+            }, 60);
+        }
+
+        function onDesignDragEnd() {
+            state.draggingDesignId = null;
+            state.draggingYearKey = null;
+            document.querySelectorAll('.patch-card-dragging, .patch-card-drag-over').forEach(el => {
+                el.classList.remove('patch-card-dragging', 'patch-card-drag-over');
+            });
+        }
+
+        /* ==================== FILTROS & DENSIDADE ==================== */
+        function setYear(yr) {
+            state.year = yr;
+            renderAll();
+        }
+
+        function setGroupFilter(val) {
+            state.group = val;
+            renderAll();
+        }
+
+        function setSearch(val) {
+            state.search = val;
+            renderAll();
+        }
+
+        function setColumns(cols) {
+            state.columns = cols;
+            const b3 = document.getElementById('btn-cols-3');
+            const b4 = document.getElementById('btn-cols-4');
+            if (cols === 3) {
+                b3.className = 'px-2.5 py-1 rounded-md font-mono text-[10px] bg-indigoDeep/80 text-goldLight transition-colors';
+                b4.className = 'px-2.5 py-1 rounded-md font-mono text-[10px] text-txtMuted hover:text-txtPrimary transition-colors';
+            } else {
+                b4.className = 'px-2.5 py-1 rounded-md font-mono text-[10px] bg-indigoDeep/80 text-goldLight transition-colors';
+                b3.className = 'px-2.5 py-1 rounded-md font-mono text-[10px] text-txtMuted hover:text-txtPrimary transition-colors';
+            }
+            renderAll();
+        }
+
+        function resetCurrentTabFilters() {
+            state.year = 'todos';
+            state.group = 'todos';
+            state.search = '';
+            document.getElementById('gallery-search').value = '';
+            renderAll();
+        }
+
+        /* ==================== GERIR CATÁLOGO ==================== */
+        function isEditModeAllowed() {
+            const cfg = window.SAMDOM_CONFIG && window.SAMDOM_CONFIG.modoEdicao;
+            if (cfg === false || cfg === 'false') return false;
+            if (cfg === true || cfg === 'true') return true;
+            if (isPreviewSandbox()) return true;
+            try {
+                const proto = window.location.protocol;
+                const host = (window.location.hostname || '').toLowerCase();
+                if (proto === 'file:') return true;
+                if (host === '' || host === 'localhost' || host === '127.0.0.1' || host === '[::1]') return true;
+                return false;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function applyEditVisibility() {
+            if (!isEditModeAllowed()) {
+                state.manageMode = false;
+                const btn = document.getElementById('btn-manage-mode');
+                const bar = document.getElementById('manage-toolbar');
+                if (btn) btn.classList.add('hidden');
+                if (bar) bar.classList.add('hidden');
+            }
+        }
+
+        function toggleManageMode() {
+            if (!isEditModeAllowed()) return;
+            state.manageMode = !state.manageMode;
+            const btn = document.getElementById('btn-manage-mode');
+            const dot = document.getElementById('manage-dot');
+            const bar = document.getElementById('manage-toolbar');
+
+            btn.classList.toggle('border-gold/70', state.manageMode);
+            btn.classList.toggle('text-goldLight', state.manageMode);
+            btn.classList.toggle('bg-indigoDeep/40', state.manageMode);
+            dot.classList.toggle('bg-gold', state.manageMode);
+            dot.classList.toggle('bg-txtMuted', !state.manageMode);
+            bar.classList.toggle('hidden', !state.manageMode);
+
+            renderAll();
+            if (state.activeInspectorId) {
+                document.getElementById('inspector-manage-actions').classList.toggle('hidden', !state.manageMode);
+            }
+        }
+
+        /* ==================== COMPRESSÃO DE IMAGEM & DETEÇÃO DE PASTA LOCAL ==================== */
+        function optimizeImageFile(file, callback) {
+            if (!file) return;
+            if (file.type === 'image/svg+xml' || file.name.toLowerCase().endsWith('.svg')) {
+                const reader = new FileReader();
+                reader.onload = (e) => callback(e.target.result);
+                reader.readAsDataURL(file);
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 540;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.clearRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    const isJpeg = file.type === 'image/jpeg' || file.type === 'image/jpg';
+                    let dataUrl;
+                    try {
+                        dataUrl = isJpeg ? canvas.toDataURL('image/jpeg', 0.82) : canvas.toDataURL('image/webp', 0.82);
+                        if (!isJpeg && (!dataUrl || !dataUrl.startsWith('data:image/webp'))) {
+                            dataUrl = canvas.toDataURL('image/png');
+                        }
+                    } catch (err) {
+                        dataUrl = canvas.toDataURL('image/png');
+                    }
+                    callback(dataUrl);
+                };
+                img.onerror = () => callback(e.target.result);
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function probeLocalCandidatePaths(candidates, index, onFound, onNone) {
+            if (index >= candidates.length) {
+                onNone();
+                return;
+            }
+            const relPath = candidates[index];
+            const probe = new Image();
+            probe.onload = () => onFound(relPath);
+            probe.onerror = () => probeLocalCandidatePaths(candidates, index + 1, onFound, onNone);
+            probe.src = relPath;
+        }
+
+        function resolveFileOrOptimize(file, yearHint, callback) {
+            if (!file) return;
+            if (!isPreviewSandbox()) {
+                const yr = yearHint || document.getElementById('form-year')?.value || new Date().getFullYear();
+                const candidates = [
+                    `imagens/${file.name}`,
+                    `imagens/patches/${yr}/${file.name}`,
+                    `imagens/patches/${file.name}`,
+                    `imagens/designs/${file.name}`
+                ];
+                probeLocalCandidatePaths(
+                    candidates,
+                    0,
+                    (foundPath) => callback(foundPath, `Ficheiro local (0 KB): ${foundPath}`),
+                    () => optimizeImageFile(file, (dataUrl) => callback(dataUrl, `Ficheiro otimizado: ${file.name}`))
+                );
+                return;
+            }
+            optimizeImageFile(file, (dataUrl) => callback(dataUrl, `Ficheiro otimizado: ${file.name}`));
+        }
+
+        function quickReplaceImage(event, designId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const item = findDesignById(designId);
+            if (!item) return;
+            resolveFileOrOptimize(file, item.year, (imgSrc) => {
+                item.image = imgSrc;
+                saveCatalog();
+                renderAll();
+                if (state.activeInspectorId === designId) {
+                    populateInspector(item);
+                }
+                showToast(`Imagem atualizada em "${item.title}".`);
+            });
+            event.target.value = '';
+        }
+
+        /* ==================== MODAL ADICIONAR / EDITAR DESIGN ==================== */
+        function getSelectedFormType() {
+            const checked = document.querySelector('input[name="form-type"]:checked');
+            return checked ? checked.value : 'Militar';
+        }
+
+        function populateDesignPositionOptions(type, year, editId = '') {
+            const posSelect = document.getElementById('form-design-position');
+            if (!posSelect) return;
+            const yr = String(year || new Date().getFullYear());
+            const siblings = getDesignsInYear(type, yr).filter(d => d.id !== editId);
+            const options = [
+                `<option value="0">Início do ano (1.º lugar)</option>`
+            ];
+            siblings.forEach((d, idx) => {
+                const rawTitle = d.title || 'Design';
+                const shortName = rawTitle.length > 42 ? `${rawTitle.slice(0, 42)}…` : rawTitle;
+                const isLast = idx === siblings.length - 1;
+                const label = isLast
+                    ? `Fim do ano (depois de: ${idx + 1}. ${shortName})`
+                    : `Depois de: ${idx + 1}. ${shortName}`;
+                options.push(`<option value="${idx + 1}">${escapeHtml(label)}</option>`);
+            });
+            posSelect.innerHTML = options.join('');
+
+            if (editId) {
+                const allInYear = getDesignsInYear(type, yr);
+                const currIdx = allInYear.findIndex(d => d.id === editId);
+                posSelect.value = currIdx >= 0 ? String(currIdx) : String(siblings.length);
+            } else {
+                posSelect.value = '0';
+            }
+        }
+
+        function refreshDesignPositionFromForm() {
+            const type = getSelectedFormType();
+            const editId = document.getElementById('form-design-id')?.value || '';
+            const yr = document.getElementById('form-year')?.value || String(new Date().getFullYear());
+            populateDesignPositionOptions(type, yr, editId);
+        }
+
+        function syncFormTypeLabels() {
+            const type = getSelectedFormType();
+            const isMilitar = type === 'Militar';
+            document.getElementById('form-group-label').textContent = isMilitar ? 'Unidade *' : 'Entidade / Categoria *';
+            document.getElementById('form-group').placeholder = isMilitar ? 'Ex: BA5, CA, EMFA...' : 'Ex: Desporto, Empresas, Clube...';
+            document.getElementById('form-group-hint').textContent = isMilitar
+                ? 'Escolhe da lista ou escreve uma nova unidade — entra logo nos filtros.'
+                : 'Escolhe da lista ou escreve uma nova entidade — entra logo nos filtros.';
+
+            const existing = getSortedGroups(getItemsForTab(type), type);
+            const presets = isMilitar ? PRESET_MILITARY_UNITS : PRESET_CIVIL_ENTITIES;
+            const merged = [...new Set([...existing, ...presets])];
+            document.getElementById('group-suggestions-list').innerHTML = merged
+                .map(g => `<option value="${escapeHtml(g)}"></option>`)
+                .join('');
+
+            const existingPurposes = [...new Set(getItemsForTab(type).map(d => (d.purpose || '').trim()).filter(Boolean))];
+            const purposePresets = isMilitar ? PRESET_MILITARY_PURPOSES : PRESET_CIVIL_PURPOSES;
+            const mergedPurposes = [...new Set([...purposePresets, ...existingPurposes])];
+            const purposeListEl = document.getElementById('purpose-suggestions-list');
+            if (purposeListEl) {
+                purposeListEl.innerHTML = mergedPurposes
+                    .map(p => `<option value="${escapeHtml(p)}"></option>`)
+                    .join('');
+            }
+
+            refreshDesignPositionFromForm();
+        }
+
+        function openDesignModal(editId = null, prefillYear = null) {
+            const form = document.getElementById('design-form');
+            form.reset();
+            state.formPendingImage = '';
+            state.isProcessingImage = false;
+            document.getElementById('form-design-id').value = '';
+
+            if (editId) {
+                const item = findDesignById(editId);
+                if (!item) return;
+                document.getElementById('design-modal-title').textContent = 'Editar Design';
+                document.getElementById('form-design-id').value = item.id;
+                document.querySelectorAll('input[name="form-type"]').forEach(r => {
+                    r.checked = (r.value === item.type);
+                });
+                syncFormTypeLabels();
+
+                document.getElementById('form-title').value = item.title;
+                document.getElementById('form-year').value = item.year;
+                document.getElementById('form-group').value = item.group;
+                document.getElementById('form-purpose').value = item.purpose !== undefined ? item.purpose : inferDesignPurpose(item);
+                document.getElementById('form-notes').value = item.notes || '';
+
+                if (item.image) {
+                    state.formPendingImage = item.image;
+                    if (!item.image.startsWith('data:')) {
+                        document.getElementById('form-image-path').value = item.image;
+                    }
+                    showFormImagePreview(item.image, item.image.startsWith('data:') ? 'Imagem carregada do computador' : item.image);
+                } else {
+                    clearFormImagePreview();
+                }
+            } else {
+                document.getElementById('design-modal-title').textContent = 'Adicionar Novo Design';
+                document.querySelectorAll('input[name="form-type"]').forEach(r => {
+                    r.checked = (r.value === state.activeTab);
+                });
+                syncFormTypeLabels();
+
+                document.getElementById('form-year').value = prefillYear || (state.year !== 'todos' ? Number(state.year) : new Date().getFullYear());
+                document.getElementById('form-group').value = state.group !== 'todos' ? state.group : '';
+                document.getElementById('form-purpose').value = '';
+                clearFormImagePreview();
+            }
+
+            refreshDesignPositionFromForm();
+            document.getElementById('design-form-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDesignModal() {
+            document.getElementById('design-form-modal').classList.add('hidden');
+            if (!state.activeInspectorId) document.body.style.overflow = '';
+        }
+
+        function showFormImagePreview(src, label) {
+            document.getElementById('form-preview-img').src = src;
+            document.getElementById('form-preview-info').textContent = label || '';
+            document.getElementById('form-preview-wrap').classList.remove('hidden');
+            document.getElementById('form-clear-img-btn').classList.remove('hidden');
+        }
+
+        function clearFormImagePreview() {
+            state.formPendingImage = '';
+            document.getElementById('form-image-file').value = '';
+            document.getElementById('form-image-path').value = '';
+            document.getElementById('form-preview-img').removeAttribute('src');
+            document.getElementById('form-preview-wrap').classList.add('hidden');
+            document.getElementById('form-clear-img-btn').classList.add('hidden');
+        }
+
+        function handleFormFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            document.getElementById('form-image-path').value = '';
+            state.isProcessingImage = true;
+            const submitBtn = document.getElementById('form-submit-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'A processar imagem...';
+            }
+            const yrVal = parseInt(document.getElementById('form-year').value, 10) || new Date().getFullYear();
+            resolveFileOrOptimize(file, yrVal, (imgSrc, label) => {
+                state.formPendingImage = imgSrc;
+                if (!imgSrc.startsWith('data:')) {
+                    document.getElementById('form-image-path').value = imgSrc;
+                }
+                showFormImagePreview(imgSrc, label);
+                state.isProcessingImage = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Guardar Design';
+                }
+            });
+        }
+
+        function handleFormPathInput(val) {
+            const trimmed = val.trim();
+            if (trimmed) {
+                state.formPendingImage = trimmed;
+                showFormImagePreview(trimmed, `Caminho relativo: ${trimmed}`);
+            } else {
+                state.formPendingImage = '';
+                document.getElementById('form-preview-wrap').classList.add('hidden');
+                document.getElementById('form-clear-img-btn').classList.add('hidden');
+            }
+        }
+
+        function submitDesignForm(event) {
+            event.preventDefault();
+            if (state.isProcessingImage) {
+                showToast('Aguarda um segundo enquanto a imagem termina de carregar...');
+                return;
+            }
+            const editId = document.getElementById('form-design-id').value;
+            const type = getSelectedFormType();
+            const title = document.getElementById('form-title').value.trim();
+            const year = parseInt(document.getElementById('form-year').value, 10);
+            const rawGroup = document.getElementById('form-group').value.trim();
+            const group = rawGroup || 'Outros';
+            const purpose = document.getElementById('form-purpose').value.trim();
+            const notes = document.getElementById('form-notes').value.trim();
+            const pathInput = document.getElementById('form-image-path').value.trim();
+            const finalImage = pathInput || state.formPendingImage || '';
+            const posEl = document.getElementById('form-design-position');
+            const targetPos = posEl ? parseInt(posEl.value, 10) : 0;
+
+            if (!title || isNaN(year) || year < 1980 || year > 2099) {
+                showToast('Indica um título e um ano válido (ex: 2026).');
+                return;
+            }
+
+            let targetId = editId;
+            if (editId) {
+                const existing = findDesignById(editId);
+                if (existing) {
+                    existing.type = type;
+                    existing.title = title;
+                    existing.year = year;
+                    existing.group = group;
+                    existing.purpose = purpose;
+                    existing.notes = notes;
+                    existing.image = finalImage;
+                    insertDesignInYearAt(existing, targetPos);
+                }
+                showToast(`"${title}" atualizado (${group} · ${year}).`);
+            } else {
+                targetId = (type === 'Civil' ? 'c' : 'm') + year + '-' + Date.now();
+                const newItem = {
+                    id: targetId,
+                    type,
+                    year,
+                    group,
+                    purpose,
+                    title,
+                    notes: notes || `Design vetorial ${type === 'Civil' ? 'civil' : 'militar'} (${group}).`,
+                    image: finalImage
+                };
+                insertDesignInYearAt(newItem, targetPos);
+                showToast(`"${title}" guardado em ${type === 'Civil' ? 'Civis' : 'Militares'} (${year} · ${group}).`);
+            }
+
+            saveCatalog();
+            closeDesignModal();
+
+            if (state.activeTab !== type) {
+                switchTab(type, true);
+            } else {
+                if (state.year !== 'todos' && String(state.year) !== String(year)) state.year = 'todos';
+                if (state.group !== 'todos' && state.group !== group) state.group = 'todos';
+                renderAll();
+            }
+
+            if (state.activeInspectorId === targetId) {
+                const updated = findDesignById(targetId);
+                if (updated) populateInspector(updated);
+            }
+
+            setTimeout(() => {
+                const card = document.getElementById(`card-${targetId}`);
+                if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.classList.add('card-highlight-pulse');
+                    setTimeout(() => card.classList.remove('card-highlight-pulse'), 3600);
+                }
+            }, 120);
+        }
+
+        /* ==================== ELIMINAR / LIMPAR / EXPORTAR / IMPORTAR / COPIAR JS ==================== */
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            state.confirmCallback = onConfirm;
+            document.getElementById('confirm-ok-btn').onclick = () => {
+                const cb = state.confirmCallback;
+                closeConfirmModal();
+                if (cb) cb();
+            };
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            state.confirmCallback = null;
+        }
+
+        function askDeleteDesign(designId) {
+            const item = findDesignById(designId);
+            if (!item) return;
+            openConfirmModal(
+                'Eliminar Design',
+                `Queres mesmo remover "${item.title}" (${item.group} · ${item.year}) do catálogo?`,
+                () => {
+                    designs = designs.filter(d => d.id !== designId);
+                    saveCatalog();
+                    if (state.activeInspectorId === designId) closeInspector();
+                    renderAll();
+                    showToast(`"${item.title}" removido.`);
+                }
+            );
+        }
+
+        function askResetDefault() {
+            openConfirmModal(
+                'Limpar Catálogo',
+                'Esta ação vai remover todos os designs guardados neste navegador e deixar o catálogo vazio. Continuar?',
+                () => {
+                    const nowIso = new Date().toISOString();
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+                        localStorage.setItem(STORAGE_KEY + '_ts', nowIso);
+                        localStorage.setItem(STORAGE_KEY + '_user_cleared', nowIso);
+                    } catch (err) {}
+                    idbClearCatalog();
+                    designs = [];
+                    state.loadedTimestamp = Date.parse(nowIso) || Date.now();
+                    updateStorageStatusUI('local', getPayloadSizeMb(designs), false);
+                    resetCurrentTabFilters();
+                    showToast('Catálogo limpo — pronto para adicionares os teus designs manualmente.');
+                }
+            );
+        }
+
+        function exportCatalogJson() {
+            try {
+                const blob = new Blob([JSON.stringify(designs, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `samdom-patches-designs-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`Catálogo exportado (${designs.length} designs).`);
+            } catch (err) {
+                showToast('Não foi possível exportar o ficheiro JSON.');
+            }
+        }
+
+        function importCatalogJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const rawList = Array.isArray(parsed)
+                        ? parsed
+                        : (parsed && Array.isArray(parsed.designs) ? parsed.designs : null);
+                    if (!rawList) {
+                        showToast('O ficheiro JSON não contém uma lista válida.');
+                        return;
+                    }
+                    designs = normalizeDesignList(rawList);
+                    saveCatalog();
+                    resetCurrentTabFilters();
+                    showToast(`Importados ${designs.length} designs com sucesso.`);
+                } catch (err) {
+                    showToast('Erro ao interpretar o ficheiro JSON.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function copyJsArrayCode() {
+            const code = `const DEFAULT_DESIGNS = ${JSON.stringify(designs, null, 4)};`;
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Código JS copiado (${designs.length} designs). Cola-o em DEFAULT_DESIGNS.`);
+            } catch (err) {
+                showToast('Não foi possível copiar. Usa "Exportar JSON".');
+            }
+            document.body.removeChild(ta);
+        }
+
+        /* ==================== INSPETOR LIGHTBOX ==================== */
+        function openInspector(designId) {
+            const item = findDesignById(designId);
+            if (!item) return;
+            state.activeInspectorId = designId;
+            state.inspectorZoom = false;
+            populateInspector(item);
+            document.getElementById('inspector-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function populateInspector(item) {
+            const filtered = getFilteredItems();
+            const idx = filtered.findIndex(d => d.id === item.id);
+            const isMilitar = item.type === 'Militar';
+
+            const target = document.getElementById('inspector-patch-target');
+            target.innerHTML = getArtworkMarkup(item);
+            target.style.transform = 'scale(1)';
+            document.getElementById('zoom-badge').textContent = 'Zoom: 1.0x (Clicar para ampliar)';
+            document.getElementById('inspector-stage').classList.add('cursor-zoom-in');
+            document.getElementById('inspector-stage').classList.remove('cursor-zoom-out');
+
+            document.getElementById('inspector-group').textContent = item.group;
+            document.getElementById('inspector-year').textContent = item.year;
+            document.getElementById('inspector-type').textContent = isMilitar ? 'Militares' : 'Civis';
+            document.getElementById('inspector-title').textContent = item.title;
+            const purposeVal = (item.purpose !== undefined ? item.purpose : inferDesignPurpose(item)).trim();
+            document.getElementById('inspector-subtitle').textContent = purposeVal
+                ? `${purposeVal} · ${item.group} · ${item.year}`
+                : `${item.group} · ${item.year}`;
+
+            document.getElementById('meta-group-label').textContent = isMilitar ? 'Unidade' : 'Entidade';
+            document.getElementById('meta-group').textContent = item.group;
+            document.getElementById('meta-year').textContent = item.year;
+            document.getElementById('meta-type').textContent = isMilitar ? 'Patches Militares' : 'Patches Civis';
+            const metaPurposeEl = document.getElementById('meta-purpose');
+            if (metaPurposeEl) metaPurposeEl.textContent = purposeVal || '—';
+            document.getElementById('inspector-notes').textContent = item.notes || 'Design vetorial Sam Dom Designer.';
+
+            document.getElementById('inspector-counter').textContent = idx >= 0 ? `${idx + 1} / ${filtered.length}` : '1 / 1';
+
+            const varBox = document.getElementById('inspector-variant-box');
+            if (item.relatedId) {
+                const rel = findDesignById(item.relatedId);
+                if (rel) {
+                    varBox.classList.remove('hidden');
+                    document.getElementById('inspector-variant-label').textContent = `Alternar para: ${rel.title}`;
+                    document.getElementById('inspector-variant-btn').onclick = () => openInspector(rel.id);
+                } else {
+                    varBox.classList.add('hidden');
+                }
+            } else {
+                varBox.classList.add('hidden');
+            }
+
+            document.getElementById('inspector-manage-actions').classList.toggle('hidden', !state.manageMode);
+        }
+
+        function closeInspector() {
+            document.getElementById('inspector-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            state.activeInspectorId = null;
+        }
+
+        function navigateInspector(step) {
+            const filtered = getFilteredItems();
+            if (filtered.length === 0) return;
+            const currentIdx = filtered.findIndex(d => d.id === state.activeInspectorId);
+            const nextIdx = (currentIdx + step + filtered.length) % filtered.length;
+            openInspector(filtered[nextIdx].id);
+        }
+
+        function setInspectorContrast(cls, btn) {
+            const stage = document.getElementById('inspector-stage');
+            stage.classList.remove('bg-contrast-obsidian', 'bg-contrast-tactical', 'bg-contrast-desert', 'bg-contrast-light');
+            stage.classList.add(cls);
+            state.inspectorContrast = cls;
+            document.querySelectorAll('.contrast-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+        }
+
+        function toggleInspectorZoom() {
+            state.inspectorZoom = !state.inspectorZoom;
+            const target = document.getElementById('inspector-patch-target');
+            const stage = document.getElementById('inspector-stage');
+            target.style.transform = state.inspectorZoom ? 'scale(1.45)' : 'scale(1)';
+            document.getElementById('zoom-badge').textContent = state.inspectorZoom
+                ? 'Zoom: 1.45x (Clicar para reduzir)'
+                : 'Zoom: 1.0x (Clicar para ampliar)';
+            stage.classList.toggle('cursor-zoom-out', state.inspectorZoom);
+            stage.classList.toggle('cursor-zoom-in', !state.inspectorZoom);
+        }
+
+        function editActiveInspectorDesign() {
+            if (state.activeInspectorId) openDesignModal(state.activeInspectorId);
+        }
+
+        function replaceCurrentInspectorImage(event) {
+            if (state.activeInspectorId) quickReplaceImage(event, state.activeInspectorId);
+        }
+
+        // Efeito 3D subtil ao mover o rato no inspetor
+        const inspectorStageEl = document.getElementById('inspector-stage');
+        if (inspectorStageEl) {
+            inspectorStageEl.addEventListener('mousemove', (e) => {
+                const target = document.getElementById('inspector-patch-target');
+                if (!target) return;
+                const rect = inspectorStageEl.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                const scale = state.inspectorZoom ? 1.45 : 1;
+                target.style.transform = `perspective(900px) rotateY(${nx * 14}deg) rotateX(${ny * -14}deg) scale(${scale})`;
+            });
+            inspectorStageEl.addEventListener('mouseleave', () => {
+                const target = document.getElementById('inspector-patch-target');
+                if (!target) return;
+                const scale = state.inspectorZoom ? 1.45 : 1;
+                target.style.transform = `scale(${scale})`;
+            });
+        }
+
+        // Fechar modais ao clicar fora & Teclado
+        document.getElementById('inspector-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'inspector-modal') closeInspector();
+        });
+        document.getElementById('design-form-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'design-form-modal') closeDesignModal();
+        });
+        document.getElementById('confirm-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'confirm-modal') closeConfirmModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('confirm-modal').classList.contains('hidden')) {
+                if (e.key === 'Escape') closeConfirmModal();
+                return;
+            }
+            if (!document.getElementById('design-form-modal').classList.contains('hidden')) {
+                if (e.key === 'Escape') closeDesignModal();
+                return;
+            }
+            if (!state.activeInspectorId) return;
+            if (e.key === 'Escape') closeInspector();
+            if (e.key === 'ArrowRight') navigateInspector(1);
+            if (e.key === 'ArrowLeft') navigateInspector(-1);
+        });
+
+        /* ==================== NAVBAR, REDES SOCIAIS & PREVIEW GUARD ==================== */
+        const navEl = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (navEl) navEl.classList.toggle('is-scrolled', window.scrollY > 18);
+        }, { passive: true });
+
+        function toggleMobileNav() {
+            const mob = document.getElementById('mobile-nav');
+            if (mob) mob.classList.toggle('hidden');
+        }
+
+        function toggleMobileSubmenu(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        function toggleNavDropdown(btn) {
+            const wrap = btn.closest('.nav-dropdown');
+            const isOpen = wrap.classList.contains('open');
+            document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            if (!isOpen) wrap.classList.add('open');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-3');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-3');
+            }, 3400);
+        }
+
+        function syncFooterSocialLinks() {
+            try {
+                const raw = localStorage.getItem('samdom_sobre_profile_v1');
+                if (!raw) return;
+                const prof = JSON.parse(raw);
+                ['instagram', 'linkedin', 'facebook'].forEach(net => {
+                    const el = document.getElementById(`footer-${net}`);
+                    const url = typeof prof[net] === 'string' ? prof[net].trim() : '';
+                    if (el && url && /^https?:\/\//i.test(url)) el.href = url;
+                });
+            } catch (err) {
+                // Mantém links padrão
+            }
+        }
+
+        function loadExternalScript(src, onDone) {
+            const script = document.createElement('script');
+            script.src = src;
+            script.onload = () => { if (typeof onDone === 'function') onDone(); };
+            script.onerror = () => { if (typeof onDone === 'function') onDone(); };
+            document.body.appendChild(script);
+        }
+
+        function loadSharedCollectionScript(onDone) {
+            if (isPreviewSandbox()) {
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+            let pending = 2;
+            const doneOne = () => {
+                pending--;
+                if (pending <= 0 && typeof onDone === 'function') onDone();
+            };
+
+            if (window.SAMDOM_COLECAO_DATA) doneOne();
+            else loadExternalScript('dados-colecao.js', doneOne);
+
+            if (window.SAMDOM_DESIGNS_DATA) doneOne();
+            else loadExternalScript('dados-designs.js', doneOne);
+        }
+
+        function setupPreviewLinkGuard() {
+            if (!isPreviewSandbox()) return;
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('a[href]');
+                if (!link) return;
+                const href = (link.getAttribute('href') || '').trim();
+                if (!href || href.startsWith('#') || /^https?:\/\//i.test(href) || href.startsWith('mailto:')) {
+                    return;
+                }
+                e.preventDefault();
+                if (href === 'patches-designs.html') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const label = (link.textContent || href).replace(/\s+/g, ' ').trim();
+                    showToast(`Ligação pronta para ${href} (${label}) — ativa ao abrir na pasta local.`);
+                }
+            });
+        }
+
+        /* ==================== INICIALIZAÇÃO ==================== */
+        function initPatchesDesignsPage() {
+            initBrandLogos();
+            loadCatalog();
+            applyEditVisibility();
+            syncTabFromHash();
+            syncCollectionNavMenu();
+            syncFooterSocialLinks();
+            setupPreviewLinkGuard();
+            loadCatalogFromIndexedDBAsync();
+            loadSharedCollectionScript(() => {
+                const { list: sharedList, ts: sharedTs } = extractSharedDesignsPayload();
+                if (sharedList && sharedList.length > 0) {
+                    const userClearedTs = getUserClearedTimestamp();
+                    const bestLocalTs = Math.max(state.loadedTimestamp, getLocalSavedTimestamp());
+                    const shouldApplyFromFile =
+                        (designs.length === 0 && (!userClearedTs || sharedTs > userClearedTs)) ||
+                        !bestLocalTs ||
+                        sharedTs > bestLocalTs;
+
+                    if (shouldApplyFromFile) {
+                        designs = normalizeDesignList(sharedList);
+                        state.loadedTimestamp = Math.max(state.loadedTimestamp, sharedTs);
+                        state.storageBackend = 'file';
+                        renderAll();
+                        updateStorageStatusUI('file', getPayloadSizeMb(designs), false);
+                    }
+                }
+                applyEditVisibility();
+                syncCollectionNavMenu();
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initPatchesDesignsPage);
+        } else {
+            initPatchesDesignsPage();
+        }
+    </script>
+</body>
+</html>

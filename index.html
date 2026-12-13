@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAM DOM DESIGNER — Heráldica Militar, Patches &amp; Challenge Coins</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-55N4PEHS8N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-55N4PEHS8N');
+    </script>
+
+    <!-- Google Fonts: Barlow Condensed, Oswald, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Barlow Condensed"', '"Oswald"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#07090F',
+                        surface: '#0D111E',
+                        surfaceElevated: '#131826',
+                        card: '#0E1322',
+                        indigoDeep: '#3E2B6B',
+                        indigoGlow: '#5B3FD9',
+                        indigoSoft: '#8B72FF',
+                        gold: '#D4AF37',
+                        goldLight: '#E6C767',
+                        txtPrimary: '#F5F7FA',
+                        txtSecondary: '#9BA6BC',
+                        txtMuted: '#64708A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== BASE & ATMOSFERA TÁTICA ==================== */
+        :root {
+            --bg-obsidian: #07090F;
+            --indigo-deep: #3E2B6B;
+            --indigo-glow: #5B3FD9;
+            --indigo-soft: #8B72FF;
+            --gold: #D4AF37;
+            --gold-light: #E6C767;
+        }
+
+        html, body {
+            background-color: var(--bg-obsidian);
+            color: #F5F7FA;
+            overflow-x: hidden;
+        }
+
+        /* Grelha HUD subtil (3% opacidade) + brilhos radiais índigo e dourado */
+        .tactical-bg {
+            background-color: #07090F;
+            background-image:
+                radial-gradient(circle at 14% 38%, rgba(62, 43, 107, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 86% 68%, rgba(91, 63, 217, 0.11) 0%, transparent 42%),
+                radial-gradient(circle at 52% 96%, rgba(212, 175, 55, 0.06) 0%, transparent 38%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+
+        /* ==================== NAVBAR SLIM (64px) ==================== */
+        .nav-bar {
+            background: transparent;
+            border-bottom: 1px solid transparent;
+            transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
+        }
+        .nav-bar.is-scrolled {
+            background: rgba(7, 9, 15, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom-color: rgba(139, 114, 255, 0.16);
+        }
+
+        .nav-active-underline {
+            background: linear-gradient(90deg, #5B3FD9 0%, #D4AF37 100%);
+        }
+
+        .nav-dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        }
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown.open .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* ==================== HERO COMPACTO DE ALTA NITIDEZ ==================== */
+        .hero-section {
+            height: 58vh;
+            min-height: 430px;
+            max-height: 510px;
+        }
+
+        /* Modo Nitidez Máxima (1:1): nunca amplia a imagem acima dos seus píxeis reais e funde suavemente as bordas */
+        .hero-img-native {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: right center;
+            image-rendering: -webkit-optimize-contrast;
+            -webkit-mask-image:
+                linear-gradient(90deg, transparent 0%, #000 14%, #000 100%),
+                linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                linear-gradient(90deg, transparent 0%, #000 14%, #000 100%),
+                linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+            mask-composite: intersect;
+        }
+
+        /* Modo Preencher Ecrã (Cover): para fotos de resolução muito elevada */
+        .hero-img-cover {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: right center;
+            image-rendering: -webkit-optimize-contrast;
+        }
+
+        /* Fade apenas atrás do texto à esquerda — lado direito 100% luminoso e sem escurecimento */
+        .hero-left-gradient {
+            background:
+                linear-gradient(90deg,
+                    #07090F 0%,
+                    rgba(7, 9, 15, 0.90) 30%,
+                    rgba(7, 9, 15, 0.32) 44%,
+                    rgba(7, 9, 15, 0) 54%),
+                linear-gradient(180deg,
+                    rgba(7, 9, 15, 0.14) 0%,
+                    rgba(7, 9, 15, 0) 10%,
+                    rgba(7, 9, 15, 0) 92%,
+                    rgba(7, 9, 15, 0.65) 100%);
+        }
+
+        .quote-vertical-bar {
+            background: linear-gradient(180deg, #5B3FD9 0%, #8B72FF 38%, #D4AF37 100%);
+        }
+
+        /* Botão Primário CTA */
+        .btn-primary-tactical {
+            background: linear-gradient(135deg, #3E2B6B 0%, #5B3FD9 100%);
+            border: 1px solid rgba(212, 175, 55, 0.48);
+            box-shadow: 0 10px 26px -8px rgba(91, 63, 217, 0.55);
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .btn-primary-tactical:hover {
+            transform: translateY(-1px);
+            border-color: #E6C767;
+            box-shadow: 0 14px 30px -8px rgba(91, 63, 217, 0.65), 0 0 18px -4px rgba(212, 175, 55, 0.35);
+        }
+
+        /* ==================== MANIFESTO COMPACTO ==================== */
+        .manifesto-strip {
+            background: rgba(13, 17, 30, 0.90);
+            border-top: 1px solid rgba(91, 63, 217, 0.42);
+            border-bottom: 1px solid rgba(62, 43, 107, 0.52);
+            border-left: 1px solid rgba(139, 114, 255, 0.14);
+            border-right: 1px solid rgba(139, 114, 255, 0.14);
+            box-shadow: 0 16px 36px -20px rgba(0, 0, 0, 0.85);
+        }
+
+        /* ==================== OS 3 PILARES UNIFORMES ==================== */
+        .pillar-card {
+            position: relative;
+            background: #0E1322;
+            border: 1px solid rgba(139, 114, 255, 0.16);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.52);
+            box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.88), 0 0 28px -10px rgba(91, 63, 217, 0.38);
+        }
+
+        .pillar-stage {
+            height: 288px;
+            background: radial-gradient(circle at 50% 50%, rgba(62, 43, 107, 0.22) 0%, rgba(7, 9, 15, 0.82) 74%);
+        }
+
+        .pillar-art {
+            width: 89%;
+            height: 89%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.82));
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pillar-card:hover .pillar-art {
+            transform: scale(1.045);
+        }
+        .pillar-art > svg,
+        .pillar-art > img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ==================== MOEDA 3D REAL (HOVER & CLICK) ==================== */
+        .coin-scene {
+            width: 224px;
+            height: 224px;
+            perspective: 1200px;
+            cursor: pointer;
+        }
+        .coin-disc {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.22, 0.8, 0.24, 1);
+        }
+        .coin-card:hover .coin-disc {
+            transform: rotateY(180deg);
+        }
+        .coin-disc.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .coin-card:hover .coin-disc.is-flipped {
+            transform: rotateY(0deg);
+        }
+
+        .coin-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow:
+                0 18px 32px rgba(0, 0, 0, 0.82),
+                inset 0 0 0 2px rgba(230, 199, 103, 0.32);
+        }
+        .coin-face > svg,
+        .coin-face > img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 9999px;
+        }
+        .coin-face-back {
+            transform: rotateY(180deg);
+        }
+        .coin-face:empty {
+            opacity: 0;
+            box-shadow: none;
+        }
+
+        .coin-face::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -130%;
+            width: 75%;
+            height: 140%;
+            background: linear-gradient(108deg, transparent 22%, rgba(255, 255, 255, 0.26) 50%, transparent 78%);
+            transform: skewX(-18deg);
+            transition: left 0.75s ease;
+            pointer-events: none;
+        }
+        .coin-card:hover .coin-face::after {
+            left: 145%;
+        }
+
+        /* ==================== OPINIÕES DOS VISITANTES ==================== */
+        .review-card {
+            position: relative;
+            background: linear-gradient(180deg, rgba(14, 19, 34, 0.94) 0%, rgba(10, 14, 25, 0.96) 100%);
+            border: 1px solid rgba(139, 114, 255, 0.16);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .review-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.45);
+            box-shadow: 0 20px 42px -18px rgba(0, 0, 0, 0.88), 0 0 24px -10px rgba(91, 63, 217, 0.32);
+        }
+        .review-card-featured {
+            border-color: rgba(212, 175, 55, 0.34);
+            background: linear-gradient(180deg, rgba(22, 24, 44, 0.94) 0%, rgba(11, 14, 25, 0.96) 100%);
+        }
+
+        .star-picker-btn {
+            transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease;
+        }
+        .star-picker-btn:hover {
+            transform: scale(1.14);
+        }
+        .star-picker-btn.is-lit {
+            color: #E6C767;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.42));
+        }
+
+        .section-divider-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(139, 114, 255, 0.32) 25%, rgba(212, 175, 55, 0.35) 50%, rgba(139, 114, 255, 0.32) 75%, transparent 100%);
+        }
+
+        /* Divisória subtil do rodapé */
+        .footer-hairline {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(91, 63, 217, 0.55) 30%, rgba(212, 175, 55, 0.45) 50%, rgba(62, 43, 107, 0.5) 70%, transparent 100%);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #07090F; }
+        ::-webkit-scrollbar-thumb { background: #1E2438; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    </style>
+
+    <!-- Gestor do Logo Original (imagens/New_Logo.png) seguro para Preview e pasta local -->
+    <script>
+        const BRAND_LOGO_CANDIDATES = [
+            'imagens/New_Logo.png',
+            'imagens/New_Logo.jpg',
+            'imagens/New_Logo.webp',
+            'imagens/New_Logo.svg'
+        ];
+
+        function isPreviewSandbox() {
+            try {
+                const proto = window.location.protocol;
+                if (proto === 'file:') return false;
+                const origin = window.location.origin;
+                const host = (window.location.hostname || '').toLowerCase();
+                return proto === 'about:' ||
+                    proto === 'blob:' ||
+                    proto === 'data:' ||
+                    origin === 'null' ||
+                    window.location.href === 'about:srcdoc' ||
+                    host.endsWith('usercontent.goog') ||
+                    host.endsWith('googleusercontent.com');
+            } catch (err) {
+                return true;
+            }
+        }
+
+        function handleBrandLogoError(imgEl) {
+            if (!imgEl) return;
+            const nextIdx = (parseInt(imgEl.dataset.try || '0', 10) || 0) + 1;
+            if (nextIdx < BRAND_LOGO_CANDIDATES.length) {
+                imgEl.dataset.try = String(nextIdx);
+                imgEl.src = BRAND_LOGO_CANDIDATES[nextIdx];
+            } else {
+                imgEl.onerror = null;
+                imgEl.remove();
+            }
+        }
+
+        function initBrandLogos() {
+            const slots = document.querySelectorAll('.brand-logo-slot');
+            if (isPreviewSandbox()) {
+                slots.forEach(slot => { slot.innerHTML = ''; });
+                return;
+            }
+            slots.forEach(slot => {
+                slot.innerHTML = `<img src="${BRAND_LOGO_CANDIDATES[0]}" data-try="0" alt="SAM DOM DESIGNER" class="w-full h-full object-contain" onerror="handleBrandLogoError(this)">`;
+            });
+        }
+    </script>
+</head>
+<body class="tactical-bg min-h-screen flex flex-col font-sans text-txtPrimary selection:bg-indigoGlow/35 selection:text-goldLight">
+
+    <!-- ==================== 1. NAVBAR SLIM STICKY (64px) ==================== -->
+    <header id="main-nav" class="nav-bar fixed top-0 inset-x-0 z-50 h-16">
+        <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+
+            <!-- Esquerda: Logo Original SAM DOM + Wordmark -->
+            <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+                <div id="brand-slot-nav" data-variant="icon" class="brand-logo-slot w-9 h-9 rounded-lg bg-black border border-gold/40 group-hover:border-gold p-0.5 flex items-center justify-center overflow-hidden transition-colors"></div>
+                <span class="font-display font-bold text-lg sm:text-xl tracking-[0.12em] uppercase text-txtPrimary group-hover:text-goldLight transition-colors">
+                    SAM DOM <span class="text-gold">DESIGNER</span>
+                </span>
+            </a>
+
+            <!-- Direita: Links de Navegação Desktop -->
+            <nav class="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
+                <a href="index.html" aria-current="page" class="relative px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtPrimary">
+                    <span>Página Inicial</span>
+                    <span class="nav-active-underline absolute left-3 right-3 bottom-0.5 h-[2px] rounded-full"></span>
+                </a>
+
+                <!-- Dropdown Patches Designs -->
+                <div class="nav-dropdown relative">
+                    <a href="patches-designs.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors inline-flex items-center gap-1">
+                        <span>Patches Designs</span>
+                        <svg class="w-3.5 h-3.5 text-txtMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-44">
+                        <div class="rounded-xl bg-[#0B0F1A] border border-indigoSoft/30 shadow-[0_20px_40px_rgba(0,0,0,0.92)] p-1.5 space-y-0.5">
+                            <a href="patches-designs.html#militares" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                <span>Militares</span>
+                                <span class="text-gold text-[10px]">→</span>
+                            </a>
+                            <a href="patches-designs.html#civis" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                <span>Civis</span>
+                                <span class="text-gold text-[10px]">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown Challenge Coins -->
+                <div class="nav-dropdown relative">
+                    <a href="challenge-coins.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors inline-flex items-center gap-1">
+                        <span>Challenge Coins</span>
+                        <svg class="w-3.5 h-3.5 text-txtMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-48">
+                        <div class="rounded-xl bg-[#0B0F1A] border border-indigoSoft/30 shadow-[0_20px_40px_rgba(0,0,0,0.92)] p-1.5 space-y-0.5">
+                            <a href="challenge-coins.html#designs" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                <span>Sam Dom Designs</span>
+                                <span class="text-gold text-[10px]">→</span>
+                            </a>
+                            <a href="challenge-coins.html#colecao" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                <span>Coleção</span>
+                                <span class="text-gold text-[10px]">→</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown Completo: Patches Coleção (Sincronizado com dados-colecao.js) -->
+                <div class="nav-dropdown relative">
+                    <a href="colecao.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors inline-flex items-center gap-1">
+                        <span>Patches Coleção</span>
+                        <svg class="w-3.5 h-3.5 text-txtMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-[590px]">
+                        <div class="rounded-2xl bg-[#0B0F1A] border border-indigoSoft/35 shadow-[0_24px_54px_rgba(0,0,0,0.96)] p-3 space-y-2.5">
+                            <a href="colecao.html" class="w-full px-3 py-2 rounded-xl text-xs font-semibold text-goldLight bg-indigoDeep/45 hover:bg-indigoDeep/70 border border-gold/25 flex items-center justify-between transition-colors">
+                                <span>Início da Coleção</span>
+                                <span class="font-mono text-[10px] tracking-wider uppercase">Ver Todas as Forças →</span>
+                            </a>
+                            <div class="grid grid-cols-12 gap-3 pt-1">
+                                <!-- Coluna Esquerda: Força Aérea Portuguesa -->
+                                <div class="col-span-5 pr-2 border-r border-white/10 space-y-0.5">
+                                    <a href="colecao.html#af-pt" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.14em] text-gold hover:bg-indigoDeep/35 transition-colors">
+                                        <span id="nav-colecao-fap-title">FAP · 9 Categorias</span>
+                                        <span>→</span>
+                                    </a>
+                                    <div id="nav-colecao-fap" class="space-y-0.5 max-h-[300px] overflow-y-auto pr-0.5">
+                                        <a href="colecao.html#fap-samdom" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Sam Dom Designs</a>
+                                        <a href="colecao.html#fap-unidades" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Unidades</a>
+                                        <a href="colecao.html#fap-esquadras" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Esquadras de Voo</a>
+                                        <a href="colecao.html#fap-aeronaves" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Aeronaves</a>
+                                        <a href="colecao.html#fap-exercicios" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Exercícios</a>
+                                        <a href="colecao.html#fap-missoes" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Missões e Destacamentos</a>
+                                        <a href="colecao.html#fap-cursos" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Cursos</a>
+                                        <a href="colecao.html#fap-aniversarios" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Aniversários e Eventos</a>
+                                        <a href="colecao.html#fap-nao-oficiais" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Não Oficiais</a>
+                                    </div>
+                                </div>
+
+                                <!-- Coluna Direita: Forças Aéreas + Outros Ramos / Outros -->
+                                <div class="col-span-7 flex flex-col justify-between space-y-2.5">
+                                    <div>
+                                        <a href="colecao.html" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.14em] text-gold hover:bg-indigoDeep/35 transition-colors mb-0.5">
+                                            <span id="nav-colecao-af-title">Forças Aéreas (14)</span>
+                                            <span>→</span>
+                                        </a>
+                                        <div id="nav-colecao-af" class="grid grid-cols-2 gap-0.5 max-h-[220px] overflow-y-auto pr-0.5">
+                                            <a href="colecao.html#af-pt" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Força Aérea Portuguesa</a>
+                                            <a href="colecao.html#af-us" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">United States Air Force</a>
+                                            <a href="colecao.html#af-it" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Aeronautica Militare</a>
+                                            <a href="colecao.html#af-es" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">El Ejército del Aire</a>
+                                            <a href="colecao.html#af-tr" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Türk Hava Kuvvetleri</a>
+                                            <a href="colecao.html#af-gr" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Πολεμική Αεροπορία</a>
+                                            <a href="colecao.html#af-be" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Armée Belge</a>
+                                            <a href="colecao.html#af-pl" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Wojska Lotnicze</a>
+                                            <a href="colecao.html#af-nl" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Koninklijke Luchtmacht</a>
+                                            <a href="colecao.html#af-ch" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Schweizer Luftwaffe</a>
+                                            <a href="colecao.html#af-uk" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Royal Air Force</a>
+                                            <a href="colecao.html#af-de" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Luftwaffe</a>
+                                            <a href="colecao.html#af-br" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Força Aérea Brasileira</a>
+                                            <a href="colecao.html#af-nato" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">NATO</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-2 border-t border-white/10">
+                                        <span id="nav-colecao-oth-title" class="block px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Outros Ramos / Outros (2)</span>
+                                        <div id="nav-colecao-oth" class="grid grid-cols-2 gap-0.5 max-h-[84px] overflow-y-auto pr-0.5">
+                                            <a href="colecao.html#oth-pt" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Portugal (Outros Ramos)</a>
+                                            <a href="colecao.html#oth-org" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Organizações</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="no-terreno.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors">
+                    No Terreno
+                </a>
+
+                <a href="sobre.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors">
+                    Sobre
+                </a>
+            </nav>
+
+            <!-- Botão Menu Mobile -->
+            <button type="button" onclick="toggleMobileNav()" aria-label="Menu" class="lg:hidden p-2 rounded-lg bg-surface/80 border border-white/10 text-txtPrimary hover:border-gold/50 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Mobile -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-indigoSoft/20 px-4 py-3 space-y-1 max-h-[82vh] overflow-y-auto">
+            <a href="index.html" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-gold bg-indigoDeep/30 border border-indigoGlow/30">Página Inicial</a>
+            <div class="pl-3 ml-2 border-l border-indigoDeep/70 space-y-1 py-1">
+                <a href="patches-designs.html" onclick="toggleMobileNav()" class="block px-2 font-mono text-[10px] uppercase tracking-widest text-txtMuted hover:text-txtPrimary">Patches Designs</a>
+                <a href="patches-designs.html#militares" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Militares</a>
+                <a href="patches-designs.html#civis" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Civis</a>
+            </div>
+            <div class="pl-3 ml-2 border-l border-indigoDeep/70 space-y-1 py-1">
+                <a href="challenge-coins.html" onclick="toggleMobileNav()" class="block px-2 font-mono text-[10px] uppercase tracking-widest text-txtMuted hover:text-txtPrimary">Challenge Coins</a>
+                <a href="challenge-coins.html#designs" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Sam Dom Designs</a>
+                <a href="challenge-coins.html#colecao" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Coleção</a>
+            </div>
+            <!-- Patches Coleção Mobile com Acordeões -->
+            <div class="pl-3 ml-2 border-l border-indigoDeep/70 space-y-1 py-1">
+                <a href="colecao.html" onclick="toggleMobileNav()" class="block px-2 font-mono text-[10px] uppercase tracking-widest text-txtMuted hover:text-txtPrimary">Patches Coleção</a>
+                <a href="colecao.html" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-goldLight hover:text-white">Início da Coleção</a>
+
+                <button type="button" onclick="toggleMobileSubmenu('mob-col-fap')" class="w-full text-left px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-white flex items-center justify-between">
+                    <span id="mob-col-fap-title">Força Aérea Portuguesa (9)</span><span class="font-mono text-[10px] text-gold">+</span>
+                </button>
+                <div id="mob-col-fap" class="hidden pl-3 border-l border-white/10 space-y-0.5 py-0.5">
+                    <a href="colecao.html#fap-samdom" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Sam Dom Designs</a>
+                    <a href="colecao.html#fap-unidades" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Unidades</a>
+                    <a href="colecao.html#fap-esquadras" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Esquadras de Voo</a>
+                    <a href="colecao.html#fap-aeronaves" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Aeronaves</a>
+                    <a href="colecao.html#fap-exercicios" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Exercícios</a>
+                    <a href="colecao.html#fap-missoes" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Missões e Destacamentos</a>
+                    <a href="colecao.html#fap-cursos" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Cursos</a>
+                    <a href="colecao.html#fap-aniversarios" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Aniversários e Eventos</a>
+                    <a href="colecao.html#fap-nao-oficiais" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Não Oficiais</a>
+                </div>
+
+                <button type="button" onclick="toggleMobileSubmenu('mob-col-af')" class="w-full text-left px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-white flex items-center justify-between">
+                    <span id="mob-col-af-title">Forças Aéreas (14)</span><span class="font-mono text-[10px] text-gold">+</span>
+                </button>
+                <div id="mob-col-af" class="hidden pl-3 border-l border-white/10 grid grid-cols-1 gap-0.5 py-0.5">
+                    <a href="colecao.html#af-pt" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Força Aérea Portuguesa</a>
+                    <a href="colecao.html#af-us" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">United States Air Force</a>
+                    <a href="colecao.html#af-it" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Aeronautica Militare</a>
+                    <a href="colecao.html#af-es" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">El Ejército del Aire</a>
+                    <a href="colecao.html#af-tr" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Türk Hava Kuvvetleri</a>
+                    <a href="colecao.html#af-gr" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Πολεμική Αεροπορία</a>
+                    <a href="colecao.html#af-be" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Armée Belge</a>
+                    <a href="colecao.html#af-pl" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Wojska Lotnicze</a>
+                    <a href="colecao.html#af-nl" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Koninklijke Luchtmacht</a>
+                    <a href="colecao.html#af-ch" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Schweizer Luftwaffe</a>
+                    <a href="colecao.html#af-uk" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Royal Air Force</a>
+                    <a href="colecao.html#af-de" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Luftwaffe</a>
+                    <a href="colecao.html#af-br" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Força Aérea Brasileira</a>
+                    <a href="colecao.html#af-nato" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">NATO</a>
+                </div>
+
+                <button type="button" onclick="toggleMobileSubmenu('mob-col-oth')" class="w-full text-left px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-white flex items-center justify-between">
+                    <span id="mob-col-oth-title">Outros Ramos / Outros (2)</span><span class="font-mono text-[10px] text-gold">+</span>
+                </button>
+                <div id="mob-col-oth" class="hidden pl-3 border-l border-white/10 space-y-0.5 py-0.5">
+                    <a href="colecao.html#oth-pt" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Portugal (Outros Ramos)</a>
+                    <a href="colecao.html#oth-org" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Organizações</a>
+                </div>
+            </div>
+            <a href="no-terreno.html" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-txtSecondary hover:text-txtPrimary">No Terreno</a>
+            <a href="sobre.html" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-txtSecondary hover:text-txtPrimary">Sobre</a>
+        </div>
+    </header>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+    <main class="flex-1">
+
+        <!-- ==================== 2. HERO CINEMATOGRÁFICO DE ALTA NITIDEZ ==================== -->
+        <section id="hero" class="hero-section relative w-full flex items-center overflow-hidden pt-16 bg-[#07090F]">
+
+            <!-- Camada da Foto Real do Hero (Carrega diretamente o ficheiro original sem imagem inicial por trás) -->
+            <div id="hero-custom-layer" class="hidden absolute inset-0 bg-[#07090F] flex items-center justify-end overflow-hidden">
+                <img id="hero-custom-img" alt="" aria-hidden="true" class="hero-img-native pointer-events-none" onerror="handleHeroImageError()">
+            </div>
+
+            <!-- Gradiente Esquerdo Suave (apenas atrás do texto, sem escurecer a foto à direita) -->
+            <div class="absolute inset-0 hero-left-gradient pointer-events-none"></div>
+
+            <!-- Conteúdo Principal Alinhado à Esquerda -->
+            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6">
+                <div class="max-w-2xl space-y-5">
+                    <!-- Eyebrow -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface/85 border border-indigoGlow/35 backdrop-blur-sm">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_#D4AF37]"></span>
+                        <span class="font-mono text-[10px] sm:text-[11px] tracking-[0.22em] text-goldLight uppercase">
+                            HERÁLDICA MILITAR &bull; DESIGN TÁTICO
+                        </span>
+                    </div>
+
+                    <!-- Elemento Focal: Citação do Coronel com barra vertical índigo → dourado -->
+                    <figure class="relative pl-5 sm:pl-6">
+                        <span class="quote-vertical-bar absolute left-0 top-1 bottom-1 w-[3px] rounded-full" aria-hidden="true"></span>
+                        <blockquote class="text-lg sm:text-xl lg:text-[1.45rem] italic font-medium text-white/95 leading-relaxed tracking-[-0.01em] max-w-xl">
+                            &ldquo;Simplesmente admirável, senão mesmo fantástico!... Excelente aproveitamento de um dom inato, com certeza!&rdquo;
+                        </blockquote>
+                        <figcaption class="mt-3.5 flex items-center gap-2.5">
+                            <span class="font-mono text-xs sm:text-[13px] font-semibold tracking-[0.2em] text-gold uppercase">
+                                ADÉRITO OLIVEIRA
+                            </span>
+                            <span class="text-txtMuted font-mono text-xs">—</span>
+                            <span class="font-mono text-xs sm:text-[13px] tracking-[0.2em] text-txtSecondary uppercase">
+                                COR FAP
+                            </span>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Botões de Ação -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button type="button" onclick="scrollToPillars()" class="btn-primary-tactical px-6 py-3 rounded-xl text-txtPrimary font-semibold text-xs uppercase tracking-[0.14em] inline-flex items-center gap-2">
+                            <span>Explorar Arquivo</span>
+                            <svg class="w-4 h-4 text-goldLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </button>
+                        <a href="patches-designs.html" class="px-6 py-3 rounded-xl bg-surface/75 hover:bg-surface text-txtPrimary font-semibold text-xs uppercase tracking-[0.14em] border border-white/15 hover:border-gold/55 backdrop-blur-md transition-all inline-flex items-center">
+                            Patches Designs
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botão de Edição do Hero (APENAS visível quando "Gerir Página" está ligado) -->
+            <div id="hero-manage-controls" class="hidden absolute bottom-4 right-4 sm:right-6 z-20">
+                <button type="button" onclick="openMediaModal('hero')" class="px-3.5 py-1.5 rounded-lg bg-obsidian/90 hover:bg-indigoDeep border border-gold/55 font-mono text-[11px] text-goldLight backdrop-blur-md transition-all">
+                    Editar Fundo do Hero
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 3. FAIXA COMPACTA DO MANIFESTO ==================== -->
+        <section id="manifesto" class="py-5 sm:py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="manifesto-strip relative rounded-2xl px-5 py-4 sm:px-7 sm:py-5 flex flex-col md:flex-row items-center gap-5 md:gap-7">
+                    <span class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-gold/65 rounded-tl-2xl pointer-events-none" aria-hidden="true"></span>
+                    <span class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-gold/65 rounded-br-2xl pointer-events-none" aria-hidden="true"></span>
+
+                    <!-- Esquerda: Logo Original SAM DOM (carregado automaticamente, sem opção de trocar foto) -->
+                    <div class="relative shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-black border border-indigoSoft/30 p-1 flex items-center justify-center shadow-inner overflow-hidden">
+                        <div id="brand-slot-manifesto" data-variant="full" class="brand-logo-slot w-full h-full flex items-center justify-center"></div>
+                    </div>
+
+                    <!-- Divisória Vertical -->
+                    <div class="hidden md:block w-px self-stretch bg-gradient-to-b from-transparent via-indigoSoft/35 to-transparent" aria-hidden="true"></div>
+
+                    <!-- Direita: Título Compacto + Texto -->
+                    <div class="flex-1 text-center md:text-left space-y-1.5">
+                        <h2 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-[0.06em] text-txtPrimary">
+                            DESENHAR O LEGADO <span class="text-goldLight">DE QUEM SERVE</span>
+                        </h2>
+                        <p class="text-sm text-txtSecondary leading-relaxed max-w-4xl">
+                            Um símbolo carrega o peso de um legado. Mais do que estética, a heráldica é o respeito profundo pela história, pelas missões e pelas pessoas que representam. Com rigor militar e precisão técnica, garanto que essa identidade transita de forma imaculada do ecrã para o terreno.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. OS 3 PILARES — GRELHA UNIFORME DE 3 COLUNAS ==================== -->
+        <section id="pilares" class="pt-4 pb-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
+
+                <!-- Cabeçalho Compacto + Botão "Gerir Página" -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                        <span class="block font-mono text-[11px] tracking-[0.22em] text-gold uppercase">PORTFÓLIO &amp; ARQUIVO</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-[0.04em] text-txtPrimary">
+                            EXPLORAR POR CATEGORIA
+                        </h2>
+                    </div>
+
+                    <!-- Botão Gerir Página (Desligado por defeito; oculto automaticamente na versão pública) -->
+                    <button type="button" id="btn-manage-mode" onclick="toggleManageMode()" class="self-start sm:self-auto px-3 py-1.5 rounded-lg border border-white/15 bg-surface/85 hover:border-gold/55 text-[11px] font-mono text-txtSecondary hover:text-goldLight inline-flex items-center gap-2 transition-all">
+                        <span id="manage-dot" class="w-1.5 h-1.5 rounded-full bg-txtMuted"></span>
+                        <span>Gerir Página</span>
+                    </button>
+                </div>
+
+                <!-- Barra de Gestão da Página Inicial (Oculta por defeito) -->
+                <div id="manage-toolbar" class="hidden rounded-xl bg-surface/90 border border-indigoSoft/25 p-3 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openMediaModal()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/60 text-xs font-semibold text-white inline-flex items-center gap-1.5 shadow-md transition-all">
+                            <span class="text-goldLight font-bold text-sm leading-none">+</span>
+                            <span>Gerir Imagens (Hero &amp; Categorias)</span>
+                        </button>
+
+                        <button type="button" onclick="openReviewsConfigModal()" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/55 border border-indigoSoft/45 hover:border-gold/65 font-mono text-[11px] text-indigoSoft hover:text-goldLight transition-colors">
+                            Configurar Opiniões (Sheets)
+                        </button>
+
+                        <button type="button" onclick="downloadSharedHomeJs()" title="Guarda as imagens e configurações da Página Inicial num ficheiro dados-home.js na pasta do site (para publicação online)" class="px-3 py-1.5 rounded-lg bg-indigoDeep/55 hover:bg-indigoGlow/80 border border-gold/55 font-mono text-[11px] text-goldLight transition-colors">
+                            Guardar dados-home.js
+                        </button>
+
+                        <button type="button" onclick="exportHomeMediaJson()" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-white/15 hover:border-indigoSoft/50 font-mono text-[11px] text-txtSecondary hover:text-txtPrimary transition-colors">
+                            Exportar JSON
+                        </button>
+
+                        <label class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-white/15 hover:border-indigoSoft/50 font-mono text-[11px] text-txtSecondary hover:text-txtPrimary cursor-pointer transition-colors">
+                            Importar JSON
+                            <input type="file" accept=".json,application/json" class="hidden" onchange="importHomeMediaJson(event)">
+                        </label>
+
+                        <button type="button" onclick="copyHomeMediaJsCode()" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-gold/35 hover:border-gold/75 font-mono text-[11px] text-goldLight transition-colors">
+                            Copiar Código JS
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span id="storage-status-badge" class="hidden sm:inline-block font-mono text-[10px] text-txtMuted uppercase tracking-wider">
+                            Guardado localmente
+                        </span>
+                        <button type="button" onclick="askResetDefaultMedia()" class="px-3 py-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/50 border border-red-500/30 hover:border-red-400/60 font-mono text-[11px] text-red-300 transition-colors">
+                            Repor Originais
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 Cartões Rigorosamente Uniformes -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    <!-- ========== CARTÃO 1: PATCHES DESIGNS ========== -->
+                    <article onclick="navigateToPage('patches-designs.html', 'Patches Designs')" class="pillar-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                        <div class="pillar-stage relative p-3 flex items-center justify-center overflow-hidden">
+                            <div onclick="event.stopPropagation()" class="manage-card-actions hidden absolute top-3 right-3 z-20">
+                                <button type="button" onclick="openMediaModal('designs')" class="px-2.5 py-1 rounded-md bg-obsidian/92 hover:bg-indigoDeep border border-gold/55 font-mono text-[10px] text-goldLight transition-colors">
+                                    Editar Imagem
+                                </button>
+                            </div>
+
+                            <div id="art-designs" class="pillar-art">
+                                <!-- Renderizado via JS -->
+                            </div>
+                        </div>
+
+                        <div class="p-6 border-t border-white/[0.07] flex-1 flex flex-col justify-between space-y-3">
+                            <div class="space-y-1.5">
+                                <h3 class="font-display font-bold text-2xl sm:text-[26px] uppercase tracking-[0.04em] text-txtPrimary group-hover:text-goldLight transition-colors">
+                                    PATCHES DESIGNS
+                                </h3>
+                                <p class="text-sm text-txtSecondary leading-relaxed">
+                                    Emblemas originais criados de raiz com rigor heráldico.
+                                </p>
+                            </div>
+                            <div class="pt-1 inline-flex items-center gap-2 font-mono text-xs tracking-[0.12em] uppercase text-gold group-hover:text-goldLight transition-colors">
+                                <span>Explorar Designs</span>
+                                <span class="transition-transform group-hover:translate-x-1">→</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ========== CARTÃO 2: CHALLENGE COINS (FLIP 3D REAL HOVER + CLICK) ========== -->
+                    <article onclick="navigateToPage('challenge-coins.html', 'Challenge Coins')" class="pillar-card coin-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                        <div class="pillar-stage relative p-3 flex flex-col items-center justify-center overflow-hidden">
+                            <div onclick="event.stopPropagation()" class="manage-card-actions hidden absolute top-3 right-3 z-20">
+                                <button type="button" onclick="openMediaModal('coinFront')" class="px-2.5 py-1 rounded-md bg-obsidian/92 hover:bg-indigoDeep border border-gold/55 font-mono text-[10px] text-goldLight transition-colors">
+                                    Frente / Verso
+                                </button>
+                            </div>
+
+                            <div class="coin-scene" onclick="event.stopPropagation(); toggleCoinFlip()" title="Clicar para virar a moeda">
+                                <div id="coin-3d-disc" class="coin-disc">
+                                    <div id="coin-front" class="coin-face">
+                                        <!-- Renderizado via JS -->
+                                    </div>
+                                    <div id="coin-back" class="coin-face coin-face-back">
+                                        <!-- Renderizado via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 border-t border-white/[0.07] flex-1 flex flex-col justify-between space-y-3">
+                            <div class="space-y-1.5">
+                                <h3 class="font-display font-bold text-2xl sm:text-[26px] uppercase tracking-[0.04em] text-txtPrimary group-hover:text-goldLight transition-colors">
+                                    CHALLENGE COINS
+                                </h3>
+                                <p class="text-sm text-txtSecondary leading-relaxed">
+                                    Moedas comemorativas em relevo metálico e acervo pessoal.
+                                </p>
+                            </div>
+                            <div class="pt-1 inline-flex items-center gap-2 font-mono text-xs tracking-[0.12em] uppercase text-gold group-hover:text-goldLight transition-colors">
+                                <span>Ver Challenge Coins</span>
+                                <span class="transition-transform group-hover:translate-x-1">→</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ========== CARTÃO 3: COLEÇÃO DE PATCHES ========== -->
+                    <article onclick="navigateToPage('colecao.html', 'Patches Coleção')" class="pillar-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+                        <div class="pillar-stage relative p-3 flex items-center justify-center overflow-hidden">
+                            <div onclick="event.stopPropagation()" class="manage-card-actions hidden absolute top-3 right-3 z-20">
+                                <button type="button" onclick="openMediaModal('colecao')" class="px-2.5 py-1 rounded-md bg-obsidian/92 hover:bg-indigoDeep border border-gold/55 font-mono text-[10px] text-goldLight transition-colors">
+                                    Editar Imagem
+                                </button>
+                            </div>
+
+                            <div id="art-collection" class="pillar-art">
+                                <!-- Renderizado via JS -->
+                            </div>
+                        </div>
+
+                        <div class="p-6 border-t border-white/[0.07] flex-1 flex flex-col justify-between space-y-3">
+                            <div class="space-y-1.5">
+                                <h3 class="font-display font-bold text-2xl sm:text-[26px] uppercase tracking-[0.04em] text-txtPrimary group-hover:text-goldLight transition-colors">
+                                    COLEÇÃO DE PATCHES
+                                </h3>
+                                <p class="text-sm text-txtSecondary leading-relaxed">
+                                    Forças Aéreas mundiais, NATO e Unidades da FAP.
+                                </p>
+                            </div>
+                            <div class="pt-1 inline-flex items-center gap-2 font-mono text-xs tracking-[0.12em] uppercase text-gold group-hover:text-goldLight transition-colors">
+                                <span>Explorar Coleção</span>
+                                <span class="transition-transform group-hover:translate-x-1">→</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4B. OPINIÕES DOS VISITANTES (GOOGLE SHEETS) ==================== -->
+        <section id="opinioes" class="pt-4 pb-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+                <div class="section-divider-line w-full"></div>
+
+                <!-- Cabeçalho + Resumo Global + Botão Deixar Opinião -->
+                <div class="pt-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="block font-mono text-[11px] tracking-[0.22em] text-gold uppercase">FEEDBACK DA COMUNIDADE</span>
+                        <div class="flex flex-wrap items-center gap-3.5">
+                            <h2 class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-[0.04em] text-txtPrimary">
+                                OPINIÕES DOS VISITANTES
+                            </h2>
+                            <!-- Pill de Média Global -->
+                            <div id="reviews-summary-pill" class="hidden inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface/90 border border-gold/35">
+                                <span id="reviews-avg-stars" class="inline-flex items-center gap-0.5 text-goldLight"></span>
+                                <span id="reviews-avg-score" class="font-mono text-xs font-semibold text-goldLight">5.0</span>
+                                <span class="text-txtMuted text-[10px]">•</span>
+                                <span id="reviews-total-count" class="font-mono text-[11px] text-txtSecondary">0 opiniões</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-txtSecondary max-w-2xl">
+                            A tua avaliação sobre o portfólio, os designs ou a coleção ajuda a evoluir este projeto.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button" onclick="openReviewsConfigModal()" class="manage-card-actions hidden px-3.5 py-2.5 rounded-xl bg-surfaceElevated hover:bg-indigoDeep/60 border border-indigoSoft/45 hover:border-gold/60 font-mono text-[11px] text-indigoSoft hover:text-goldLight transition-all">
+                            Ligação Sheets
+                        </button>
+                        <button type="button" onclick="openReviewModal()" class="btn-primary-tactical px-5 py-2.5 rounded-xl text-txtPrimary font-semibold text-xs uppercase tracking-[0.14em] inline-flex items-center gap-2">
+                            <span class="text-goldLight text-sm leading-none">+</span>
+                            <span>Deixar Opinião</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estado de Carregamento -->
+                <div id="reviews-loading" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="review-card rounded-2xl p-6 space-y-4 animate-pulse">
+                        <div class="h-4 w-28 rounded bg-white/10"></div>
+                        <div class="space-y-2">
+                            <div class="h-3 w-full rounded bg-white/[0.07]"></div>
+                            <div class="h-3 w-5/6 rounded bg-white/[0.07]"></div>
+                            <div class="h-3 w-2/3 rounded bg-white/[0.07]"></div>
+                        </div>
+                        <div class="pt-3 border-t border-white/[0.06] h-4 w-32 rounded bg-white/10"></div>
+                    </div>
+                    <div class="hidden md:block review-card rounded-2xl p-6 space-y-4 animate-pulse">
+                        <div class="h-4 w-28 rounded bg-white/10"></div>
+                        <div class="space-y-2">
+                            <div class="h-3 w-full rounded bg-white/[0.07]"></div>
+                            <div class="h-3 w-4/5 rounded bg-white/[0.07]"></div>
+                        </div>
+                        <div class="pt-3 border-t border-white/[0.06] h-4 w-32 rounded bg-white/10"></div>
+                    </div>
+                    <div class="hidden md:block review-card rounded-2xl p-6 space-y-4 animate-pulse">
+                        <div class="h-4 w-28 rounded bg-white/10"></div>
+                        <div class="space-y-2">
+                            <div class="h-3 w-full rounded bg-white/[0.07]"></div>
+                            <div class="h-3 w-3/4 rounded bg-white/[0.07]"></div>
+                        </div>
+                        <div class="pt-3 border-t border-white/[0.06] h-4 w-32 rounded bg-white/10"></div>
+                    </div>
+                </div>
+
+                <!-- Grelha de Opiniões Aprovadas -->
+                <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Renderizado via JS -->
+                </div>
+
+                <!-- Estado Vazio / Sem Opiniões Ainda -->
+                <div id="reviews-empty" class="hidden rounded-2xl bg-surface/75 border border-indigoSoft/20 px-6 py-9 text-center space-y-3">
+                    <div class="inline-flex items-center justify-center gap-1 text-gold/80">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                    </div>
+                    <h3 id="reviews-empty-title" class="font-display font-bold text-xl uppercase tracking-[0.05em] text-txtPrimary">
+                        Sê o primeiro a partilhar a tua opinião
+                    </h3>
+                    <p id="reviews-empty-desc" class="text-sm text-txtSecondary max-w-md mx-auto">
+                        Visita o arquivo e deixa a tua avaliação de 0 a 5 estrelas — as opiniões aprovadas aparecem aqui em destaque.
+                    </p>
+                    <p id="reviews-owner-setup-hint" class="hidden pt-1 font-mono text-[11px] text-goldLight/90">
+                        Modo edição detetado: liga o teu Google Sheets em <button type="button" onclick="openReviewsConfigModal()" class="underline hover:text-white">Configurar Opiniões</button> para ativar a publicação imediata.
+                    </p>
+                </div>
+
+                <!-- Botão Ver Mais / Menos Opiniões -->
+                <div id="reviews-more-wrap" class="hidden pt-1 flex justify-center">
+                    <button type="button" id="reviews-more-btn" onclick="toggleShowAllReviews()" class="px-5 py-2.5 rounded-xl bg-surface/90 hover:bg-indigoDeep/45 border border-white/15 hover:border-gold/55 font-mono text-[11px] uppercase tracking-[0.14em] text-txtSecondary hover:text-goldLight transition-all">
+                        Ver todas as opiniões
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 5. RODAPÉ ESTRUTURADO EM 3 COLUNAS ==================== -->
+    <footer class="bg-[#05070C]">
+        <div class="footer-hairline w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+
+                <!-- Coluna 1: Marca & Subtítulo -->
+                <div class="space-y-3">
+                    <a href="index.html" class="inline-flex items-center gap-2.5 group focus:outline-none">
+                        <div id="brand-slot-footer" data-variant="icon" class="brand-logo-slot w-9 h-9 rounded-lg bg-black border border-gold/40 group-hover:border-gold p-0.5 flex items-center justify-center overflow-hidden transition-colors"></div>
+                        <span class="font-display font-bold text-lg tracking-[0.12em] uppercase text-white group-hover:text-goldLight transition-colors">
+                            SAM DOM DESIGNER
+                        </span>
+                    </a>
+                    <p class="text-sm text-txtSecondary">
+                        Heráldica Militar, Patches &amp; Challenge Coins
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Navegação em 2 subcolunas -->
+                <div>
+                    <h3 class="font-mono text-[11px] tracking-[0.2em] text-txtMuted uppercase mb-4">
+                        NAVEGAÇÃO
+                    </h3>
+                    <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+                        <a href="index.html" class="text-goldLight font-medium transition-colors">Página Inicial</a>
+                        <a href="patches-designs.html" class="text-slate-300 hover:text-white transition-colors">Patches Designs</a>
+                        <a href="challenge-coins.html" class="text-slate-300 hover:text-white transition-colors">Challenge Coins</a>
+                        <a href="colecao.html" class="text-slate-300 hover:text-white transition-colors">Patches Coleção</a>
+                        <a href="no-terreno.html" class="text-slate-300 hover:text-white transition-colors">No Terreno</a>
+                        <a href="sobre.html" class="text-slate-300 hover:text-white transition-colors">Sobre</a>
+                    </div>
+                </div>
+
+                <!-- Coluna 3: Redes Sociais & Contacto -->
+                <div class="md:text-right">
+                    <h3 class="font-mono text-[11px] tracking-[0.2em] text-txtMuted uppercase mb-4">
+                        REDES SOCIAIS &amp; CONTACTO
+                    </h3>
+                    <div class="flex items-center md:justify-end gap-2.5">
+                        <a id="footer-instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.02] hover:border-indigoSoft hover:text-white flex items-center justify-center text-slate-300 transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                            </svg>
+                        </a>
+                        <a id="footer-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.02] hover:border-indigoSoft hover:text-white flex items-center justify-center text-slate-300 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.46 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.61V19.5H20.44V13.02Z"/>
+                            </svg>
+                        </a>
+                        <a id="footer-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.02] hover:border-indigoSoft hover:text-white flex items-center justify-center text-slate-300 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.17 2.1 15.94 2 14.64 2C11.93 2 10 3.66 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <a href="sobre.html" class="mt-4 inline-block font-mono text-[11px] tracking-[0.18em] text-gold hover:text-goldLight uppercase transition-colors">
+                        CONHECER O AUTOR &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Barra Inferior -->
+            <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] font-mono text-txtMuted">
+                <p>&copy; 2026 Sam Dom Design. Todos os direitos reservados.</p>
+                <p class="tracking-[0.18em] uppercase">PT-PT // HERÁLDICA &amp; AVIAÇÃO</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 6. MODAL GERIR IMAGENS DA PÁGINA INICIAL ==================== -->
+    <div id="media-form-modal" class="hidden fixed inset-0 z-[85] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
+        <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-surface border border-indigoSoft/30 rounded-2xl p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">Gerir Página Inicial</span>
+                    <h3 id="media-modal-title" class="font-display font-bold text-2xl uppercase tracking-wider text-txtPrimary">Imagens do Hero &amp; Categorias</h3>
+                </div>
+                <button type="button" onclick="closeMediaModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-obsidian border border-white/10 text-txtMuted hover:text-white flex items-center justify-center">&times;</button>
+            </div>
+
+            <form id="home-media-form" onsubmit="submitHomeMediaForm(event)" class="space-y-4 text-xs">
+                <p class="text-xs text-txtSecondary leading-relaxed">
+                    Escolhe os ficheiros da tua pasta <code class="font-mono text-goldLight">imagens/</code> (mantém os patches em <strong class="text-txtPrimary">PNG</strong> sem fundo; para o Hero, se pesar muitos MB, convém reduzir em JPG/WebP antes de publicar) ou indica o caminho relativo.
+                </p>
+
+                <!-- 1. Fundo do Hero -->
+                <div id="slot-box-hero" class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">1. Fundo do Hero</span>
+                        <button type="button" id="clear-hero-btn" onclick="clearSlotMedia('hero')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor padrão</button>
+                    </div>
+                    <input type="file" id="file-hero" accept="image/*" onchange="handleSlotFile(event, 'hero')" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
+                    <input type="text" id="path-hero" oninput="handleSlotPath(this.value, 'hero')" placeholder="Ou caminho relativo: imagens/Fundo Hero.jpg" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+
+                    <!-- Escolha do Enquadramento do Hero -->
+                    <div class="grid grid-cols-2 gap-2 pt-0.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="hero-fit" value="native" checked class="peer sr-only">
+                            <div class="px-2.5 py-1.5 rounded-lg bg-surface border border-white/15 peer-checked:bg-indigoDeep/70 peer-checked:border-gold/65 peer-checked:text-goldLight text-center font-mono text-[10px] uppercase tracking-wider text-txtSecondary transition-all">
+                                Sem Zoom (Nitidez 1:1)
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="hero-fit" value="cover" class="peer sr-only">
+                            <div class="px-2.5 py-1.5 rounded-lg bg-surface border border-white/15 peer-checked:bg-indigoDeep/70 peer-checked:border-gold/65 peer-checked:text-goldLight text-center font-mono text-[10px] uppercase tracking-wider text-txtSecondary transition-all">
+                                Preencher Altura (Cover)
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="preview-hero-wrap" class="hidden flex items-center gap-3 pt-1">
+                        <div class="w-20 h-12 rounded-lg bg-surfaceElevated border border-white/10 overflow-hidden shrink-0">
+                            <img id="preview-hero-img" alt="Hero" class="w-full h-full object-cover">
+                        </div>
+                        <span id="preview-hero-info" class="font-mono text-[10px] text-txtMuted break-all"></span>
+                    </div>
+                </div>
+
+                <!-- 2. Cartão 1: Patches Designs -->
+                <div id="slot-box-designs" class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">2. Cartão — Patches Designs</span>
+                        <button type="button" id="clear-designs-btn" onclick="clearSlotMedia('designs')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor padrão</button>
+                    </div>
+                    <input type="file" id="file-designs" accept="image/*,.svg" onchange="handleSlotFile(event, 'designs')" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
+                    <input type="text" id="path-designs" oninput="handleSlotPath(this.value, 'designs')" placeholder="Ou caminho relativo: imagens/pilar-designs.png" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                    <div id="preview-designs-wrap" class="hidden flex items-center gap-3 pt-1">
+                        <div class="w-14 h-14 rounded-lg bg-surfaceElevated border border-white/10 p-1 flex items-center justify-center shrink-0">
+                            <img id="preview-designs-img" alt="Patches Designs" class="max-w-full max-h-full object-contain">
+                        </div>
+                        <span id="preview-designs-info" class="font-mono text-[10px] text-txtMuted break-all"></span>
+                    </div>
+                </div>
+
+                <!-- 3. Cartão 2: Challenge Coins (Anverso & Reverso) -->
+                <div id="slot-box-coinFront" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="rounded-xl bg-obsidian/70 border border-gold/25 p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">3A. Coin — Anverso (Frente)</span>
+                            <button type="button" id="clear-coinFront-btn" onclick="clearSlotMedia('coinFront')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor</button>
+                        </div>
+                        <input type="file" id="file-coinFront" accept="image/*,.svg" onchange="handleSlotFile(event, 'coinFront')" class="w-full text-[11px] text-txtSecondary file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[10px] hover:file:bg-indigoGlow cursor-pointer">
+                        <input type="text" id="path-coinFront" oninput="handleSlotPath(this.value, 'coinFront')" placeholder="imagens/coin-frente.png" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-white/15 text-[11px] font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                        <div id="preview-coinFront-wrap" class="hidden flex items-center gap-2.5 pt-1">
+                            <div class="w-12 h-12 rounded-full bg-surfaceElevated border border-gold/30 p-1 flex items-center justify-center overflow-hidden shrink-0">
+                                <img id="preview-coinFront-img" alt="Anverso" class="w-full h-full object-contain rounded-full">
+                            </div>
+                            <span id="preview-coinFront-info" class="font-mono text-[10px] text-txtMuted truncate"></span>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-obsidian/70 border border-indigoSoft/30 p-3.5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-indigoSoft">3B. Coin — Reverso (Verso)</span>
+                            <button type="button" id="clear-coinBack-btn" onclick="clearSlotMedia('coinBack')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor</button>
+                        </div>
+                        <input type="file" id="file-coinBack" accept="image/*,.svg" onchange="handleSlotFile(event, 'coinBack')" class="w-full text-[11px] text-txtSecondary file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[10px] hover:file:bg-indigoGlow cursor-pointer">
+                        <input type="text" id="path-coinBack" oninput="handleSlotPath(this.value, 'coinBack')" placeholder="imagens/coin-verso.png" class="w-full px-2.5 py-1.5 rounded-lg bg-surface border border-white/15 text-[11px] font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                        <div id="preview-coinBack-wrap" class="hidden flex items-center gap-2.5 pt-1">
+                            <div class="w-12 h-12 rounded-full bg-surfaceElevated border border-indigoSoft/35 p-1 flex items-center justify-center overflow-hidden shrink-0">
+                                <img id="preview-coinBack-img" alt="Reverso" class="w-full h-full object-contain rounded-full">
+                            </div>
+                            <span id="preview-coinBack-info" class="font-mono text-[10px] text-txtMuted truncate"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Cartão 3: Coleção de Patches -->
+                <div id="slot-box-colecao" class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">4. Cartão — Coleção de Patches</span>
+                        <button type="button" id="clear-colecao-btn" onclick="clearSlotMedia('colecao')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor padrão</button>
+                    </div>
+                    <input type="file" id="file-colecao" accept="image/*,.svg" onchange="handleSlotFile(event, 'colecao')" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
+                    <input type="text" id="path-colecao" oninput="handleSlotPath(this.value, 'colecao')" placeholder="Ou caminho relativo: imagens/pilar-colecao.png" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                    <div id="preview-colecao-wrap" class="hidden flex items-center gap-3 pt-1">
+                        <div class="w-14 h-14 rounded-lg bg-surfaceElevated border border-white/10 p-1 flex items-center justify-center shrink-0">
+                            <img id="preview-colecao-img" alt="Coleção de Patches" class="max-w-full max-h-full object-contain">
+                        </div>
+                        <span id="preview-colecao-info" class="font-mono text-[10px] text-txtMuted break-all"></span>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-white/10">
+                    <button type="button" onclick="closeMediaModal()" class="px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-txtSecondary hover:text-white transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="home-media-submit-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/60 text-xs font-semibold text-white transition-all">
+                        Guardar Imagens
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 6B. MODAL DEIXAR OPINIÃO (VISITANTES) ==================== -->
+    <div id="review-form-modal" class="hidden fixed inset-0 z-[86] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+        <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-surface border border-indigoSoft/30 rounded-2xl p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">Avaliação do Site</span>
+                    <h3 id="review-modal-title" class="font-display font-bold text-2xl uppercase tracking-wider text-txtPrimary">Deixar a Tua Opinião</h3>
+                </div>
+                <button type="button" onclick="closeReviewModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-obsidian border border-white/10 text-txtMuted hover:text-white flex items-center justify-center">&times;</button>
+            </div>
+
+            <form id="visitor-review-form" onsubmit="submitVisitorReview(event)" class="space-y-4 text-xs">
+                <!-- Campo invisível anti-spam (honeypot) -->
+                <div class="hidden" aria-hidden="true">
+                    <label for="rv-website">Website</label>
+                    <input type="text" id="rv-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+
+                <!-- Seletor Interativo de 0 a 5 Estrelas -->
+                <div class="rounded-xl bg-obsidian/75 border border-white/10 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-txtMuted">Classificação (0 a 5 estrelas) *</span>
+                        <span id="rv-stars-readout" class="font-mono text-xs font-semibold text-goldLight">5 / 5 estrelas</span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-0.5">
+                        <div id="rv-stars-picker" class="flex items-center gap-1.5" onmouseleave="previewReviewStars(null)">
+                            <button type="button" data-star="1" onclick="selectReviewStars(1)" onmouseenter="previewReviewStars(1)" aria-label="1 estrela" class="star-picker-btn is-lit p-1 text-txtMuted focus:outline-none">
+                                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                            </button>
+                            <button type="button" data-star="2" onclick="selectReviewStars(2)" onmouseenter="previewReviewStars(2)" aria-label="2 estrelas" class="star-picker-btn is-lit p-1 text-txtMuted focus:outline-none">
+                                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                            </button>
+                            <button type="button" data-star="3" onclick="selectReviewStars(3)" onmouseenter="previewReviewStars(3)" aria-label="3 estrelas" class="star-picker-btn is-lit p-1 text-txtMuted focus:outline-none">
+                                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                            </button>
+                            <button type="button" data-star="4" onclick="selectReviewStars(4)" onmouseenter="previewReviewStars(4)" aria-label="4 estrelas" class="star-picker-btn is-lit p-1 text-txtMuted focus:outline-none">
+                                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                            </button>
+                            <button type="button" data-star="5" onclick="selectReviewStars(5)" onmouseenter="previewReviewStars(5)" aria-label="5 estrelas" class="star-picker-btn is-lit p-1 text-txtMuted focus:outline-none">
+                                <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>
+                            </button>
+                        </div>
+
+                        <button type="button" id="rv-zero-btn" onclick="selectReviewStars(0)" class="px-2.5 py-1 rounded-lg bg-surface border border-white/15 hover:border-gold/50 font-mono text-[10px] text-txtMuted hover:text-txtPrimary transition-colors">
+                            0 ★
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nome + Unidade / Contexto -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label for="rv-name" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Nome *</label>
+                        <input type="text" id="rv-name" required maxlength="60" placeholder="O teu nome" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold transition-colors">
+                    </div>
+                    <div>
+                        <label for="rv-role" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Unidade / Localidade (opcional)</label>
+                        <input type="text" id="rv-role" maxlength="60" placeholder="Ex: BA5, Colecionador, Leiria" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold transition-colors">
+                    </div>
+                </div>
+
+                <!-- Texto da Opinião -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label for="rv-comment" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted">A tua opinião sobre o site *</label>
+                        <span id="rv-char-count" class="font-mono text-[10px] text-txtMuted">0 / 500</span>
+                    </div>
+                    <textarea id="rv-comment" required rows="4" maxlength="500" oninput="updateReviewCharCount()" placeholder="Partilha o que achaste do portfólio, dos designs ou da coleção..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold resize-y transition-colors"></textarea>
+                </div>
+
+                <p class="text-[11px] text-txtMuted leading-relaxed">
+                    A tua opinião fica pendente de aprovação antes de surgir publicamente na página inicial.
+                </p>
+
+                <!-- Feedback de Submissão -->
+                <div id="rv-form-feedback" class="hidden rounded-xl p-3.5 text-xs leading-relaxed"></div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-white/10">
+                    <button type="button" onclick="closeReviewModal()" class="px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-txtSecondary hover:text-white transition-colors">
+                        Fechar
+                    </button>
+                    <button type="submit" id="rv-submit-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/60 text-xs font-semibold text-white transition-all">
+                        Enviar Opinião
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 6C. MODAL CONFIGURAR GOOGLE SHEETS (APENAS MODO EDIÇÃO) ==================== -->
+    <div id="reviews-config-modal" class="hidden fixed inset-0 z-[87] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reviews-config-title">
+        <div class="w-full max-w-xl max-h-[92vh] overflow-y-auto bg-surface border border-indigoSoft/30 rounded-2xl p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">Moderação em Tempo Real</span>
+                    <h3 id="reviews-config-title" class="font-display font-bold text-2xl uppercase tracking-wider text-txtPrimary">Ligar Opiniões ao Google Sheets</h3>
+                </div>
+                <button type="button" onclick="closeReviewsConfigModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-obsidian border border-white/10 text-txtMuted hover:text-white flex items-center justify-center">&times;</button>
+            </div>
+
+            <form id="reviews-config-form" onsubmit="submitReviewsConfigForm(event)" class="space-y-4 text-xs">
+                <p class="text-xs text-txtSecondary leading-relaxed">
+                    Cola abaixo o <strong class="text-txtPrimary">URL da Aplicação Web</strong> gerado no Google Apps Script da tua folha de cálculo. Depois guarda e clica em <strong class="text-goldLight">Guardar dados-home.js</strong> para publicar a ligação no site.
+                </p>
+
+                <div>
+                    <label for="cfg-reviews-url" class="block font-mono text-[10px] uppercase tracking-wider text-goldLight mb-1.5">URL do Google Apps Script (/exec)</label>
+                    <input type="url" id="cfg-reviews-url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                </div>
+
+                <div class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-1.5 text-[11px] text-txtSecondary">
+                    <p class="font-mono text-[10px] uppercase tracking-wider text-indigoSoft">Como geres as opiniões no PC ou Telemóvel:</p>
+                    <p>1. Todas as novas opiniões entram na folha como <strong class="text-amber-300">Pendente</strong> (invisíveis no site).</p>
+                    <p>2. Muda o estado para <strong class="text-emerald-400">Aprovado</strong> para publicar de imediato em <code class="font-mono text-goldLight">samdomdesigner.com</code>.</p>
+                    <p>3. Muda para <strong class="text-txtMuted">Oculto</strong> ou apaga a linha para remover do site.</p>
+                </div>
+
+                <div id="cfg-test-status" class="hidden rounded-xl p-3 font-mono text-[11px]"></div>
+
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-2.5 border-t border-white/10">
+                    <button type="button" onclick="testReviewsConnection()" class="px-3.5 py-2 rounded-xl bg-surfaceElevated hover:bg-indigoDeep/50 border border-indigoSoft/40 font-mono text-[11px] text-indigoSoft hover:text-goldLight transition-colors">
+                        Testar Ligação
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeReviewsConfigModal()" class="px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-txtSecondary hover:text-white transition-colors">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/60 text-xs font-semibold text-white transition-all">
+                            Guardar Ligação
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 7. MODAL DE CONFIRMAÇÃO PERSONALIZADO ==================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="w-full max-w-sm bg-surface border border-indigoSoft/35 rounded-2xl p-6 space-y-4 shadow-2xl">
+            <h3 id="confirm-title" class="font-display font-bold text-xl uppercase tracking-wider text-txtPrimary">Confirmar Ação</h3>
+            <p id="confirm-message" class="text-sm text-txtSecondary leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-txtSecondary hover:text-white transition-colors">
+                    Cancelar
+                </button>
+                <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-600 border border-red-400/50 text-xs font-semibold text-white transition-colors">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NÃO-INTRUSIVO ==================== -->
+    <div id="step-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-5 py-3 rounded-xl bg-surface/95 backdrop-blur-xl border border-gold/45 shadow-[0_18px_40px_rgba(0,0,0,0.85)] flex items-center gap-3">
+            <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+            <span id="step-toast-text" class="text-xs sm:text-sm font-medium text-txtPrimary whitespace-nowrap"></span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================================
+           URL DO GOOGLE APPS SCRIPT (OPINIÕES DOS VISITANTES)
+           -------------------------------------------------------------------------
+           Podes colar aqui o URL "/exec" da tua folha Google Sheets ou configurá-lo
+           em "Gerir Página -> Configurar Opiniões (Sheets)" e guardar dados-home.js.
+           ========================================================================= */
+        const DEFAULT_REVIEWS_API_URL = '';
+
+        /* =========================================================================
+           IMAGENS PADRÃO DA PÁGINA INICIAL
+           -------------------------------------------------------------------------
+           O Hero deteta automaticamente "imagens/Fundo Hero.(png|jpg|jpeg|webp)"
+           em qualidade 100% original (sem compressão nem zoom forçado).
+           ========================================================================= */
+        const DEFAULT_HOME_MEDIA = {
+            hero: '',
+            heroFit: 'native',
+            designs: '',
+            coinFront: '',
+            coinBack: '',
+            colecao: '',
+            reviewsApiUrl: DEFAULT_REVIEWS_API_URL
+        };
+
+        const HERO_AUTO_CANDIDATES = [
+            'imagens/Fundo Hero.png',
+            'imagens/Fundo Hero.jpg',
+            'imagens/Fundo Hero.jpeg',
+            'imagens/Fundo Hero.webp'
+        ];
+
+        const HOME_MEDIA_STORAGE_KEY = 'samdom_home_media_v2';
+        const MEDIA_SLOTS = ['hero', 'designs', 'coinFront', 'coinBack', 'colecao'];
+        const IDB_NAME = 'SamDomDesignerDB';
+        const IDB_STORE = 'catalogs';
+        const IDB_HOME_KEY = 'home_media_v2';
+
+        let homeMedia = { ...DEFAULT_HOME_MEDIA };
+        let pendingMedia = { ...DEFAULT_HOME_MEDIA };
+        let homeLoadedTimestamp = 0;
+        let manageMode = false;
+        let isProcessingHomeImage = false;
+        let confirmCallback = null;
+
+        // Estado das Opiniões dos Visitantes
+        let approvedReviews = [];
+        let showAllReviews = false;
+        let selectedReviewStars = 5;
+        let lastLoadedReviewsUrl = '';
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* ==================== INDEXEDDB (ARMAZENAMENTO ALARGADO SEM LIMITE DE 5 MB) ==================== */
+        function openHomeDb() {
+            return new Promise((resolve, reject) => {
+                if (typeof indexedDB === 'undefined') {
+                    reject(new Error('IndexedDB indisponível'));
+                    return;
+                }
+                try {
+                    const req = indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) {
+                            db.createObjectStore(IDB_STORE);
+                        }
+                    };
+                    req.onsuccess = (e) => resolve(e.target.result);
+                    req.onerror = (e) => reject(e.target.error || new Error('Erro ao abrir IndexedDB'));
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+
+        function idbGetHomeMedia() {
+            return openHomeDb().then(db => new Promise((resolve, reject) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(IDB_HOME_KEY);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                } catch (err) {
+                    reject(err);
+                }
+            }));
+        }
+
+        function idbSetHomeMedia(payload) {
+            return openHomeDb().then(db => new Promise((resolve, reject) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).put(payload, IDB_HOME_KEY);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => reject(tx.error);
+                } catch (err) {
+                    reject(err);
+                }
+            }));
+        }
+
+        function idbClearHomeMedia() {
+            return openHomeDb().then(db => new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).delete(IDB_HOME_KEY);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (err) {
+                    resolve(false);
+                }
+            })).catch(() => false);
+        }
+
+        function getLocalHomeTimestamp() {
+            try {
+                const ts = localStorage.getItem(HOME_MEDIA_STORAGE_KEY + '_ts');
+                return ts ? (Date.parse(ts) || 0) : 0;
+            } catch (err) {
+                return 0;
+            }
+        }
+
+        function updateHomeStorageBadge(via) {
+            const badge = document.getElementById('storage-status-badge');
+            if (!badge) return;
+            if (via === 'idb') {
+                badge.textContent = 'Guardado em Base Local';
+                badge.className = 'hidden sm:inline-block font-mono text-[10px] text-emerald-400 uppercase tracking-wider';
+            } else if (via === 'file') {
+                badge.textContent = 'Carregado de dados-home.js';
+                badge.className = 'hidden sm:inline-block font-mono text-[10px] text-goldLight uppercase tracking-wider';
+            } else {
+                badge.textContent = 'Guardado localmente';
+                badge.className = 'hidden sm:inline-block font-mono text-[10px] text-txtMuted uppercase tracking-wider';
+            }
+        }
+
+        /* ==================== CONTROLO DE MODO PÚBLICO / EDIÇÃO ==================== */
+        function isEditModeAllowed() {
+            const cfg = window.SAMDOM_CONFIG && window.SAMDOM_CONFIG.modoEdicao;
+            if (cfg === false || cfg === 'false') return false;
+            if (cfg === true || cfg === 'true') return true;
+            if (isPreviewSandbox()) return true;
+            try {
+                const proto = window.location.protocol;
+                const host = (window.location.hostname || '').toLowerCase();
+                if (proto === 'file:') return true;
+                if (host === '' || host === 'localhost' || host === '127.0.0.1' || host === '[::1]') return true;
+                return false;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function applyEditVisibility() {
+            if (!isEditModeAllowed()) {
+                manageMode = false;
+                const btn = document.getElementById('btn-manage-mode');
+                const bar = document.getElementById('manage-toolbar');
+                const heroCtrl = document.getElementById('hero-manage-controls');
+                if (btn) btn.classList.add('hidden');
+                if (bar) bar.classList.add('hidden');
+                if (heroCtrl) heroCtrl.classList.add('hidden');
+                document.querySelectorAll('.manage-card-actions').forEach(el => el.classList.add('hidden'));
+            }
+        }
+
+        /* ==================== OPINIÕES DOS VISITANTES (GOOGLE SHEETS) ==================== */
+        function getReviewsApiUrl() {
+            const url = (homeMedia.reviewsApiUrl || DEFAULT_REVIEWS_API_URL || '').trim();
+            return /^https:\/\/script\.google\.com\/macros\/s\//i.test(url) ? url : '';
+        }
+
+        function renderStarsSvg(rating, sizeClass = 'w-4 h-4') {
+            const val = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                const cls = i <= val ? 'text-goldLight' : 'text-white/15';
+                html += `<svg class="${sizeClass} ${cls}" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/></svg>`;
+            }
+            return html;
+        }
+
+        function formatReviewDate(rawDate) {
+            if (!rawDate) return '';
+            try {
+                const d = new Date(rawDate);
+                if (isNaN(d.getTime())) return String(rawDate).slice(0, 16);
+                return d.toLocaleDateString('pt-PT', { day: '2-digit', month: 'short', year: 'numeric' });
+            } catch (err) {
+                return '';
+            }
+        }
+
+        function renderReviewsSection(isLoading = false) {
+            const loadingEl = document.getElementById('reviews-loading');
+            const gridEl = document.getElementById('reviews-grid');
+            const emptyEl = document.getElementById('reviews-empty');
+            const moreWrap = document.getElementById('reviews-more-wrap');
+            const moreBtn = document.getElementById('reviews-more-btn');
+            const summaryPill = document.getElementById('reviews-summary-pill');
+            const ownerHint = document.getElementById('reviews-owner-setup-hint');
+
+            if (loadingEl) loadingEl.classList.toggle('hidden', !isLoading);
+            if (isLoading) {
+                if (gridEl) gridEl.innerHTML = '';
+                if (emptyEl) emptyEl.classList.add('hidden');
+                if (moreWrap) moreWrap.classList.add('hidden');
+                return;
+            }
+
+            const total = approvedReviews.length;
+            const apiUrl = getReviewsApiUrl();
+
+            if (total > 0) {
+                const sum = approvedReviews.reduce((acc, r) => acc + Math.max(0, Math.min(5, Number(r.stars) || 0)), 0);
+                const avg = (sum / total).toFixed(1);
+                if (summaryPill) {
+                    summaryPill.classList.remove('hidden');
+                    const avgStarsEl = document.getElementById('reviews-avg-stars');
+                    const avgScoreEl = document.getElementById('reviews-avg-score');
+                    const countEl = document.getElementById('reviews-total-count');
+                    if (avgStarsEl) avgStarsEl.innerHTML = renderStarsSvg(Math.round(Number(avg)), 'w-3.5 h-3.5');
+                    if (avgScoreEl) avgScoreEl.textContent = avg;
+                    if (countEl) countEl.textContent = `${total} ${total === 1 ? 'opinião' : 'opiniões'}`;
+                }
+            } else if (summaryPill) {
+                summaryPill.classList.add('hidden');
+            }
+
+            if (total === 0) {
+                if (gridEl) gridEl.innerHTML = '';
+                if (emptyEl) emptyEl.classList.remove('hidden');
+                if (moreWrap) moreWrap.classList.add('hidden');
+                if (ownerHint) ownerHint.classList.toggle('hidden', !(!apiUrl && isEditModeAllowed()));
+                return;
+            }
+
+            if (emptyEl) emptyEl.classList.add('hidden');
+
+            const initialLimit = 3;
+            const visibleList = showAllReviews ? approvedReviews : approvedReviews.slice(0, initialLimit);
+
+            if (gridEl) {
+                gridEl.innerHTML = visibleList.map(r => {
+                    const starsNum = Math.max(0, Math.min(5, Number.isFinite(Number(r.stars)) ? Number(r.stars) : 0));
+                    const safeName = escapeHtml(r.name || 'Visitante');
+                    const safeRole = escapeHtml(r.role || '');
+                    const safeComment = escapeHtml(r.comment || '').replace(/\n/g, '<br>');
+                    const dateStr = formatReviewDate(r.date);
+                    const featuredBadge = r.featured
+                        ? `<span class="px-2 py-0.5 rounded-md bg-gold/15 border border-gold/40 font-mono text-[9px] uppercase tracking-wider text-goldLight">Destaque</span>`
+                        : '';
+
+                    return `
+                        <article class="review-card ${r.featured ? 'review-card-featured' : ''} rounded-2xl p-6 flex flex-col justify-between gap-5">
+                            <div class="space-y-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="inline-flex items-center gap-1.5">
+                                        <span class="inline-flex items-center gap-0.5" aria-label="${starsNum} de 5 estrelas">
+                                            ${renderStarsSvg(starsNum, 'w-4 h-4')}
+                                        </span>
+                                        <span class="font-mono text-[11px] font-semibold text-goldLight ml-1">${starsNum}/5</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        ${featuredBadge}
+                                        ${dateStr ? `<span class="font-mono text-[10px] text-txtMuted uppercase">${escapeHtml(dateStr)}</span>` : ''}
+                                    </div>
+                                </div>
+
+                                <p class="text-sm text-txtSecondary leading-relaxed break-words">
+                                    &ldquo;${safeComment}&rdquo;
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <h3 class="font-display font-bold text-lg uppercase tracking-[0.04em] text-txtPrimary truncate">
+                                        ${safeName}
+                                    </h3>
+                                    ${safeRole ? `<p class="font-mono text-[10px] uppercase tracking-[0.14em] text-indigoSoft truncate mt-0.5">${safeRole}</p>` : ''}
+                                </div>
+                                <span class="w-8 h-8 rounded-lg bg-obsidian/80 border border-white/10 flex items-center justify-center font-display font-bold text-xs text-goldLight shrink-0">
+                                    ${escapeHtml((r.name || 'V').trim().charAt(0).toUpperCase())}
+                                </span>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            }
+
+            if (moreWrap && moreBtn) {
+                if (total > initialLimit) {
+                    moreWrap.classList.remove('hidden');
+                    moreBtn.textContent = showAllReviews
+                        ? 'Mostrar menos opiniões'
+                        : `Ver todas as opiniões (${total})`;
+                } else {
+                    moreWrap.classList.add('hidden');
+                }
+            }
+        }
+
+        function toggleShowAllReviews() {
+            showAllReviews = !showAllReviews;
+            renderReviewsSection(false);
+        }
+
+        async function loadApprovedReviews(force = false) {
+            const apiUrl = getReviewsApiUrl();
+            if (!apiUrl) {
+                approvedReviews = [];
+                lastLoadedReviewsUrl = '';
+                renderReviewsSection(false);
+                return;
+            }
+            if (!force && lastLoadedReviewsUrl === apiUrl) return;
+            lastLoadedReviewsUrl = apiUrl;
+
+            renderReviewsSection(true);
+            try {
+                const sep = apiUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${apiUrl}${sep}t=${Date.now()}`, { method: 'GET' });
+                if (!res.ok) throw new Error('Falha ao obter opiniões');
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : (Array.isArray(data.reviews) ? data.reviews : []);
+                approvedReviews = list.map(item => ({
+                    id: item.id || '',
+                    date: item.date || '',
+                    name: String(item.name || '').trim(),
+                    role: String(item.role || '').trim(),
+                    stars: Number.isFinite(Number(item.stars)) ? Math.max(0, Math.min(5, Math.round(Number(item.stars)))) : 0,
+                    comment: String(item.comment || '').trim(),
+                    featured: Boolean(item.featured)
+                })).filter(r => r.name && r.comment);
+            } catch (err) {
+                console.warn('Não foi possível carregar opiniões do Google Sheets:', err);
+                approvedReviews = [];
+            }
+            renderReviewsSection(false);
+        }
+
+        /* ==================== MODAL DEIXAR OPINIÃO ==================== */
+        function paintReviewStars(activeCount) {
+            const count = Math.max(0, Math.min(5, Number(activeCount) || 0));
+            const btns = document.querySelectorAll('#rv-stars-picker .star-picker-btn');
+            btns.forEach(btn => {
+                const starNum = parseInt(btn.getAttribute('data-star'), 10);
+                const lit = starNum <= count;
+                btn.classList.toggle('is-lit', lit);
+                btn.classList.toggle('text-txtMuted', !lit);
+            });
+            const zeroBtn = document.getElementById('rv-zero-btn');
+            if (zeroBtn) {
+                zeroBtn.classList.toggle('border-gold/70', count === 0);
+                zeroBtn.classList.toggle('text-goldLight', count === 0);
+                zeroBtn.classList.toggle('bg-indigoDeep/45', count === 0);
+            }
+            const readout = document.getElementById('rv-stars-readout');
+            if (readout) {
+                const labels = ['0 / 5 estrelas', '1 / 5 estrela', '2 / 5 estrelas', '3 / 5 estrelas', '4 / 5 estrelas', '5 / 5 estrelas'];
+                readout.textContent = labels[count] || `${count} / 5 estrelas`;
+            }
+        }
+
+        function selectReviewStars(val) {
+            selectedReviewStars = Math.max(0, Math.min(5, Number(val) || 0));
+            paintReviewStars(selectedReviewStars);
+        }
+
+        function previewReviewStars(val) {
+            paintReviewStars(val === null ? selectedReviewStars : val);
+        }
+
+        function updateReviewCharCount() {
+            const ta = document.getElementById('rv-comment');
+            const counter = document.getElementById('rv-char-count');
+            if (ta && counter) {
+                counter.textContent = `${ta.value.length} / 500`;
+            }
+        }
+
+        function openReviewModal() {
+            const form = document.getElementById('visitor-review-form');
+            if (form) form.reset();
+            selectedReviewStars = 5;
+            paintReviewStars(5);
+            updateReviewCharCount();
+
+            const fb = document.getElementById('rv-form-feedback');
+            if (fb) {
+                fb.classList.add('hidden');
+                fb.textContent = '';
+            }
+            const submitBtn = document.getElementById('rv-submit-btn');
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enviar Opinião';
+            }
+
+            const modal = document.getElementById('review-form-modal');
+            if (modal) modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReviewModal() {
+            const modal = document.getElementById('review-form-modal');
+            if (modal) modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function showReviewModalFeedback(isSuccess, message) {
+            const fb = document.getElementById('rv-form-feedback');
+            if (!fb) return;
+            fb.className = isSuccess
+                ? 'rounded-xl p-3.5 text-xs leading-relaxed bg-emerald-950/60 border border-emerald-400/45 text-emerald-200'
+                : 'rounded-xl p-3.5 text-xs leading-relaxed bg-amber-950/60 border border-amber-400/45 text-amber-200';
+            fb.textContent = message;
+            fb.classList.remove('hidden');
+        }
+
+        async function submitVisitorReview(event) {
+            event.preventDefault();
+            const honeypot = (document.getElementById('rv-website')?.value || '').trim();
+            if (honeypot) {
+                closeReviewModal();
+                return;
+            }
+
+            const name = (document.getElementById('rv-name')?.value || '').trim();
+            const role = (document.getElementById('rv-role')?.value || '').trim();
+            const comment = (document.getElementById('rv-comment')?.value || '').trim();
+            const stars = Math.max(0, Math.min(5, Number(selectedReviewStars) || 0));
+
+            if (!name || !comment) {
+                showReviewModalFeedback(false, 'Preenche o teu nome e escreve a tua opinião antes de enviar.');
+                return;
+            }
+
+            const apiUrl = getReviewsApiUrl();
+            if (!apiUrl) {
+                showReviewModalFeedback(
+                    false,
+                    isEditModeAllowed()
+                        ? 'O URL do Google Sheets ainda não está configurado. Abre "Gerir Página → Configurar Opiniões (Sheets)" para ativar o envio.'
+                        : 'O sistema de opiniões está em preparação. Tenta novamente em breve!'
+                );
+                return;
+            }
+
+            const submitBtn = document.getElementById('rv-submit-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'A enviar...';
+            }
+
+            try {
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ name, role, stars, comment, website: '' })
+                });
+
+                let ok = res.ok;
+                try {
+                    const json = await res.json();
+                    if (json && json.ok === false) ok = false;
+                } catch (e) {
+                    // Algumas respostas redirecionadas do Apps Script podem não ser JSON legível
+                }
+
+                if (!ok) throw new Error('Falha no envio');
+
+                if (typeof gtag === 'function') {
+                    gtag('event', 'review_submitted', { rating: stars });
+                }
+
+                const form = document.getElementById('visitor-review-form');
+                if (form) form.reset();
+                selectedReviewStars = 5;
+                paintReviewStars(5);
+                updateReviewCharCount();
+
+                showReviewModalFeedback(true, 'Obrigado pela tua avaliação! A opinião foi recebida e ficará visível assim que for aprovada.');
+                showToastMessage('Opinião enviada com sucesso! Obrigado pelo teu feedback.');
+            } catch (err) {
+                console.warn('Erro ao enviar opinião:', err);
+                showReviewModalFeedback(false, 'Não foi possível enviar neste momento. Verifica a ligação à internet e tenta novamente.');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Enviar Opinião';
+                }
+            }
+        }
+
+        /* ==================== MODAL CONFIGURAR GOOGLE SHEETS ==================== */
+        function openReviewsConfigModal() {
+            if (!isEditModeAllowed()) return;
+            const input = document.getElementById('cfg-reviews-url');
+            if (input) input.value = homeMedia.reviewsApiUrl || DEFAULT_REVIEWS_API_URL || '';
+            const status = document.getElementById('cfg-test-status');
+            if (status) status.classList.add('hidden');
+            const modal = document.getElementById('reviews-config-modal');
+            if (modal) modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReviewsConfigModal() {
+            const modal = document.getElementById('reviews-config-modal');
+            if (modal) modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        async function testReviewsConnection() {
+            const input = document.getElementById('cfg-reviews-url');
+            const status = document.getElementById('cfg-test-status');
+            const url = (input?.value || '').trim();
+            if (!status) return;
+
+            if (!/^https:\/\/script\.google\.com\/macros\/s\//i.test(url)) {
+                status.className = 'rounded-xl p-3 font-mono text-[11px] bg-amber-950/60 border border-amber-400/45 text-amber-200';
+                status.textContent = 'URL inválido. Deve começar por https://script.google.com/macros/s/... e terminar em /exec';
+                status.classList.remove('hidden');
+                return;
+            }
+
+            status.className = 'rounded-xl p-3 font-mono text-[11px] bg-surfaceElevated border border-white/15 text-txtSecondary';
+            status.textContent = 'A testar ligação ao Google Sheets...';
+            status.classList.remove('hidden');
+
+            try {
+                const sep = url.includes('?') ? '&' : '?';
+                const res = await fetch(`${url}${sep}t=${Date.now()}`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : (Array.isArray(data.reviews) ? data.reviews : null);
+                if (!list) throw new Error('Formato inesperado');
+                status.className = 'rounded-xl p-3 font-mono text-[11px] bg-emerald-950/60 border border-emerald-400/45 text-emerald-200';
+                status.textContent = `Ligação confirmada! Encontradas ${list.length} ${list.length === 1 ? 'opinião aprovada' : 'opiniões aprovadas'}.`;
+            } catch (err) {
+                status.className = 'rounded-xl p-3 font-mono text-[11px] bg-red-950/60 border border-red-400/45 text-red-200';
+                status.textContent = 'Não foi possível ligar. Confirma que publicaste como Aplicação Web com acesso "Qualquer pessoa".';
+            }
+        }
+
+        function submitReviewsConfigForm(event) {
+            event.preventDefault();
+            const url = (document.getElementById('cfg-reviews-url')?.value || '').trim();
+            if (url && !/^https:\/\/script\.google\.com\/macros\/s\//i.test(url)) {
+                showToastMessage('Indica um URL válido do Google Apps Script (/exec).');
+                return;
+            }
+            homeMedia.reviewsApiUrl = url;
+            saveHomeMedia();
+            closeReviewsConfigModal();
+            loadApprovedReviews(true);
+            showToastMessage(url
+                ? 'Ligação Google Sheets guardada! Lembra-te de clicar em "Guardar dados-home.js".'
+                : 'Ligação Google Sheets removida.');
+        }
+
+        /* ==================== CARREGAR, GUARDAR E RENDERIZAR IMAGENS ==================== */
+        function loadHomeMedia() {
+            let localMedia = null;
+            const localTs = getLocalHomeTimestamp();
+            try {
+                const raw = localStorage.getItem(HOME_MEDIA_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        localMedia = { ...DEFAULT_HOME_MEDIA, ...parsed };
+                    }
+                } else {
+                    const oldRaw = localStorage.getItem('samdom_home_media_v1');
+                    if (oldRaw) {
+                        const oldParsed = JSON.parse(oldRaw);
+                        if (oldParsed && typeof oldParsed === 'object') {
+                            localMedia = {
+                                ...DEFAULT_HOME_MEDIA,
+                                hero: (oldParsed.hero && !oldParsed.hero.startsWith('data:')) ? oldParsed.hero : '',
+                                designs: oldParsed.designs || '',
+                                coinFront: oldParsed.coinFront || '',
+                                coinBack: oldParsed.coinBack || '',
+                                colecao: oldParsed.colecao || ''
+                            };
+                        }
+                    }
+                }
+            } catch (err) {
+                console.warn('Erro ao ler media da página inicial:', err);
+            }
+
+            const shared = window.SAMDOM_HOME_DATA;
+            const sharedMedia = (shared && shared.media && typeof shared.media === 'object')
+                ? { ...DEFAULT_HOME_MEDIA, ...shared.media }
+                : null;
+            const sharedTs = (shared && shared.updatedAt) ? (Date.parse(shared.updatedAt) || 0) : 0;
+
+            if (localMedia && (!sharedMedia || localTs >= sharedTs)) {
+                homeMedia = localMedia;
+                homeLoadedTimestamp = localTs;
+                updateHomeStorageBadge('local');
+            } else if (sharedMedia) {
+                homeMedia = sharedMedia;
+                homeLoadedTimestamp = sharedTs;
+                updateHomeStorageBadge('file');
+            } else {
+                homeMedia = { ...DEFAULT_HOME_MEDIA };
+                homeLoadedTimestamp = 0;
+                updateHomeStorageBadge('local');
+            }
+
+            if (!homeMedia.reviewsApiUrl && DEFAULT_REVIEWS_API_URL) {
+                homeMedia.reviewsApiUrl = DEFAULT_REVIEWS_API_URL;
+            }
+        }
+
+        function loadHomeMediaFromIndexedDBAsync() {
+            idbGetHomeMedia().then(record => {
+                if (!record || !record.media || typeof record.media !== 'object') return;
+                const idbTs = record.updatedAt ? (Date.parse(record.updatedAt) || 0) : 0;
+                const bestOtherTs = Math.max(homeLoadedTimestamp, getLocalHomeTimestamp());
+
+                if (idbTs >= bestOtherTs) {
+                    homeMedia = { ...DEFAULT_HOME_MEDIA, ...record.media };
+                    if (!homeMedia.reviewsApiUrl && DEFAULT_REVIEWS_API_URL) {
+                        homeMedia.reviewsApiUrl = DEFAULT_REVIEWS_API_URL;
+                    }
+                    homeLoadedTimestamp = Math.max(homeLoadedTimestamp, idbTs);
+                    renderHomeMedia();
+                    updateHomeStorageBadge('idb');
+                    loadApprovedReviews();
+                }
+            }).catch(() => {
+                // IndexedDB indisponível — mantém localStorage / dados-home.js
+            });
+        }
+
+        /* Deteta automaticamente imagens/Fundo Hero.(png|jpg|jpeg|webp) na pasta local sem compressão */
+        function autoDetectLocalHeroImage() {
+            if (isPreviewSandbox() || homeMedia.hero) return;
+            let idx = 0;
+            function tryNext() {
+                if (idx >= HERO_AUTO_CANDIDATES.length) return;
+                const candidate = HERO_AUTO_CANDIDATES[idx++];
+                const probe = new Image();
+                probe.onload = () => {
+                    if (!homeMedia.hero) {
+                        homeMedia.hero = candidate;
+                        renderHomeMedia();
+                    }
+                };
+                probe.onerror = tryNext;
+                probe.src = candidate;
+            }
+            tryNext();
+        }
+
+        function saveHomeMedia() {
+            const nowIso = new Date().toISOString();
+            homeLoadedTimestamp = Date.parse(nowIso) || Date.now();
+            let localSaved = false;
+            try {
+                localStorage.setItem(HOME_MEDIA_STORAGE_KEY, JSON.stringify(homeMedia));
+                localStorage.setItem(HOME_MEDIA_STORAGE_KEY + '_ts', nowIso);
+                localSaved = true;
+                updateHomeStorageBadge('local');
+            } catch (err) {
+                console.warn('localStorage cheio ao gravar media da Página Inicial:', err);
+            }
+
+            idbSetHomeMedia({ updatedAt: nowIso, media: homeMedia }).then(() => {
+                updateHomeStorageBadge('idb');
+            }).catch(() => {
+                if (!localSaved) {
+                    showToastMessage('Limite do browser atingido. Usa "Guardar dados-home.js" ou caminhos relativos.');
+                }
+            });
+
+            return localSaved;
+        }
+
+        function downloadSharedHomeJs() {
+            try {
+                const payload = {
+                    updatedAt: new Date().toISOString(),
+                    media: homeMedia
+                };
+                const jsContent =
+`/* =========================================================================
+   SAM DOM DESIGNER — DADOS GUARDADOS DA PÁGINA INICIAL (dados-home.js)
+   -------------------------------------------------------------------------
+   Guarda este ficheiro na pasta principal do site (ao lado de index.html).
+   Fixa o Fundo do Hero, as imagens das 3 categorias e o URL das Opiniões.
+   ========================================================================= */
+
+window.SAMDOM_HOME_DATA = ${JSON.stringify(payload, null, 4)};
+`;
+                const blob = new Blob([jsContent], { type: 'application/javascript;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'dados-home.js';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToastMessage('dados-home.js descarregado! Coloca-o na pasta principal do site.');
+            } catch (err) {
+                showToastMessage('Não foi possível gerar o ficheiro dados-home.js.');
+            }
+        }
+
+        function handleHeroImageError() {
+            const customLayer = document.getElementById('hero-custom-layer');
+            const customImg = document.getElementById('hero-custom-img');
+            if (customImg) customImg.removeAttribute('src');
+            if (customLayer) customLayer.classList.add('hidden');
+        }
+
+        function handlePillarImgError(imgEl) {
+            if (!imgEl) return;
+            imgEl.onerror = null;
+            if (imgEl.parentElement) {
+                imgEl.parentElement.innerHTML = '';
+            }
+        }
+
+        function renderHomeMedia() {
+            const customLayer = document.getElementById('hero-custom-layer');
+            const customImg = document.getElementById('hero-custom-img');
+            if (homeMedia.hero) {
+                if (customImg) {
+                    const useCover = homeMedia.heroFit === 'cover';
+                    customImg.className = (useCover ? 'hero-img-cover' : 'hero-img-native') + ' pointer-events-none';
+                    customImg.src = homeMedia.hero;
+                }
+                if (customLayer) customLayer.classList.remove('hidden');
+            } else {
+                if (customImg) customImg.removeAttribute('src');
+                if (customLayer) customLayer.classList.add('hidden');
+            }
+
+            const designsEl = document.getElementById('art-designs');
+            if (designsEl) {
+                designsEl.innerHTML = homeMedia.designs
+                    ? `<img src="${escapeHtml(homeMedia.designs)}" alt="Patches Designs" onerror="handlePillarImgError(this)">`
+                    : '';
+            }
+
+            const coinFrontEl = document.getElementById('coin-front');
+            if (coinFrontEl) {
+                coinFrontEl.innerHTML = homeMedia.coinFront
+                    ? `<img src="${escapeHtml(homeMedia.coinFront)}" alt="Challenge Coin Anverso" onerror="handlePillarImgError(this)">`
+                    : '';
+            }
+
+            const coinBackEl = document.getElementById('coin-back');
+            if (coinBackEl) {
+                coinBackEl.innerHTML = homeMedia.coinBack
+                    ? `<img src="${escapeHtml(homeMedia.coinBack)}" alt="Challenge Coin Reverso" onerror="handlePillarImgError(this)">`
+                    : '';
+            }
+
+            const colEl = document.getElementById('art-collection');
+            if (colEl) {
+                colEl.innerHTML = homeMedia.colecao
+                    ? `<img src="${escapeHtml(homeMedia.colecao)}" alt="Coleção de Patches" onerror="handlePillarImgError(this)">`
+                    : '';
+            }
+        }
+
+        /* ==================== GERIR PÁGINA ==================== */
+        function toggleManageMode() {
+            if (!isEditModeAllowed()) return;
+            manageMode = !manageMode;
+            const btn = document.getElementById('btn-manage-mode');
+            const dot = document.getElementById('manage-dot');
+            const bar = document.getElementById('manage-toolbar');
+            const heroCtrl = document.getElementById('hero-manage-controls');
+
+            if (btn) {
+                btn.classList.toggle('border-gold/70', manageMode);
+                btn.classList.toggle('text-goldLight', manageMode);
+                btn.classList.toggle('bg-indigoDeep/40', manageMode);
+            }
+            if (dot) {
+                dot.classList.toggle('bg-gold', manageMode);
+                dot.classList.toggle('bg-txtMuted', !manageMode);
+            }
+            if (bar) bar.classList.toggle('hidden', !manageMode);
+            if (heroCtrl) heroCtrl.classList.toggle('hidden', !manageMode);
+
+            document.querySelectorAll('.manage-card-actions').forEach(el => {
+                el.classList.toggle('hidden', !manageMode);
+            });
+        }
+
+        /* Lê a imagem sem perda para o Hero e com alta definição para os cartões */
+        function readSlotImageFile(file, isHero, callback) {
+            if (!file) return;
+            if (isHero || file.type === 'image/svg+xml' || file.name.toLowerCase().endsWith('.svg')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => callback(e.target.result, `${img.naturalWidth}×${img.naturalHeight}px`);
+                    img.onerror = () => callback(e.target.result, file.name);
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const dims = `${img.naturalWidth}×${img.naturalHeight}px`;
+                    const maxDim = 820;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.clearRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    const isJpeg = file.type === 'image/jpeg' || file.type === 'image/jpg';
+                    let dataUrl;
+                    try {
+                        dataUrl = isJpeg ? canvas.toDataURL('image/jpeg', 0.90) : canvas.toDataURL('image/webp', 0.90);
+                        if (!isJpeg && (!dataUrl || !dataUrl.startsWith('data:image/webp'))) {
+                            dataUrl = canvas.toDataURL('image/png');
+                        }
+                    } catch (err) {
+                        dataUrl = canvas.toDataURL('image/png');
+                    }
+                    callback(dataUrl, dims);
+                };
+                img.onerror = () => callback(e.target.result, file.name);
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function openMediaModal(focusSlot) {
+            if (!isEditModeAllowed()) return;
+            pendingMedia = { ...homeMedia };
+            isProcessingHomeImage = false;
+            const currentFit = pendingMedia.heroFit === 'cover' ? 'cover' : 'native';
+            document.querySelectorAll('input[name="hero-fit"]').forEach(r => {
+                r.checked = (r.value === currentFit);
+            });
+            MEDIA_SLOTS.forEach(slot => {
+                const val = pendingMedia[slot] || '';
+                const fileEl = document.getElementById(`file-${slot}`);
+                const pathEl = document.getElementById(`path-${slot}`);
+                if (fileEl) fileEl.value = '';
+                if (pathEl) pathEl.value = val && !val.startsWith('data:') ? val : '';
+                if (val) {
+                    showSlotPreview(slot, val, val.startsWith('data:') ? 'Imagem original carregada localmente' : `Ficheiro original: ${val}`);
+                } else {
+                    hideSlotPreview(slot);
+                }
+            });
+            const modal = document.getElementById('media-form-modal');
+            if (modal) modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            if (focusSlot) {
+                const box = document.getElementById(`slot-box-${focusSlot}`);
+                if (box) setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
+            }
+        }
+
+        function closeMediaModal() {
+            const modal = document.getElementById('media-form-modal');
+            if (modal) modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function showSlotPreview(slot, src, label) {
+            const img = document.getElementById(`preview-${slot}-img`);
+            const info = document.getElementById(`preview-${slot}-info`);
+            const wrap = document.getElementById(`preview-${slot}-wrap`);
+            const clearBtn = document.getElementById(`clear-${slot}-btn`);
+            if (img) img.src = src;
+            if (info) info.textContent = label || '';
+            if (wrap) wrap.classList.remove('hidden');
+            if (clearBtn) clearBtn.classList.remove('hidden');
+        }
+
+        function hideSlotPreview(slot) {
+            const img = document.getElementById(`preview-${slot}-img`);
+            const wrap = document.getElementById(`preview-${slot}-wrap`);
+            const clearBtn = document.getElementById(`clear-${slot}-btn`);
+            if (img) img.removeAttribute('src');
+            if (wrap) wrap.classList.add('hidden');
+            if (clearBtn) clearBtn.classList.add('hidden');
+        }
+
+        function clearSlotMedia(slot) {
+            pendingMedia[slot] = '';
+            const fileEl = document.getElementById(`file-${slot}`);
+            const pathEl = document.getElementById(`path-${slot}`);
+            if (fileEl) fileEl.value = '';
+            if (pathEl) pathEl.value = '';
+            hideSlotPreview(slot);
+        }
+
+        function handleSlotFile(event, slot) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const pathEl = document.getElementById(`path-${slot}`);
+            const submitBtn = document.getElementById('home-media-submit-btn');
+
+            const setProcessing = (busy) => {
+                isProcessingHomeImage = busy;
+                if (submitBtn) {
+                    submitBtn.disabled = busy;
+                    submitBtn.textContent = busy ? 'A processar imagem...' : 'Guardar Imagens';
+                }
+            };
+
+            setProcessing(true);
+
+            // Se o ficheiro existe dentro da pasta imagens/, liga diretamente ao ficheiro original (zero perda)
+            if (!isPreviewSandbox()) {
+                const relPath = `imagens/${file.name}`;
+                const probe = new Image();
+                probe.onload = () => {
+                    pendingMedia[slot] = relPath;
+                    if (pathEl) pathEl.value = relPath;
+                    showSlotPreview(slot, relPath, `Original 100% sem compressão (${probe.naturalWidth}×${probe.naturalHeight}px): ${relPath}`);
+                    setProcessing(false);
+                };
+                probe.onerror = () => {
+                    if (pathEl) pathEl.value = '';
+                    readSlotImageFile(file, slot === 'hero', (dataUrl, dims) => {
+                        pendingMedia[slot] = dataUrl;
+                        showSlotPreview(slot, dataUrl, `Original carregado (${dims})`);
+                        setProcessing(false);
+                    });
+                };
+                probe.src = relPath;
+                return;
+            }
+
+            if (pathEl) pathEl.value = '';
+            readSlotImageFile(file, slot === 'hero', (dataUrl, dims) => {
+                pendingMedia[slot] = dataUrl;
+                showSlotPreview(slot, dataUrl, `Original carregado (${dims})`);
+                setProcessing(false);
+            });
+        }
+
+        function handleSlotPath(val, slot) {
+            const trimmed = val.trim();
+            if (trimmed) {
+                pendingMedia[slot] = trimmed;
+                showSlotPreview(slot, trimmed, `Caminho relativo: ${trimmed}`);
+            } else {
+                pendingMedia[slot] = '';
+                hideSlotPreview(slot);
+            }
+        }
+
+        function submitHomeMediaForm(event) {
+            event.preventDefault();
+            if (isProcessingHomeImage) {
+                showToastMessage('Aguarda um segundo enquanto a imagem termina de carregar...');
+                return;
+            }
+            MEDIA_SLOTS.forEach(slot => {
+                const pathEl = document.getElementById(`path-${slot}`);
+                const pathVal = pathEl ? pathEl.value.trim() : '';
+                homeMedia[slot] = pathVal || pendingMedia[slot] || '';
+            });
+            const fitChecked = document.querySelector('input[name="hero-fit"]:checked');
+            homeMedia.heroFit = fitChecked ? fitChecked.value : 'native';
+            saveHomeMedia();
+            renderHomeMedia();
+            closeMediaModal();
+            showToastMessage('Imagens da Página Inicial guardadas com nitidez máxima.');
+        }
+
+        /* ==================== EXPORTAR / IMPORTAR / COPIAR JS / REPOR ==================== */
+        function exportHomeMediaJson() {
+            try {
+                const blob = new Blob([JSON.stringify(homeMedia, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `samdom-index-imagens-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToastMessage('Configuração de imagens da Página Inicial exportada.');
+            } catch (err) {
+                showToastMessage('Não foi possível exportar o ficheiro JSON.');
+            }
+        }
+
+        function importHomeMediaJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || typeof parsed !== 'object') {
+                        showToastMessage('Ficheiro JSON inválido.');
+                        return;
+                    }
+                    homeMedia = { ...DEFAULT_HOME_MEDIA, ...parsed };
+                    saveHomeMedia();
+                    renderHomeMedia();
+                    loadApprovedReviews(true);
+                    showToastMessage('Configuração da Página Inicial importada.');
+                } catch (err) {
+                    showToastMessage('Erro ao interpretar o ficheiro JSON.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function copyHomeMediaJsCode() {
+            const code = `const DEFAULT_HOME_MEDIA = ${JSON.stringify(homeMedia, null, 4)};`;
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToastMessage('Código JS copiado. Cola-o em DEFAULT_HOME_MEDIA no index.html.');
+            } catch (err) {
+                showToastMessage('Não foi possível copiar. Usa "Exportar JSON".');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            const titleEl = document.getElementById('confirm-title');
+            const msgEl = document.getElementById('confirm-message');
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const modal = document.getElementById('confirm-modal');
+            if (titleEl) titleEl.textContent = title;
+            if (msgEl) msgEl.textContent = message;
+            confirmCallback = onConfirm;
+            if (okBtn) {
+                okBtn.onclick = () => {
+                    const cb = confirmCallback;
+                    closeConfirmModal();
+                    if (cb) cb();
+                };
+            }
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            if (modal) modal.classList.add('hidden');
+            confirmCallback = null;
+        }
+
+        function askResetDefaultMedia() {
+            openConfirmModal(
+                'Limpar Imagens da Página Inicial',
+                'Queres limpar as imagens personalizadas do Hero e dos 3 cartões de categoria? As alterações guardadas localmente serão removidas.',
+                () => {
+                    localStorage.removeItem(HOME_MEDIA_STORAGE_KEY);
+                    localStorage.removeItem(HOME_MEDIA_STORAGE_KEY + '_ts');
+                    localStorage.removeItem('samdom_home_media_v1');
+                    idbClearHomeMedia();
+                    homeMedia = { ...DEFAULT_HOME_MEDIA };
+                    homeLoadedTimestamp = 0;
+                    renderHomeMedia();
+                    loadApprovedReviews(true);
+                    updateHomeStorageBadge('local');
+                    showToastMessage('Imagens da Página Inicial limpas.');
+                }
+            );
+        }
+
+        /* ==================== SINCRONIZAÇÃO COM dados-colecao.js & dados-home.js ==================== */
+        function loadExternalScript(src, onDone) {
+            const script = document.createElement('script');
+            script.src = src;
+            script.onload = () => { if (typeof onDone === 'function') onDone(); };
+            script.onerror = () => { if (typeof onDone === 'function') onDone(); };
+            document.body.appendChild(script);
+        }
+
+        function loadSharedCollectionScript(onDone) {
+            if (isPreviewSandbox()) {
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+            let pending = 2;
+            const doneOne = () => {
+                pending--;
+                if (pending <= 0 && typeof onDone === 'function') onDone();
+            };
+
+            if (window.SAMDOM_COLECAO_DATA) doneOne();
+            else loadExternalScript('dados-colecao.js', doneOne);
+
+            if (window.SAMDOM_HOME_DATA) doneOne();
+            else loadExternalScript('dados-home.js', doneOne);
+        }
+
+        function getSharedCollectionFolders() {
+            const shared = window.SAMDOM_COLECAO_DATA;
+            const sharedFolders = (shared && Array.isArray(shared.folders) && shared.folders.length > 0) ? shared.folders : null;
+            const sharedTs = shared && shared.updatedAt ? Date.parse(shared.updatedAt) || 0 : 0;
+
+            try {
+                const raw = localStorage.getItem('samdom_patches_colecao_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.folders) && parsed.folders.length > 0) {
+                        const localTs = parsed.updatedAt ? Date.parse(parsed.updatedAt) || 0 : 0;
+                        if (!sharedFolders || localTs >= sharedTs) {
+                            return parsed.folders;
+                        }
+                    }
+                }
+            } catch (err) {
+                // Ignora erro de localStorage
+            }
+            return sharedFolders;
+        }
+
+        function syncCollectionNavMenu() {
+            const folders = getSharedCollectionFolders();
+            if (!folders || folders.length === 0) return;
+
+            const fapCats = folders.filter(f => f.parentId === 'af-pt');
+            const airForces = folders.filter(f => !f.parentId && f.rootGroup !== 'other');
+            const otherBranches = folders.filter(f => !f.parentId && f.rootGroup === 'other');
+
+            const fapTitle = document.getElementById('nav-colecao-fap-title');
+            const fapBox = document.getElementById('nav-colecao-fap');
+            if (fapTitle) fapTitle.textContent = `FAP · ${fapCats.length} Categorias`;
+            if (fapBox && fapCats.length > 0) {
+                fapBox.innerHTML = fapCats.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const afTitle = document.getElementById('nav-colecao-af-title');
+            const afBox = document.getElementById('nav-colecao-af');
+            if (afTitle) afTitle.textContent = `Forças Aéreas (${airForces.length})`;
+            if (afBox && airForces.length > 0) {
+                afBox.innerHTML = airForces.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const othTitle = document.getElementById('nav-colecao-oth-title');
+            const othBox = document.getElementById('nav-colecao-oth');
+            if (othTitle) othTitle.textContent = `Outros Ramos / Outros (${otherBranches.length})`;
+            if (othBox && otherBranches.length > 0) {
+                othBox.innerHTML = otherBranches.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const mobFapTitle = document.getElementById('mob-col-fap-title');
+            const mobFapBox = document.getElementById('mob-col-fap');
+            if (mobFapTitle) mobFapTitle.textContent = `Força Aérea Portuguesa (${fapCats.length})`;
+            if (mobFapBox && fapCats.length > 0) {
+                mobFapBox.innerHTML = fapCats.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const mobAfTitle = document.getElementById('mob-col-af-title');
+            const mobAfBox = document.getElementById('mob-col-af');
+            if (mobAfTitle) mobAfTitle.textContent = `Forças Aéreas (${airForces.length})`;
+            if (mobAfBox && airForces.length > 0) {
+                mobAfBox.innerHTML = airForces.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const mobOthTitle = document.getElementById('mob-col-oth-title');
+            const mobOthBox = document.getElementById('mob-col-oth');
+            if (mobOthTitle) mobOthTitle.textContent = `Outros Ramos / Outros (${otherBranches.length})`;
+            if (mobOthBox && otherBranches.length > 0) {
+                mobOthBox.innerHTML = otherBranches.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+        }
+
+        /* ==================== NAVBAR, PARALLAX, FLIP 3D & TOAST ==================== */
+        const navEl = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (navEl) navEl.classList.toggle('is-scrolled', window.scrollY > 18);
+        }, { passive: true });
+
+        function toggleMobileNav() {
+            const mob = document.getElementById('mobile-nav');
+            if (mob) mob.classList.toggle('hidden');
+        }
+
+        function toggleMobileSubmenu(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+
+        const mediaModalEl = document.getElementById('media-form-modal');
+        if (mediaModalEl) {
+            mediaModalEl.addEventListener('click', (e) => {
+                if (e.target.id === 'media-form-modal') closeMediaModal();
+            });
+        }
+        const reviewModalEl = document.getElementById('review-form-modal');
+        if (reviewModalEl) {
+            reviewModalEl.addEventListener('click', (e) => {
+                if (e.target.id === 'review-form-modal') closeReviewModal();
+            });
+        }
+        const reviewsConfigModalEl = document.getElementById('reviews-config-modal');
+        if (reviewsConfigModalEl) {
+            reviewsConfigModalEl.addEventListener('click', (e) => {
+                if (e.target.id === 'reviews-config-modal') closeReviewsConfigModal();
+            });
+        }
+        const confirmModalEl = document.getElementById('confirm-modal');
+        if (confirmModalEl) {
+            confirmModalEl.addEventListener('click', (e) => {
+                if (e.target.id === 'confirm-modal') closeConfirmModal();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (confirmModalEl && !confirmModalEl.classList.contains('hidden')) closeConfirmModal();
+                else if (reviewsConfigModalEl && !reviewsConfigModalEl.classList.contains('hidden')) closeReviewsConfigModal();
+                else if (reviewModalEl && !reviewModalEl.classList.contains('hidden')) closeReviewModal();
+                else if (mediaModalEl && !mediaModalEl.classList.contains('hidden')) closeMediaModal();
+            }
+        });
+
+        function scrollToPillars() {
+            const el = document.getElementById('pilares');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        let toastTimer = null;
+        function showToastMessage(msg) {
+            const box = document.getElementById('step-toast');
+            const txt = document.getElementById('step-toast-text');
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-3');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-3');
+            }, 3400);
+        }
+
+        function toggleCoinFlip() {
+            const disc = document.getElementById('coin-3d-disc');
+            if (disc) disc.classList.toggle('is-flipped');
+        }
+
+        /* ==================== REDES SOCIAIS & NAVEGAÇÃO SEGURA ==================== */
+        function syncFooterSocialLinks() {
+            try {
+                const raw = localStorage.getItem('samdom_sobre_profile_v1');
+                if (!raw) return;
+                const prof = JSON.parse(raw);
+                ['instagram', 'linkedin', 'facebook'].forEach(net => {
+                    const el = document.getElementById(`footer-${net}`);
+                    const url = typeof prof[net] === 'string' ? prof[net].trim() : '';
+                    if (el && url && /^https?:\/\//i.test(url)) el.href = url;
+                });
+            } catch (err) {
+                // Mantém links padrão
+            }
+        }
+
+        function navigateToPage(url, label) {
+            if (!url) return;
+            if (isPreviewSandbox()) {
+                showToastMessage(`Ligação "${label || url}" pronta (${url}) — ativa ao abrir os ficheiros localmente.`);
+                return;
+            }
+            try {
+                window.location.href = url;
+            } catch (err) {
+                showToastMessage(`Não foi possível navegar para ${url} neste ambiente.`);
+            }
+        }
+
+        function setupPreviewLinkGuard() {
+            if (!isPreviewSandbox()) return;
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('a[href]');
+                if (!link) return;
+                const href = (link.getAttribute('href') || '').trim();
+                if (!href || href.startsWith('#') || /^https?:\/\//i.test(href) || href.startsWith('mailto:')) {
+                    return;
+                }
+                e.preventDefault();
+                if (href === 'index.html') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    showToastMessage('Já estás na Página Inicial (index.html).');
+                } else {
+                    const label = (link.textContent || href).replace(/\s+/g, ' ').trim();
+                    showToastMessage(`Ligação pronta para ${href} (${label}) — funciona ao abrir na tua pasta local.`);
+                }
+            });
+        }
+
+        /* ==================== INICIALIZAÇÃO ==================== */
+        function initHomePage() {
+            initBrandLogos();
+            loadHomeMedia();
+            renderHomeMedia();
+            autoDetectLocalHeroImage();
+            applyEditVisibility();
+            syncCollectionNavMenu();
+            syncFooterSocialLinks();
+            setupPreviewLinkGuard();
+            loadApprovedReviews();
+            loadHomeMediaFromIndexedDBAsync();
+            loadSharedCollectionScript(() => {
+                const shared = window.SAMDOM_HOME_DATA;
+                if (shared && shared.media && typeof shared.media === 'object') {
+                    const sharedTs = shared.updatedAt ? (Date.parse(shared.updatedAt) || 0) : 0;
+                    if (!homeLoadedTimestamp || sharedTs > homeLoadedTimestamp) {
+                        homeMedia = { ...DEFAULT_HOME_MEDIA, ...shared.media };
+                        if (!homeMedia.reviewsApiUrl && DEFAULT_REVIEWS_API_URL) {
+                            homeMedia.reviewsApiUrl = DEFAULT_REVIEWS_API_URL;
+                        }
+                        homeLoadedTimestamp = sharedTs;
+                        renderHomeMedia();
+                        updateHomeStorageBadge('file');
+                    }
+                }
+                applyEditVisibility();
+                syncCollectionNavMenu();
+                loadApprovedReviews();
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initHomePage);
+        } else {
+            initHomePage();
+        }
+    </script>
+</body>
+</html>

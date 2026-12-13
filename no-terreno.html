@@ -1,0 +1,2698 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Terreno — SAM DOM DESIGNER</title>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-55N4PEHS8N"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-55N4PEHS8N');
+    </script>
+
+    <!-- Google Fonts: Oswald, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Oswald"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#07090F',
+                        surface: '#0E121D',
+                        surfaceElevated: '#131826',
+                        indigoDeep: '#3E2B6B',
+                        indigoGlow: '#5B3FD9',
+                        indigoSoft: '#8B72FF',
+                        gold: '#D4AF37',
+                        goldLight: '#E6C767',
+                        txtPrimary: '#F5F7FA',
+                        txtSecondary: '#9BA6BC',
+                        txtMuted: '#64708A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== BASE & ATMOSFERA TÁTICA ==================== */
+        :root {
+            --bg-obsidian: #07090F;
+            --surface: #0E121D;
+            --surface-elevated: #131826;
+            --indigo-deep: #3E2B6B;
+            --indigo-glow: #5B3FD9;
+            --indigo-soft: #8B72FF;
+            --gold: #D4AF37;
+            --gold-light: #E6C767;
+        }
+
+        html, body {
+            background-color: var(--bg-obsidian);
+            color: #F5F7FA;
+            overflow-x: hidden;
+        }
+
+        /* Fundo tático aeroespacial com grelha HUD subtil */
+        .tactical-bg {
+            background-color: #07090F;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(62, 43, 107, 0.22) 0%, transparent 44%),
+                radial-gradient(circle at 88% 20%, rgba(91, 63, 217, 0.13) 0%, transparent 40%),
+                radial-gradient(circle at 50% 96%, rgba(212, 175, 55, 0.06) 0%, transparent 42%),
+                linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+        }
+
+        /* ==================== NAVBAR STICKY ==================== */
+        .nav-bar {
+            background: rgba(7, 9, 15, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(139, 114, 255, 0.15);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .nav-bar.is-scrolled {
+            background: rgba(7, 9, 15, 0.95);
+            border-bottom-color: rgba(139, 114, 255, 0.25);
+        }
+
+        .nav-active-underline {
+            background: linear-gradient(90deg, #5B3FD9 0%, #D4AF37 100%);
+        }
+
+        .nav-dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(6px);
+            transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+        }
+        .nav-dropdown:hover .nav-dropdown-menu,
+        .nav-dropdown.open .nav-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* ==================== HERO EDITORIAL ==================== */
+        .page-hero-band {
+            background:
+                radial-gradient(ellipse 56% 95% at 15% 50%, rgba(91, 63, 217, 0.18) 0%, transparent 72%),
+                radial-gradient(ellipse 40% 80% at 88% 35%, rgba(212, 175, 55, 0.10) 0%, transparent 66%),
+                linear-gradient(180deg, rgba(14, 18, 29, 0.82) 0%, rgba(7, 9, 15, 0.96) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .hero-accent-line {
+            background: linear-gradient(90deg, #5B3FD9 0%, #8B72FF 48%, #D4AF37 100%);
+        }
+
+        /* ==================== BARRA STICKY DE FILTROS ==================== */
+        .filter-bar {
+            background: rgba(11, 15, 25, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .filter-pill {
+            transition: all 0.2s ease;
+        }
+        .filter-pill.active {
+            background: linear-gradient(135deg, rgba(62, 43, 107, 0.95) 0%, rgba(91, 63, 217, 0.92) 100%);
+            border-color: rgba(212, 175, 55, 0.55);
+            color: #E6C767;
+            box-shadow: 0 4px 14px -4px rgba(91, 63, 217, 0.55);
+        }
+
+        /* ==================== GRELHA EDITORIAL MASONRY (ESTILO REVISTA) ==================== */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.35rem;
+        }
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            -webkit-column-break-inside: avoid;
+            page-break-inside: avoid;
+            margin-bottom: 1.35rem;
+        }
+
+        .photo-card {
+            position: relative;
+            background: #0E121D;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+        }
+        .photo-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.58);
+            box-shadow: 0 26px 52px -18px rgba(0, 0, 0, 0.92), 0 0 30px -10px rgba(91, 63, 217, 0.38);
+        }
+
+        .photo-card-dragging {
+            opacity: 0.42;
+            transform: scale(0.97);
+        }
+        .photo-card-drag-over {
+            border-color: #E6C767 !important;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.6), 0 26px 52px -18px rgba(0, 0, 0, 0.92) !important;
+        }
+
+        .photo-media {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .photo-card:hover .photo-media {
+            transform: scale(1.04);
+        }
+
+        /* Realce discreto nas bordas da fotografia apenas no hover */
+        .photo-hover-vignette {
+            background: linear-gradient(180deg,
+                rgba(7, 9, 15, 0.38) 0%,
+                rgba(7, 9, 15, 0) 26%,
+                rgba(7, 9, 15, 0) 74%,
+                rgba(7, 9, 15, 0.45) 100%);
+        }
+
+        @keyframes highlightPulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.85); border-color: #E6C767; }
+            60% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0); border-color: #8B72FF; }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .card-highlight-pulse {
+            animation: highlightPulse 1.6s ease-out 2;
+        }
+
+        /* ==================== LIGHTBOX EDITORIAL ==================== */
+        .lightbox-media-wrap {
+            transition: transform 0.22s ease-out;
+        }
+        .lightbox-media-wrap > img,
+        .lightbox-media-wrap > svg {
+            max-width: 100%;
+            max-height: 76vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 0.75rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+        }
+
+        .btn-design-link {
+            background: linear-gradient(135deg, #3E2B6B 0%, #5B3FD9 100%);
+            border: 1px solid rgba(212, 175, 55, 0.58);
+            box-shadow: 0 10px 26px -8px rgba(91, 63, 217, 0.6);
+            transition: transform 0.2s ease, filter 0.2s ease, border-color 0.2s ease;
+        }
+        .btn-design-link:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.08);
+            border-color: #E6C767;
+        }
+
+        /* Divisória subtil do rodapé */
+        .footer-hairline {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(91, 63, 217, 0.55) 30%, rgba(212, 175, 55, 0.48) 50%, rgba(62, 43, 107, 0.52) 70%, transparent 100%);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #07090F; }
+        ::-webkit-scrollbar-thumb { background: #1F263B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    </style>
+
+    <!-- Gestor do Logo Original (imagens/New_Logo.png) seguro para Preview e pasta local -->
+    <script>
+        const BRAND_LOGO_CANDIDATES = [
+            'imagens/New_Logo.png',
+            'imagens/New_Logo.jpg',
+            'imagens/New_Logo.webp',
+            'imagens/New_Logo.svg'
+        ];
+
+        function isPreviewSandbox() {
+            try {
+                const proto = window.location.protocol;
+                if (proto === 'file:') return false;
+                const origin = window.location.origin;
+                const host = (window.location.hostname || '').toLowerCase();
+                return proto === 'about:' ||
+                    proto === 'blob:' ||
+                    proto === 'data:' ||
+                    origin === 'null' ||
+                    window.location.href === 'about:srcdoc' ||
+                    host.endsWith('usercontent.goog') ||
+                    host.endsWith('googleusercontent.com');
+            } catch (err) {
+                return true;
+            }
+        }
+
+        function getBrandFallbackSvg() {
+            const uid = 'sd_' + Math.random().toString(36).slice(2, 7);
+            return `<svg viewBox="0 0 220 190" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SAM DOM DESIGNER">
+                <defs>
+                    <linearGradient id="${uid}g" x1="15%" y1="5%" x2="85%" y2="95%">
+                        <stop offset="0%" stop-color="#FF9D00"/>
+                        <stop offset="52%" stop-color="#B8475C"/>
+                        <stop offset="100%" stop-color="#4A25B5"/>
+                    </linearGradient>
+                </defs>
+                <path d="M118 12 C62 12 24 54 24 102 C24 150 64 180 118 178 C158 176 190 148 196 104 C180 132 152 146 118 144 C76 141 56 114 60 78 C64 44 86 20 118 12 Z" fill="url(#${uid}g)"/>
+                <path d="M84 108 L92 78 L72 68 L98 54 L112 36 L124 34 L138 14 L147 22 L144 38 L156 44 L148 56 L154 78 L142 106 L112 108 Z" fill="none" stroke="url(#${uid}g)" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M104 114 C82 114 78 142 102 144 C118 145 120 162 102 164 H82 L74 176 H104 C132 176 136 144 110 136 C96 132 96 125 108 125 H132 C152 125 158 136 158 148 C158 160 150 164 134 164 V134 H120 V176 H138 C166 176 174 162 174 146 C174 124 160 114 134 114 Z" fill="url(#${uid}g)" stroke="#07090F" stroke-width="3.5" stroke-linejoin="round"/>
+            </svg>`;
+        }
+
+        function initBrandLogos() {
+            const slots = document.querySelectorAll('.brand-logo-slot');
+            slots.forEach(slot => {
+                slot.innerHTML = getBrandFallbackSvg();
+            });
+            if (isPreviewSandbox()) return;
+
+            let idx = 0;
+            function tryNext() {
+                if (idx >= BRAND_LOGO_CANDIDATES.length) return;
+                const src = BRAND_LOGO_CANDIDATES[idx++];
+                const probe = new Image();
+                probe.onload = () => {
+                    slots.forEach(slot => {
+                        slot.innerHTML = `<img src="${src}" alt="SAM DOM DESIGNER" class="w-full h-full object-contain">`;
+                    });
+                };
+                probe.onerror = tryNext;
+                probe.src = src;
+            }
+            tryNext();
+        }
+    </script>
+</head>
+<body class="tactical-bg min-h-screen flex flex-col font-sans text-txtPrimary selection:bg-indigoGlow/35 selection:text-goldLight">
+
+    <!-- ==================== 1. NAVBAR STICKY ("NO TERRENO" ATIVO) ==================== -->
+    <header id="main-nav" class="nav-bar fixed top-0 inset-x-0 z-50 h-16">
+        <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-4">
+
+            <!-- Esquerda: Logo Original SAM DOM + Marca -->
+            <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+                <div class="brand-logo-slot w-9 h-9 rounded-lg bg-obsidian/90 border border-gold/40 group-hover:border-gold p-0.5 flex items-center justify-center overflow-hidden transition-colors"></div>
+                <span class="font-display font-bold text-lg sm:text-xl tracking-[0.12em] uppercase text-txtPrimary group-hover:text-goldLight transition-colors">
+                    SAM DOM <span class="text-gold">DESIGNER</span>
+                </span>
+            </a>
+
+            <!-- Direita: Links Desktop + Botão Mobile -->
+            <div class="flex items-center gap-2">
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
+                    <a href="index.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors">
+                        Página Inicial
+                    </a>
+
+                    <!-- Dropdown Patches Designs -->
+                    <div class="nav-dropdown relative">
+                        <a href="patches-designs.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors inline-flex items-center gap-1">
+                            <span>Patches Designs</span>
+                            <svg class="w-3.5 h-3.5 text-txtMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-44">
+                            <div class="rounded-xl bg-[#0B0F1A] border border-indigoSoft/30 shadow-[0_20px_40px_rgba(0,0,0,0.92)] p-1.5 space-y-0.5">
+                                <a href="patches-designs.html#militares" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                    <span>Militares</span><span class="text-gold text-[10px]">→</span>
+                                </a>
+                                <a href="patches-designs.html#civis" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                    <span>Civis</span><span class="text-gold text-[10px]">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown Challenge Coins -->
+                    <div class="nav-dropdown relative">
+                        <a href="challenge-coins.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors inline-flex items-center gap-1">
+                            <span>Challenge Coins</span>
+                            <svg class="w-3.5 h-3.5 text-txtMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-48">
+                            <div class="rounded-xl bg-[#0B0F1A] border border-indigoSoft/30 shadow-[0_20px_40px_rgba(0,0,0,0.92)] p-1.5 space-y-0.5">
+                                <a href="challenge-coins.html#designs" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                    <span>Sam Dom Designs</span><span class="text-gold text-[10px]">→</span>
+                                </a>
+                                <a href="challenge-coins.html#colecao" class="w-full px-3 py-2 rounded-lg text-xs font-medium text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 flex items-center justify-between transition-colors">
+                                    <span>Coleção</span><span class="text-gold text-[10px]">→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dropdown Completo: Patches Coleção (Sincronizado automaticamente com dados-colecao.js) -->
+                    <div class="nav-dropdown relative">
+                        <a href="colecao.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors inline-flex items-center gap-1">
+                            <span>Patches Coleção</span>
+                            <svg class="w-3.5 h-3.5 text-txtMuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <div class="nav-dropdown-menu absolute right-0 top-full pt-2.5 w-[590px]">
+                            <div class="rounded-2xl bg-[#0B0F1A] border border-indigoSoft/35 shadow-[0_24px_54px_rgba(0,0,0,0.96)] p-3 space-y-2.5">
+                                <a href="colecao.html" class="w-full px-3 py-2 rounded-xl text-xs font-semibold text-goldLight bg-indigoDeep/45 hover:bg-indigoDeep/70 border border-gold/25 flex items-center justify-between transition-colors">
+                                    <span>Início da Coleção</span>
+                                    <span class="font-mono text-[10px] tracking-wider uppercase">Ver Todas as Forças →</span>
+                                </a>
+                                <div class="grid grid-cols-12 gap-3 pt-1">
+                                    <!-- Coluna Esquerda: FAP -->
+                                    <div class="col-span-5 pr-2 border-r border-white/10 space-y-0.5">
+                                        <a href="colecao.html#af-pt" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.14em] text-gold hover:bg-indigoDeep/35 transition-colors">
+                                            <span id="nav-colecao-fap-title">FAP · 9 Categorias</span>
+                                            <span>→</span>
+                                        </a>
+                                        <div id="nav-colecao-fap" class="space-y-0.5 max-h-[300px] overflow-y-auto pr-0.5">
+                                            <a href="colecao.html#fap-samdom" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Sam Dom Designs</a>
+                                            <a href="colecao.html#fap-unidades" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Unidades</a>
+                                            <a href="colecao.html#fap-esquadras" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Esquadras de Voo</a>
+                                            <a href="colecao.html#fap-aeronaves" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Aeronaves</a>
+                                            <a href="colecao.html#fap-exercicios" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Exercícios</a>
+                                            <a href="colecao.html#fap-missoes" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Missões e Destacamentos</a>
+                                            <a href="colecao.html#fap-cursos" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Cursos</a>
+                                            <a href="colecao.html#fap-aniversarios" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Aniversários e Eventos</a>
+                                            <a href="colecao.html#fap-nao-oficiais" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 transition-colors">Não Oficiais</a>
+                                        </div>
+                                    </div>
+
+                                    <!-- Coluna Direita: Forças Aéreas + Outros Ramos -->
+                                    <div class="col-span-7 flex flex-col justify-between space-y-2.5">
+                                        <div>
+                                            <a href="colecao.html" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg font-mono text-[10px] uppercase tracking-[0.14em] text-gold hover:bg-indigoDeep/35 transition-colors mb-0.5">
+                                                <span id="nav-colecao-af-title">Forças Aéreas (15)</span>
+                                                <span>→</span>
+                                            </a>
+                                            <div id="nav-colecao-af" class="grid grid-cols-2 gap-0.5 max-h-[220px] overflow-y-auto pr-0.5">
+                                                <a href="colecao.html#af-pt" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Força Aérea Portuguesa</a>
+                                                <a href="colecao.html#af-us" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">United States Air Force</a>
+                                                <a href="colecao.html#af-it" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Aeronautica Militare</a>
+                                                <a href="colecao.html#af-es" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">El Ejército del Aire</a>
+                                                <a href="colecao.html#af-tr" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Türk Hava Kuvvetleri</a>
+                                                <a href="colecao.html#af-gr" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Πολεμική Αεροπορία</a>
+                                                <a href="colecao.html#af-be" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Armée Belge</a>
+                                                <a href="colecao.html#af-pl" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Wojska Lotnicze</a>
+                                                <a href="colecao.html#af-nl" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Koninklijke Luchtmacht</a>
+                                                <a href="colecao.html#af-ch" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Schweizer Luftwaffe</a>
+                                                <a href="colecao.html#af-uk" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Royal Air Force</a>
+                                                <a href="colecao.html#af-de" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Luftwaffe</a>
+                                                <a href="colecao.html#af-br" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Força Aérea Brasileira</a>
+                                                <a href="colecao.html#af-cz" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Vzdušné síly AČR</a>
+                                                <a href="colecao.html#af-nato" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">NATO</a>
+                                            </div>
+                                        </div>
+                                        <div class="pt-2 border-t border-white/10">
+                                            <span id="nav-colecao-oth-title" class="block px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-gold">Outros Ramos / Outros (2)</span>
+                                            <div id="nav-colecao-oth" class="grid grid-cols-2 gap-0.5 max-h-[84px] overflow-y-auto pr-0.5">
+                                                <a href="colecao.html#oth-pt" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Portugal (Outros Ramos)</a>
+                                                <a href="colecao.html#oth-org" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors">Organizações</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NO TERRENO (ATIVO) -->
+                    <a href="no-terreno.html" aria-current="page" class="relative px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtPrimary">
+                        <span>No Terreno</span>
+                        <span class="nav-active-underline absolute left-3 right-3 bottom-0.5 h-[2px] rounded-full"></span>
+                    </a>
+
+                    <a href="sobre.html" class="px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-txtSecondary hover:text-txtPrimary transition-colors">
+                        Sobre
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button type="button" onclick="toggleMobileNav()" aria-label="Abrir menu" class="lg:hidden p-2 rounded-lg bg-surface/80 border border-white/10 text-txtPrimary hover:border-gold/50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Drawer Mobile -->
+        <div id="mobile-nav" class="hidden lg:hidden bg-obsidian/95 backdrop-blur-xl border-b border-indigoSoft/20 px-4 py-3 space-y-1 max-h-[82vh] overflow-y-auto">
+            <a href="index.html" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-txtSecondary hover:text-txtPrimary">Página Inicial</a>
+            <div class="pl-3 ml-2 border-l border-indigoDeep/70 space-y-1 py-1">
+                <a href="patches-designs.html" onclick="toggleMobileNav()" class="block px-2 font-mono text-[10px] uppercase tracking-widest text-txtMuted hover:text-txtPrimary">Patches Designs</a>
+                <a href="patches-designs.html#militares" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Militares</a>
+                <a href="patches-designs.html#civis" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Civis</a>
+            </div>
+            <div class="pl-3 ml-2 border-l border-indigoDeep/70 space-y-1 py-1">
+                <a href="challenge-coins.html" onclick="toggleMobileNav()" class="block px-2 font-mono text-[10px] uppercase tracking-widest text-txtMuted hover:text-txtPrimary">Challenge Coins</a>
+                <a href="challenge-coins.html#designs" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Sam Dom Designs</a>
+                <a href="challenge-coins.html#colecao" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-txtPrimary">Coleção</a>
+            </div>
+            <!-- Patches Coleção Mobile com Acordeões (Sincronizado com dados-colecao.js) -->
+            <div class="pl-3 ml-2 border-l border-indigoDeep/70 space-y-1 py-1">
+                <a href="colecao.html" onclick="toggleMobileNav()" class="block px-2 font-mono text-[10px] uppercase tracking-widest text-txtMuted hover:text-txtPrimary">Patches Coleção</a>
+                <a href="colecao.html" onclick="toggleMobileNav()" class="block px-2 py-1.5 rounded text-xs text-goldLight hover:text-white">Início da Coleção</a>
+
+                <button type="button" onclick="toggleMobileSubmenu('mob-col-fap')" class="w-full text-left px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-white flex items-center justify-between">
+                    <span id="mob-col-fap-title">Força Aérea Portuguesa (9)</span><span class="font-mono text-[10px] text-gold">+</span>
+                </button>
+                <div id="mob-col-fap" class="hidden pl-3 border-l border-white/10 space-y-0.5 py-0.5">
+                    <a href="colecao.html#fap-samdom" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Sam Dom Designs</a>
+                    <a href="colecao.html#fap-unidades" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Unidades</a>
+                    <a href="colecao.html#fap-esquadras" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Esquadras de Voo</a>
+                    <a href="colecao.html#fap-aeronaves" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Aeronaves</a>
+                    <a href="colecao.html#fap-exercicios" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Exercícios</a>
+                    <a href="colecao.html#fap-missoes" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Missões e Destacamentos</a>
+                    <a href="colecao.html#fap-cursos" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Cursos</a>
+                    <a href="colecao.html#fap-aniversarios" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Aniversários e Eventos</a>
+                    <a href="colecao.html#fap-nao-oficiais" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Não Oficiais</a>
+                </div>
+
+                <button type="button" onclick="toggleMobileSubmenu('mob-col-af')" class="w-full text-left px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-white flex items-center justify-between">
+                    <span id="mob-col-af-title">Forças Aéreas (15)</span><span class="font-mono text-[10px] text-gold">+</span>
+                </button>
+                <div id="mob-col-af" class="hidden pl-3 border-l border-white/10 grid grid-cols-1 gap-0.5 py-0.5">
+                    <a href="colecao.html#af-pt" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Força Aérea Portuguesa</a>
+                    <a href="colecao.html#af-us" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">United States Air Force</a>
+                    <a href="colecao.html#af-it" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Aeronautica Militare</a>
+                    <a href="colecao.html#af-es" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">El Ejército del Aire</a>
+                    <a href="colecao.html#af-tr" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Türk Hava Kuvvetleri</a>
+                    <a href="colecao.html#af-gr" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Πολεμική Αεροπορία</a>
+                    <a href="colecao.html#af-be" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Armée Belge</a>
+                    <a href="colecao.html#af-pl" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Wojska Lotnicze</a>
+                    <a href="colecao.html#af-nl" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Koninklijke Luchtmacht</a>
+                    <a href="colecao.html#af-ch" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Schweizer Luftwaffe</a>
+                    <a href="colecao.html#af-uk" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Royal Air Force</a>
+                    <a href="colecao.html#af-de" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Luftwaffe</a>
+                    <a href="colecao.html#af-br" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Força Aérea Brasileira</a>
+                    <a href="colecao.html#af-cz" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Vzdušné síly AČR</a>
+                    <a href="colecao.html#af-nato" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">NATO</a>
+                </div>
+
+                <button type="button" onclick="toggleMobileSubmenu('mob-col-oth')" class="w-full text-left px-2 py-1.5 rounded text-xs text-txtSecondary hover:text-white flex items-center justify-between">
+                    <span id="mob-col-oth-title">Outros Ramos / Outros (2)</span><span class="font-mono text-[10px] text-gold">+</span>
+                </button>
+                <div id="mob-col-oth" class="hidden pl-3 border-l border-white/10 space-y-0.5 py-0.5">
+                    <a href="colecao.html#oth-pt" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Portugal (Outros Ramos)</a>
+                    <a href="colecao.html#oth-org" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">Organizações</a>
+                </div>
+            </div>
+            <a href="no-terreno.html" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-goldLight bg-indigoDeep/40 border border-indigoGlow/35">No Terreno</a>
+            <a href="sobre.html" onclick="toggleMobileNav()" class="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-txtSecondary hover:text-txtPrimary">Sobre</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO EDITORIAL COMPACTO ==================== -->
+    <section class="page-hero-band pt-24 pb-7 sm:pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                <div class="flex-1 min-w-0 space-y-2.5">
+                    <div class="inline-flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold shadow-[0_0_8px_#D4AF37]"></span>
+                        <span class="font-mono text-[11px] tracking-[0.22em] text-goldLight uppercase">
+                            DO ECRÃ PARA O TERRENO &bull; GALERIA EDITORIAL
+                        </span>
+                    </div>
+                    <div>
+                        <h1 class="font-display font-bold text-3xl sm:text-4xl xl:text-[2.75rem] uppercase tracking-wide text-txtPrimary leading-none md:whitespace-nowrap">
+                            DESIGNS — <span class="text-goldLight">NO TERRENO</span>
+                        </h1>
+                        <div class="hero-accent-line h-[3px] w-40 sm:w-52 rounded-full mt-2.5"></div>
+                    </div>
+                    <p class="text-sm sm:text-[15px] text-txtSecondary leading-relaxed pt-0.5 max-w-2xl">
+                        Registos fotográficos reais onde a heráldica ganha vida — aplicados em fardas de voo, aeronaves, missões internacionais e projetos civis.
+                    </p>
+                </div>
+
+                <!-- Estatísticas Discretas -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[11px] uppercase tracking-[0.14em] shrink-0">
+                    <span class="px-3 py-1.5 rounded-lg bg-surface/90 border border-indigoSoft/25 text-txtPrimary inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                        <strong id="stat-photos" class="text-goldLight">7</strong>
+                        <span id="stat-photos-label">Registos</span>
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-surface/90 border border-white/10 text-txtSecondary inline-flex items-center gap-1.5">
+                        <strong id="stat-areas" class="text-txtPrimary">4</strong>
+                        <span>Áreas</span>
+                    </span>
+                    <span class="px-3 py-1.5 rounded-lg bg-surface/90 border border-white/10 text-txtSecondary inline-flex items-center gap-1.5">
+                        <strong id="stat-linked" class="text-txtPrimary">6</strong>
+                        <span>Com Link Patch</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. BARRA STICKY DE FILTROS & GESTÃO ==================== -->
+    <section class="filter-bar sticky top-16 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-2.5">
+
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-2.5">
+                <!-- Filtros de Áreas de Representação -->
+                <div id="area-pills-container" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar por área de representação">
+                    <button type="button" data-area="todos" onclick="setAreaFilter('todos')" class="filter-pill active px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Todos</button>
+                    <button type="button" data-area="Em Voo / Aeronaves" onclick="setAreaFilter('Em Voo / Aeronaves')" class="filter-pill bg-obsidian/80 text-txtSecondary hover:text-txtPrimary px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Em Voo / Aeronaves</button>
+                    <button type="button" data-area="Farda & Equipamento" onclick="setAreaFilter('Farda & Equipamento')" class="filter-pill bg-obsidian/80 text-txtSecondary hover:text-txtPrimary px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Farda &amp; Equipamento</button>
+                    <button type="button" data-area="Exercícios & Missões" onclick="setAreaFilter('Exercícios & Missões')" class="filter-pill bg-obsidian/80 text-txtSecondary hover:text-txtPrimary px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Exercícios &amp; Missões</button>
+                    <button type="button" data-area="Manutenção" onclick="setAreaFilter('Manutenção')" class="filter-pill bg-obsidian/80 text-txtSecondary hover:text-txtPrimary px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Manutenção</button>
+                    <button type="button" data-area="Administração / Logística" onclick="setAreaFilter('Administração / Logística')" class="filter-pill bg-obsidian/80 text-txtSecondary hover:text-txtPrimary px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Administração / Logística</button>
+                    <button type="button" data-area="Apoio Social" onclick="setAreaFilter('Apoio Social')" class="filter-pill bg-obsidian/80 text-txtSecondary hover:text-txtPrimary px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Apoio Social</button>
+                    <button type="button" data-area="Pessoal" onclick="setAreaFilter('Pessoal')" class="filter-pill bg-obsidian/80 text-txtSecondary hover:text-txtPrimary px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Pessoal</button>
+                    <button type="button" data-area="Eventos / Civis" onclick="setAreaFilter('Eventos / Civis')" class="filter-pill bg-obsidian/80 text-txtSecondary hover:text-txtPrimary px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Eventos / Civis</button>
+                    <button type="button" data-area="Outros" onclick="setAreaFilter('Outros')" class="filter-pill bg-obsidian/80 text-txtSecondary hover:text-txtPrimary px-3 py-1.5 rounded-lg border border-white/10 font-mono text-[11px]">Outros</button>
+                </div>
+
+                <!-- Direita: Pesquisa + Gerir Galeria -->
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <div class="relative flex-1 sm:flex-initial min-w-[205px] sm:min-w-[230px]">
+                        <svg class="w-3.5 h-3.5 text-txtMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+                        </svg>
+                        <input id="gallery-search" type="search" oninput="setSearch(this.value)" placeholder="Pesquisar área ou patch..." class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-obsidian/90 border border-white/15 text-xs text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold/70 transition-colors">
+                    </div>
+
+                    <!-- Toggle Gerir Galeria (Desligado por defeito; oculto automaticamente online) -->
+                    <button type="button" id="btn-manage-mode" onclick="toggleManageMode()" class="px-3 py-1.5 rounded-lg border border-white/15 bg-surface/85 hover:border-gold/55 text-[11px] font-mono text-txtSecondary hover:text-goldLight inline-flex items-center gap-2 transition-all">
+                        <span id="manage-dot" class="w-1.5 h-1.5 rounded-full bg-txtMuted"></span>
+                        <span>Gerir Galeria</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Gestão (Oculta por defeito) -->
+            <div id="manage-toolbar" class="hidden pt-2.5 border-t border-indigoSoft/20 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="openPhotoFormModal()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/60 text-xs font-semibold text-white inline-flex items-center gap-1.5 shadow-md transition-all">
+                            <span class="text-goldLight font-bold text-sm leading-none">+</span>
+                            <span>Adicionar Fotografia</span>
+                        </button>
+
+                        <button type="button" onclick="downloadSharedTerrenoJs()" title="Guarda todas as fotografias e a respetiva ordem num ficheiro dados-terreno.js na pasta do site" class="px-3 py-1.5 rounded-lg bg-indigoDeep/55 hover:bg-indigoGlow/80 border border-gold/55 font-mono text-[11px] text-goldLight transition-colors">
+                            Guardar dados-terreno.js
+                        </button>
+
+                        <button type="button" onclick="optimizeAllStoredPhotos()" title="Otimiza fotografias carregadas para libertar espaço mantendo nitidez" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-indigoSoft/40 hover:border-gold/60 font-mono text-[11px] text-indigoSoft hover:text-goldLight transition-colors">
+                            Otimizar Espaço
+                        </button>
+
+                        <button type="button" onclick="exportGalleryJson()" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-white/15 hover:border-indigoSoft/50 font-mono text-[11px] text-txtSecondary hover:text-txtPrimary transition-colors">
+                            Exportar JSON
+                        </button>
+
+                        <label class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-white/15 hover:border-indigoSoft/50 font-mono text-[11px] text-txtSecondary hover:text-txtPrimary cursor-pointer transition-colors">
+                            Importar JSON
+                            <input type="file" accept=".json,application/json" class="hidden" onchange="importGalleryJson(event)">
+                        </label>
+
+                        <button type="button" onclick="copyGalleryJsCode()" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/40 border border-gold/35 hover:border-gold/75 font-mono text-[11px] text-goldLight transition-colors">
+                            Copiar Código JS
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span id="reorder-hint-badge" class="hidden md:inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-indigoDeep/35 border border-indigoSoft/30 font-mono text-[10px] text-indigoSoft">
+                            Arrasta ou usa ← → para ordenar
+                        </span>
+                        <span id="storage-status-badge" class="font-mono text-[10px] text-txtMuted uppercase tracking-wider">
+                            Guardado localmente
+                        </span>
+                        <button type="button" onclick="askResetDefault()" class="px-3 py-1.5 rounded-lg bg-red-950/40 hover:bg-red-900/50 border border-red-500/30 hover:border-red-400/60 font-mono text-[11px] text-red-300 transition-colors">
+                            Repor Originais
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alerta Persistente caso a capacidade local seja excedida -->
+                <div id="storage-warning-banner" class="hidden rounded-xl bg-amber-950/60 border border-amber-400/50 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span id="storage-warning-text" class="text-amber-200">
+                        Limite de espaço do navegador atingido. Clica em "Otimizar Agora" ou "Guardar dados-terreno.js" para não perderes alterações.
+                    </span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="optimizeAllStoredPhotos()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-300/50 font-mono text-[10px] uppercase tracking-wider text-amber-100">
+                            Otimizar Agora
+                        </button>
+                        <button type="button" onclick="downloadSharedTerrenoJs()" class="px-2.5 py-1 rounded-lg bg-indigoDeep hover:bg-indigoGlow border border-gold/60 font-mono text-[10px] uppercase tracking-wider text-goldLight">
+                            Guardar dados-terreno.js
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. GALERIA MASONRY ESTILO REVISTA ==================== -->
+    <main class="flex-1 py-10 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <!-- Grelha Masonry (Mistura orgânica de fotos 3:2 horizontais e 2:3 verticais sem texto sobreposto) -->
+            <div id="masonry-gallery" class="masonry-grid">
+                <!-- Preenchido dinamicamente via JS -->
+            </div>
+
+            <!-- Estado Vazio -->
+            <div id="empty-state" class="hidden max-w-xl mx-auto py-16 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-surface border border-white/10 flex items-center justify-center text-gold">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                        <circle cx="12" cy="13" r="3"/>
+                    </svg>
+                </div>
+                <h2 class="font-display font-bold text-2xl uppercase tracking-wider text-txtPrimary">Sem fotografias nesta seleção</h2>
+                <p class="text-sm text-txtSecondary">Não encontrámos registos para a área ou pesquisa atual.</p>
+                <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-indigoDeep hover:bg-indigoGlow border border-gold/40 text-xs font-mono uppercase tracking-wider text-txtPrimary transition-colors">
+                    Mostrar Todas as Fotografias
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== 5. RODAPÉ 3 COLUNAS (COM "NO TERRENO" ATIVO) ==================== -->
+    <footer class="bg-[#05070C] mt-auto">
+        <div class="footer-hairline w-full"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+
+                <!-- Coluna 1: Marca & Subtítulo -->
+                <div class="space-y-3">
+                    <a href="index.html" class="inline-flex items-center gap-2.5 group focus:outline-none">
+                        <div class="brand-logo-slot w-9 h-9 rounded-lg bg-obsidian/90 border border-gold/40 group-hover:border-gold p-0.5 flex items-center justify-center overflow-hidden transition-colors"></div>
+                        <span class="font-display font-bold text-lg tracking-[0.12em] uppercase text-white group-hover:text-goldLight transition-colors">
+                            SAM DOM DESIGNER
+                        </span>
+                    </a>
+                    <p class="text-sm text-txtSecondary">
+                        Heráldica Militar, Patches &amp; Challenge Coins
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Navegação em 2 subcolunas -->
+                <div>
+                    <h3 class="font-mono text-[11px] tracking-[0.2em] text-txtMuted uppercase mb-4">
+                        NAVEGAÇÃO
+                    </h3>
+                    <div class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+                        <a href="index.html" class="text-slate-300 hover:text-white transition-colors">Página Inicial</a>
+                        <a href="patches-designs.html" class="text-slate-300 hover:text-white transition-colors">Patches Designs</a>
+                        <a href="challenge-coins.html" class="text-slate-300 hover:text-white transition-colors">Challenge Coins</a>
+                        <a href="colecao.html" class="text-slate-300 hover:text-white transition-colors">Patches Coleção</a>
+                        <a href="no-terreno.html" class="text-goldLight font-medium transition-colors">No Terreno</a>
+                        <a href="sobre.html" class="text-slate-300 hover:text-white transition-colors">Sobre</a>
+                    </div>
+                </div>
+
+                <!-- Coluna 3: Redes Sociais & Contacto -->
+                <div class="md:text-right">
+                    <h3 class="font-mono text-[11px] tracking-[0.2em] text-txtMuted uppercase mb-4">
+                        REDES SOCIAIS &amp; CONTACTO
+                    </h3>
+                    <div class="flex items-center md:justify-end gap-2.5">
+                        <a id="footer-instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.02] hover:border-indigoSoft hover:text-white flex items-center justify-center text-slate-300 transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                            </svg>
+                        </a>
+                        <a id="footer-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.02] hover:border-indigoSoft hover:text-white flex items-center justify-center text-slate-300 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.46 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.61V19.5H20.44V13.02Z"/>
+                            </svg>
+                        </a>
+                        <a id="footer-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-lg border border-white/15 bg-white/[0.02] hover:border-indigoSoft hover:text-white flex items-center justify-center text-slate-300 transition-all">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.17 2.1 15.94 2 14.64 2C11.93 2 10 3.66 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <a href="sobre.html" class="mt-4 inline-block font-mono text-[11px] tracking-[0.18em] text-gold hover:text-goldLight uppercase transition-colors">
+                        CONHECER O AUTOR &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Barra Inferior -->
+            <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-[11px] font-mono text-txtMuted">
+                <p>&copy; 2026 Sam Dom Design. Todos os direitos reservados.</p>
+                <p class="tracking-[0.18em] uppercase">PT-PT // HERÁLDICA &amp; AVIAÇÃO</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 6. MODAL LIGHTBOX EDITORIAL ==================== -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-[80] bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lb-area">
+        <div class="relative w-full max-w-6xl max-h-[94vh] bg-surface border border-indigoSoft/25 rounded-2xl shadow-[0_32px_90px_rgba(0,0,0,0.95)] overflow-hidden flex flex-col lg:flex-row">
+
+            <!-- Botão Fechar -->
+            <button type="button" onclick="closeLightbox()" aria-label="Fechar fotografia" class="absolute top-3.5 right-3.5 z-30 w-9 h-9 rounded-lg bg-obsidian/85 hover:bg-indigoDeep border border-white/15 hover:border-gold/55 text-txtSecondary hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <!-- Esquerda: Palco Fotográfico Amplo -->
+            <div class="lg:w-[68%] bg-[#05070C] relative flex items-center justify-center p-4 sm:p-7 min-h-[300px] sm:min-h-[480px] border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden select-none">
+                <span id="lb-zoom-badge" class="pointer-events-none absolute top-3.5 left-3.5 z-20 px-3 py-1 rounded-lg bg-obsidian/85 border border-white/15 font-mono text-[10px] uppercase tracking-wider text-txtSecondary">
+                    Clicar na foto para ampliar
+                </span>
+
+                <button type="button" onclick="navigateLightbox(-1)" aria-label="Fotografia anterior" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-obsidian/85 hover:bg-indigoDeep border border-white/15 hover:border-gold/55 text-txtPrimary text-lg flex items-center justify-center transition-colors">
+                    &lsaquo;
+                </button>
+                <button type="button" onclick="navigateLightbox(1)" aria-label="Fotografia seguinte" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-obsidian/85 hover:bg-indigoDeep border border-white/15 hover:border-gold/55 text-txtPrimary text-lg flex items-center justify-center transition-colors">
+                    &rsaquo;
+                </button>
+
+                <div id="lb-media-target" onclick="toggleLightboxZoom()" class="lightbox-media-wrap w-full flex items-center justify-center cursor-zoom-in">
+                    <!-- Fotografia injetada via JS -->
+                </div>
+            </div>
+
+            <!-- Direita: Painel Minimalista + Botão Opcional para o Patch Original -->
+            <div class="lg:w-[32%] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto max-h-[42vh] lg:max-h-[94vh] space-y-6">
+                <div class="space-y-5">
+                    <!-- Etiqueta da Área de Representação -->
+                    <div class="flex flex-wrap items-center gap-2 pr-10">
+                        <span id="lb-area" class="px-2.5 py-1 rounded-md bg-indigoDeep/80 border border-gold/45 font-mono text-[10px] font-semibold tracking-wider text-goldLight uppercase"></span>
+                    </div>
+
+                    <!-- BOTÃO OPCIONAL DE LIGAÇÃO AO PATCH ORIGINAL -->
+                    <div id="lb-patch-link-box" class="hidden pt-1">
+                        <div class="rounded-xl bg-obsidian/75 border border-indigoSoft/30 p-4 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-txtMuted">Patch Original</span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                            </div>
+                            <p id="lb-patch-name" class="font-display font-semibold text-lg uppercase tracking-wide text-txtPrimary leading-snug"></p>
+                            <a id="lb-patch-url" href="colecao.html" class="btn-design-link w-full px-4 py-2.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white inline-flex items-center justify-between">
+                                <span>Ver Patch Original</span>
+                                <span class="text-goldLight">→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Ações Rápidas em Modo Gerir Galeria -->
+                    <div id="lb-manage-actions" class="hidden pt-3 border-t border-white/10 grid grid-cols-2 gap-2">
+                        <button type="button" onclick="editActiveLightboxPhoto()" class="px-3 py-2 rounded-xl bg-surfaceElevated hover:bg-indigoDeep/55 border border-indigoSoft/35 text-xs font-mono text-txtPrimary transition-colors">
+                            Editar Foto
+                        </button>
+                        <label class="px-3 py-2 rounded-xl bg-obsidian hover:bg-indigoDeep/45 border border-dashed border-gold/50 text-xs font-mono text-goldLight text-center cursor-pointer transition-colors">
+                            Trocar Foto
+                            <input type="file" accept="image/*" class="hidden" onchange="replaceActiveLightboxImage(event)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Navegação Inferior -->
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                    <button type="button" onclick="navigateLightbox(-1)" class="px-4 py-2 rounded-lg bg-obsidian hover:bg-indigoDeep/50 border border-white/10 hover:border-gold/40 text-xs font-mono text-txtSecondary hover:text-txtPrimary transition-colors">
+                        &larr; Anterior
+                    </button>
+                    <span id="lb-counter" class="font-mono text-[11px] text-txtMuted">1 / 7</span>
+                    <button type="button" onclick="navigateLightbox(1)" class="px-4 py-2 rounded-lg bg-obsidian hover:bg-indigoDeep/50 border border-white/10 hover:border-gold/40 text-xs font-mono text-txtSecondary hover:text-txtPrimary transition-colors">
+                        Seguinte &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. MODAL ADICIONAR / EDITAR FOTOGRAFIA ==================== -->
+    <div id="photo-form-modal" class="hidden fixed inset-0 z-[85] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+        <div class="w-full max-w-xl max-h-[92vh] overflow-y-auto bg-surface border border-indigoSoft/30 rounded-2xl p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">Galeria No Terreno</span>
+                    <h3 id="photo-modal-title" class="font-display font-bold text-2xl uppercase tracking-wider text-txtPrimary">Adicionar Fotografia</h3>
+                </div>
+                <button type="button" onclick="closePhotoFormModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-obsidian border border-white/10 text-txtMuted hover:text-white flex items-center justify-center">&times;</button>
+            </div>
+
+            <form id="photo-form" onsubmit="submitPhotoForm(event)" class="space-y-4 text-xs">
+                <input type="hidden" id="pf-id" value="">
+
+                <!-- Área de Representação -->
+                <div>
+                    <label for="pf-area" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Área de Representação *</label>
+                    <select id="pf-area" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-txtPrimary focus:outline-none focus:border-gold">
+                        <option value="Em Voo / Aeronaves">Em Voo / Aeronaves</option>
+                        <option value="Farda & Equipamento">Farda &amp; Equipamento</option>
+                        <option value="Exercícios & Missões">Exercícios &amp; Missões</option>
+                        <option value="Manutenção">Manutenção</option>
+                        <option value="Administração / Logística">Administração / Logística</option>
+                        <option value="Apoio Social">Apoio Social</option>
+                        <option value="Pessoal">Pessoal</option>
+                        <option value="Eventos / Civis">Eventos / Civis</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+
+                <!-- Posição na Galeria (permite inserir entre quaisquer duas fotografias) -->
+                <div>
+                    <label for="pf-position" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1.5">Posição na Galeria</label>
+                    <select id="pf-position" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs font-mono text-txtPrimary focus:outline-none focus:border-gold">
+                        <option value="0">Início da galeria (1.º lugar)</option>
+                    </select>
+                    <p class="mt-1 text-[10px] text-txtMuted">Escolhe exatamente onde colocar a foto (também podes reordenar diretamente na grelha com ← → ou arrastando).</p>
+                </div>
+
+                <!-- SECÇÃO OPCIONAL: LIGAR AO PATCH ORIGINAL NA COLEÇÃO -->
+                <div class="rounded-xl bg-obsidian/70 border border-indigoSoft/25 p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-indigoSoft">Ligar ao Patch Original (opcional)</span>
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="pf-has-link" onchange="toggleFormPatchLinkFields()" class="accent-[#D4AF37] w-3.5 h-3.5">
+                            <span class="font-mono text-[10px] text-txtSecondary">Ativar botão</span>
+                        </label>
+                    </div>
+
+                    <div id="pf-link-fields" class="hidden space-y-3 pt-1">
+                        <div>
+                            <label for="pf-patch-picker" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1">Escolher Patch da tua Coleção (automático)</label>
+                            <select id="pf-patch-picker" onchange="onPickCollectionPatch(this.value)" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary focus:outline-none focus:border-gold">
+                                <!-- Preenchido automaticamente a partir da Coleção -->
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="pf-patch-label" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1">Nome do Patch no Botão</label>
+                                <input type="text" id="pf-patch-label" placeholder="Ex: F-16 30 Anos (1994–2024)" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                            </div>
+                            <div>
+                                <label for="pf-patch-url" class="block font-mono text-[10px] uppercase tracking-wider text-txtMuted mb-1">Link Direto do Patch</label>
+                                <input type="text" id="pf-patch-url" placeholder="Ex: colecao.html#patch=cp-01" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload de Fotografia Real ou Caminho Relativo -->
+                <div class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">Fotografia (3:2 Horizontal ou 2:3 Vertical)</span>
+                        <button type="button" id="pf-clear-img-btn" onclick="clearPhotoFormImage()" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Remover</button>
+                    </div>
+
+                    <input type="file" id="pf-image-file" accept="image/*" onchange="handlePhotoFileUpload(event)" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
+                    <input type="text" id="pf-image-path" oninput="handlePhotoPathInput(this.value)" placeholder="Ou caminho: imagens/no-terreno/f16-farda.jpg" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+
+                    <div id="pf-preview-wrap" class="hidden pt-1 flex items-center gap-3">
+                        <div class="w-20 h-16 rounded-lg bg-surfaceElevated border border-white/10 overflow-hidden flex items-center justify-center shrink-0">
+                            <img id="pf-preview-img" alt="Pré-visualização" class="w-full h-full object-cover">
+                        </div>
+                        <span id="pf-preview-info" class="font-mono text-[10px] text-txtMuted break-all"></span>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closePhotoFormModal()" class="px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-xs text-txtSecondary hover:text-white transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="pf-submit-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/60 text-xs font-semibold text-white transition-all">
+                        Guardar Fotografia
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== 8. MODAL DE CONFIRMAÇÃO PERSONALIZADO ==================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+        <div class="w-full max-w-sm bg-surface border border-indigoSoft/35 rounded-2xl p-6 space-y-4 shadow-2xl">
+            <h3 id="confirm-title" class="font-display font-bold text-xl uppercase tracking-wider text-txtPrimary">Confirmar Ação</h3>
+            <p id="confirm-message" class="text-sm text-txtSecondary leading-relaxed"></p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-obsidian border border-white/15 text-xs text-txtSecondary hover:text-white transition-colors">
+                    Cancelar
+                </button>
+                <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-600 border border-red-400/50 text-xs font-semibold text-white transition-colors">
+                    Confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST DISCRETO ==================== -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[95] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+        <div class="px-4 py-2.5 rounded-xl bg-surface/95 backdrop-blur-xl border border-gold/50 shadow-2xl flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+            <span id="toast-msg" class="text-xs font-medium text-txtPrimary"></span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        /* =========================================================================
+           GALERIA EDITORIAL "NO TERRENO" — FOTOGRAFIAS 3:2 HORIZONTAL & 2:3 VERTICAL
+           ========================================================================= */
+        const DEFAULT_PHOTOS = [
+            {
+                id: 'nt-01',
+                title: 'F-16 30 Anos na Farda de Voo',
+                area: 'Farda & Equipamento',
+                year: 2024,
+                orientation: 'vertical',
+                artKey: 'scene-f16-sleeve',
+                image: '',
+                patchLabel: 'F-16 Fighting Falcon — 30 Anos (1994–2024)',
+                patchUrl: 'colecao.html#patch=cp-01'
+            },
+            {
+                id: 'nt-02',
+                title: 'Patrulha Aérea sobre o Atlântico',
+                area: 'Em Voo / Aeronaves',
+                year: 2026,
+                orientation: 'landscape',
+                artKey: 'scene-cockpit-flight',
+                image: '',
+                patchLabel: 'Baltic Air Policing — Block 47',
+                patchUrl: 'colecao.html#patch=cp-13'
+            },
+            {
+                id: 'nt-04',
+                title: 'Falcon Leap 26 — Rampa KC-390',
+                area: 'Exercícios & Missões',
+                year: 2026,
+                orientation: 'landscape',
+                artKey: 'scene-falcon-leap',
+                image: '',
+                patchLabel: 'KC-390 Millennium — 506 SQN',
+                patchUrl: 'colecao.html#patch=cp-10'
+            },
+            {
+                id: 'nt-05',
+                title: 'Esquadra 551 — Versão Deserto',
+                area: 'Farda & Equipamento',
+                year: 2025,
+                orientation: 'vertical',
+                artKey: 'scene-desert-gear',
+                image: '',
+                patchLabel: 'Esquadra 551 — Versão Deserto',
+                patchUrl: 'colecao.html#patch=cp-03'
+            },
+            {
+                id: 'nt-06',
+                title: 'Enhanced Air Policing — Báltico',
+                area: 'Exercícios & Missões',
+                year: 2026,
+                orientation: 'vertical',
+                artKey: 'scene-baltic-tarmac',
+                image: '',
+                patchLabel: 'Centro de Operações Espaciais — Comando Aéreo',
+                patchUrl: 'colecao.html#patch=cp-02'
+            },
+            {
+                id: 'nt-08',
+                title: 'Festival Aéreo de Leiria',
+                area: 'Eventos / Civis',
+                year: 2025,
+                orientation: 'landscape',
+                artKey: 'scene-civil-festival',
+                image: '',
+                patchLabel: 'Força Aérea — 67º Aniversário',
+                patchUrl: 'colecao.html#patch=cp-16'
+            },
+            {
+                id: 'nt-09',
+                title: '',
+                area: 'Em Voo / Aeronaves',
+                year: 2025,
+                orientation: 'landscape',
+                artKey: 'scene-air-formation',
+                image: '',
+                patchLabel: '',
+                patchUrl: ''
+            }
+        ];
+
+        const STORAGE_KEY = 'samdom_no_terreno_v2';
+        const COLECAO_STORAGE_KEY = 'samdom_patches_colecao_v1';
+        const IDB_NAME = 'SamDomDesignerDB';
+        const IDB_STORE = 'catalogs';
+        const IDB_TERRENO_KEY = 'no_terreno_v2';
+
+        const FALLBACK_COLECAO_PATCHES = [
+            { id: 'cp-01', title: 'F-16 Fighting Falcon — 30 Anos (1994–2024)', folder: 'Sam Dom Designs' },
+            { id: 'cp-02', title: 'Centro de Operações Espaciais — Comando Aéreo', folder: 'Sam Dom Designs' },
+            { id: 'cp-03', title: 'Esquadra 551 — Versão Deserto', folder: 'Sam Dom Designs' },
+            { id: 'cp-04', title: 'Base Aérea Nº 5 — Monte Real', folder: 'Base Aérea Nº5' },
+            { id: 'cp-05', title: 'Comando Aéreo — Firmeza e Ardor', folder: 'Comando Aéreo' },
+            { id: 'cp-06', title: 'Esquadra 201 — Falcões', folder: 'Esquadra 201' },
+            { id: 'cp-07', title: 'Esquadra 301 — Jaguares Tiger', folder: 'Esquadra 301' },
+            { id: 'cp-09', title: 'F-16 Fighting Falcon — Portugal', folder: 'F-16 Fighting Falcon' },
+            { id: 'cp-10', title: 'KC-390 Millennium — 506 SQN', folder: 'KC-390 Millennium' },
+            { id: 'cp-11', title: 'Real Thaw — Beja Air Base', folder: 'Real Thaw' },
+            { id: 'cp-13', title: 'Baltic Air Policing — Block 47', folder: 'Báltico' },
+            { id: 'cp-15', title: 'CPSCH 2.25 — Prometheus', folder: 'Curso de Promoção a Sargento-Chefe' },
+            { id: 'cp-16', title: 'Força Aérea — 67º Aniversário', folder: 'Aniversários e Eventos' }
+        ];
+
+        /* ==================== CENAS EDITORIAIS EM PROPORÇÃO FOTOGRÁFICA STANDARD (3:2 & 2:3) ==================== */
+        const EDITORIAL_SCENES = {
+            'scene-f16-sleeve': `<svg width="600" height="900" viewBox="0 0 600 900" class="photo-media" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="slBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#090D0A"/><stop offset="48%" stop-color="#1A2618"/><stop offset="100%" stop-color="#0C130B"/>
+                    </linearGradient>
+                    <pattern id="twill" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                        <line x1="0" y1="0" x2="0" y2="8" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="2"/>
+                    </pattern>
+                    <linearGradient id="slGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F5DF98"/><stop offset="50%" stop-color="#D4AF37"/><stop offset="100%" stop-color="#8A6815"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="900" fill="url(#slBg)"/>
+                <rect width="600" height="900" fill="url(#twill)"/>
+                <path d="M90 0 C140 270 120 620 40 900" stroke="#768A6B" stroke-opacity="0.22" stroke-width="3" fill="none"/>
+                <path d="M104 0 C154 270 134 620 54 900" stroke="#000" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+                <path d="M510 0 C470 310 480 610 540 900" stroke="#000" stroke-opacity="0.45" stroke-width="24" fill="none"/>
+                <ellipse cx="420" cy="370" rx="220" ry="330" fill="#5A724F" opacity="0.16"/>
+                <g transform="translate(310 450) rotate(6) translate(-180 -215)" filter="drop-shadow(0 28px 34px rgba(0,0,0,0.85))">
+                    <path d="M180 8 L334 318 L274 398 L180 418 L86 398 L26 318 Z" fill="#0A0D09" stroke="#242F21" stroke-width="5"/>
+                    <path d="M180 22 L320 312 L266 385 L180 403 L94 385 L40 312 Z" fill="#101211" stroke="url(#slGold)" stroke-width="7" stroke-linejoin="round"/>
+                    <path d="M180 62 L195 160 L276 238 L272 260 L196 244 L204 294 L234 312 L230 324 L192 316 L180 326 L168 316 L130 324 L126 312 L156 294 L164 244 L88 260 L84 238 L165 160 Z" fill="#64748B" stroke="#080A0F" stroke-width="2.5"/>
+                    <path d="M104 220 H164 L138 252 C164 256 168 300 132 304 C110 306 96 294 92 278" fill="none" stroke="url(#slGold)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="218" cy="264" r="35" fill="none" stroke="#F5F7FA" stroke-width="15"/>
+                    <circle cx="218" cy="264" r="22" fill="#FFFFFF"/>
+                    <path d="M210 245 H226 L222 258 L235 254 V270 L222 266 L226 279 H210 L214 266 L201 270 V254 L214 258 Z" fill="#CC1D24"/>
+                    <path d="M215 250 H221 V260 H231 V266 H221 V276 H215 V266 H205 V260 H215 Z" fill="#FFFFFF"/>
+                    <text x="180" y="365" text-anchor="middle" fill="#E6C767" font-family="Oswald, sans-serif" font-weight="700" font-size="22" letter-spacing="3">1994 · 2024</text>
+                </g>
+            </svg>`,
+
+            'scene-cockpit-flight': `<svg width="900" height="600" viewBox="0 0 900 600" class="photo-media" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="skyFlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#0A1B38"/><stop offset="48%" stop-color="#1D4E89"/><stop offset="72%" stop-color="#6FA8DC"/><stop offset="100%" stop-color="#D99B52"/>
+                    </linearGradient>
+                    <linearGradient id="seaFlight" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#112A46"/><stop offset="100%" stop-color="#071324"/>
+                    </linearGradient>
+                </defs>
+                <rect width="900" height="600" fill="url(#skyFlight)"/>
+                <path d="M0 360 Q450 320 900 366 L900 600 L0 600 Z" fill="url(#seaFlight)"/>
+                <path d="M0 354 Q250 335 500 346 T900 356" fill="none" stroke="#F5DF98" stroke-opacity="0.45" stroke-width="6"/>
+                <path d="M0 420 L350 378 L405 396 L315 468 L0 528 Z" fill="#475569" stroke="#0F172A" stroke-width="3"/>
+                <line x1="330" y1="374" x2="430" y2="366" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+                <path d="M550 600 C560 444 620 384 720 372 C810 366 878 426 900 528 L900 600 Z" fill="#1F2B1D" stroke="#07090F" stroke-width="3"/>
+                <ellipse cx="715" cy="288" rx="98" ry="116" fill="#2A3327" stroke="#0B0E14" stroke-width="4"/>
+                <path d="M634 268 Q715 196 796 268 Q790 330 715 338 Q640 330 634 268 Z" fill="#0B111E" stroke="#475569" stroke-width="2.5"/>
+                <path d="M656 256 Q715 224 772 254" fill="none" stroke="#F5DF98" stroke-opacity="0.42" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="636" cy="482" r="38" fill="#13294B" stroke="#E2E8F0" stroke-width="3"/>
+                <polygon points="636,452 642,477 666,482 642,487 636,512 630,487 606,482 630,477" fill="#F8FAFC"/>
+                <path d="M0 92 Q470 16 900 108" fill="none" stroke="#07090F" stroke-width="20" opacity="0.65"/>
+            </svg>`,
+
+            'scene-falcon-leap': `<svg width="900" height="600" viewBox="0 0 900 600" class="photo-media" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="rampSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#28384A"/><stop offset="65%" stop-color="#647B8E"/><stop offset="100%" stop-color="#9BAEB8"/>
+                    </linearGradient>
+                </defs>
+                <rect width="900" height="600" fill="#0C1016"/>
+                <polygon points="170,84 730,84 796,424 104,424" fill="url(#rampSky)"/>
+                <path d="M104 348 Q450 316 796 354 L796 424 L104 424 Z" fill="#324432"/>
+                <path d="M235 390 Q450 370 665 396" stroke="#7A8F7A" stroke-width="14" fill="none" opacity="0.6"/>
+                <g fill="#E2E8F0" stroke="#1E293B" stroke-width="2">
+                    <path d="M325 204 Q356 168 388 204 Z"/><line x1="356" y1="204" x2="356" y2="244" stroke="#E2E8F0" stroke-width="1.6"/>
+                    <path d="M535 230 Q564 198 592 230 Z"/><line x1="564" y1="230" x2="564" y2="266" stroke="#E2E8F0" stroke-width="1.6"/>
+                </g>
+                <polygon points="0,424 900,424 900,600 0,600" fill="#181F29"/>
+                <line x1="170" y1="84" x2="104" y2="424" stroke="#334155" stroke-width="11"/>
+                <line x1="730" y1="84" x2="796" y2="424" stroke="#334155" stroke-width="11"/>
+                <g transform="translate(198 446)" filter="drop-shadow(0 16px 24px rgba(0,0,0,0.85))">
+                    <circle cx="0" cy="0" r="84" fill="#181C15" stroke="#C4B47B" stroke-width="4.5"/>
+                    <circle cx="0" cy="0" r="69" fill="#4B5B44"/>
+                    <path d="M-46 6 L4 -4 L48 -8 L56 0 L42 6 L-36 13 Z" fill="#CBD5E1" stroke="#0F172A" stroke-width="2"/>
+                    <text x="0" y="-38" text-anchor="middle" fill="#E8DFB8" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="1.8">FALCON LEAP 26</text>
+                    <text x="0" y="52" text-anchor="middle" fill="#C4B47B" font-family="Oswald, sans-serif" font-weight="700" font-size="12" letter-spacing="1.6">506 SQN</text>
+                </g>
+            </svg>`,
+
+            'scene-desert-gear': `<svg width="600" height="900" viewBox="0 0 600 900" class="photo-media" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="desBag" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#8B7554"/><stop offset="55%" stop-color="#6B563A"/><stop offset="100%" stop-color="#3E301D"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="900" fill="url(#desBag)"/>
+                <rect x="40" y="150" width="520" height="40" rx="4" fill="#524029" stroke="#2D2214" stroke-width="2"/>
+                <rect x="40" y="655" width="520" height="40" rx="4" fill="#524029" stroke="#2D2214" stroke-width="2"/>
+                <rect x="40" y="735" width="520" height="40" rx="4" fill="#524029" stroke="#2D2214" stroke-width="2"/>
+                <rect x="115" y="255" width="370" height="330" rx="14" fill="#463622" stroke="#8C7451" stroke-width="2" stroke-dasharray="6 4"/>
+                <g transform="translate(300 420) scale(1.12) translate(-130 -130)" filter="drop-shadow(0 20px 28px rgba(0,0,0,0.68))">
+                    <circle cx="130" cy="130" r="122" fill="#9E845C" stroke="#3B2D1B" stroke-width="6"/>
+                    <path d="M74 176 L68 112 L88 86 L104 96 L124 88 L142 96 L156 84 L178 108 L170 176 L138 194 L102 194 Z" fill="#3B2D1B" stroke="#E5D6B8" stroke-width="2"/>
+                    <polygon points="94,122 112,126 98,134" fill="#E5D6B8"/>
+                    <polygon points="154,122 136,126 150,134" fill="#E5D6B8"/>
+                    <text x="130" y="64" text-anchor="middle" fill="#3B2D1B" font-family="Oswald, sans-serif" font-weight="800" font-size="30" letter-spacing="3">551</text>
+                    <path d="M32 184 Q130 226 228 184 L216 214 Q130 250 44 214 Z" fill="#3B2D1B" stroke="#E5D6B8" stroke-width="2"/>
+                    <text x="130" y="220" text-anchor="middle" fill="#E5D6B8" font-family="Oswald, sans-serif" font-weight="700" font-size="10.5" letter-spacing="1.2">TORNA SERENO E CLARO O AR ESCURO</text>
+                </g>
+            </svg>`,
+
+            'scene-baltic-tarmac': `<svg width="600" height="900" viewBox="0 0 600 900" class="photo-media" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="duskSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#070B18"/><stop offset="45%" stop-color="#1E1B4B"/><stop offset="72%" stop-color="#7C2D12"/><stop offset="86%" stop-color="#D97706"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="610" fill="url(#duskSky)"/>
+                <rect y="600" width="600" height="300" fill="#0B0E17"/>
+                <line x1="120" y1="610" x2="36" y2="900" stroke="#F59E0B" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="14 14"/>
+                <line x1="480" y1="610" x2="564" y2="900" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="4" stroke-dasharray="14 14"/>
+                <path d="M120 564 L250 540 L320 514 L440 534 L515 556 L470 570 L240 576 Z" fill="#0B0E17"/>
+                <path d="M170 553 L196 460 L226 464 L216 546 Z" fill="#0B0E17"/>
+                <g transform="translate(300 315) scale(0.98) translate(-130 -130)" filter="drop-shadow(0 24px 32px rgba(0,0,0,0.85))">
+                    <circle cx="130" cy="130" r="122" fill="#0B111C" stroke="#E2E8F0" stroke-width="5"/>
+                    <circle cx="130" cy="130" r="102" fill="#13294B" stroke="#94A3B8" stroke-width="2"/>
+                    <polygon points="130,36 144,112 218,126 144,140 130,214 116,140 42,126 116,112" fill="#F8FAFC" opacity="0.92"/>
+                    <polygon points="130,52 140,116 202,126 140,136 130,198 120,136 58,126 120,116" fill="#13294B"/>
+                    <text x="130" y="240" text-anchor="middle" fill="#E6C767" font-family="Oswald, sans-serif" font-weight="700" font-size="13" letter-spacing="2.4">PRTAF · BLOCK 71</text>
+                </g>
+            </svg>`,
+
+            'scene-civil-festival': `<svg width="900" height="600" viewBox="0 0 900 600" class="photo-media" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="jktBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1E2438"/><stop offset="55%" stop-color="#111626"/><stop offset="100%" stop-color="#080B14"/>
+                    </linearGradient>
+                </defs>
+                <rect width="900" height="600" fill="url(#jktBg)"/>
+                <line x1="160" y1="0" x2="160" y2="600" stroke="#334155" stroke-width="4" stroke-dasharray="10 6"/>
+                <rect x="705" y="105" width="22" height="390" rx="6" fill="#0B0F1A" stroke="#475569" stroke-width="2"/>
+                <g transform="translate(450 300) scale(1.48) translate(-130 -130)" filter="drop-shadow(0 22px 28px rgba(0,0,0,0.85))">
+                    <circle cx="130" cy="130" r="122" fill="#1A0E14" stroke="#F59E0B" stroke-width="6"/>
+                    <circle cx="130" cy="130" r="102" fill="#2A1622" stroke="#E6C767" stroke-width="2" stroke-dasharray="4 3"/>
+                    <path d="M46 172 Q98 92 184 96" fill="none" stroke="#EF4444" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M56 184 Q108 108 192 110" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M68 194 Q118 122 198 124" fill="none" stroke="#38BDF8" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M174 88 L206 98 L182 114 L184 102 Z" fill="#F8FAFC"/>
+                    <text x="130" y="64" text-anchor="middle" fill="#FEF3C7" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="2">FESTIVAL AÉREO</text>
+                    <text x="130" y="232" text-anchor="middle" fill="#F59E0B" font-family="Oswald, sans-serif" font-weight="700" font-size="14" letter-spacing="2.4">LEIRIA · 2025</text>
+                </g>
+            </svg>`,
+
+            'scene-air-formation': `<svg width="900" height="600" viewBox="0 0 900 600" class="photo-media" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="dawnSky" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0A1024"/><stop offset="48%" stop-color="#2D2356"/><stop offset="82%" stop-color="#B45309"/><stop offset="100%" stop-color="#F59E0B"/>
+                    </linearGradient>
+                </defs>
+                <rect width="900" height="600" fill="url(#dawnSky)"/>
+                <path d="M0 430 Q200 388 405 426 T900 408 L900 600 L0 600 Z" fill="#0B1020" opacity="0.72"/>
+                <path d="M0 492 Q270 454 540 488 T900 468 L900 600 L0 600 Z" fill="#07090F" opacity="0.9"/>
+                <line x1="0" y1="316" x2="340" y2="232" stroke="#FDE68A" stroke-opacity="0.35" stroke-width="5"/>
+                <line x1="0" y1="398" x2="560" y2="296" stroke="#FDE68A" stroke-opacity="0.28" stroke-width="4"/>
+                <g transform="translate(355 224) rotate(-12) scale(1.12)">
+                    <path d="M-54 8 L-10 -6 L42 -12 L68 0 L38 10 L-10 12 L-54 14 Z" fill="#0F172A" stroke="#E6C767" stroke-opacity="0.45" stroke-width="1.5"/>
+                    <path d="M-38 2 L-24 -22 L-10 -20 L-18 2 Z" fill="#0F172A"/>
+                </g>
+                <g transform="translate(575 290) rotate(-12) scale(0.95)">
+                    <path d="M-54 8 L-10 -6 L42 -12 L68 0 L38 10 L-10 12 L-54 14 Z" fill="#0F172A" stroke="#E6C767" stroke-opacity="0.45" stroke-width="1.5"/>
+                    <path d="M-38 2 L-24 -22 L-10 -20 L-18 2 Z" fill="#0F172A"/>
+                </g>
+            </svg>`
+        };
+
+        function buildFallbackPhotoSvg(photo) {
+            const isVert = photo.orientation === 'vertical';
+            const w = isVert ? 600 : 900;
+            const h = isVert ? 900 : 600;
+            const vb = isVert ? '0 0 600 900' : '0 0 900 600';
+            const cx = isVert ? 300 : 450;
+            const cy = isVert ? 450 : 300;
+            const safeId = String(photo.id || 'x').replace(/[^a-zA-Z0-9]/g, '');
+            return `<svg width="${w}" height="${h}" viewBox="${vb}" class="photo-media" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="fb${safeId}" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#131B33"/><stop offset="55%" stop-color="#0D1220"/><stop offset="100%" stop-color="#07090F"/>
+                    </linearGradient>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#fb${safeId})"/>
+                <circle cx="${cx}" cy="${cy}" r="96" fill="none" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="${cx}" y="${cy - 8}" text-anchor="middle" fill="#E6C767" font-family="Oswald, sans-serif" font-weight="700" font-size="22" letter-spacing="3">${escapeHtml((photo.area || 'NO TERRENO').toUpperCase())}</text>
+                <text x="${cx}" y="${cy + 26}" text-anchor="middle" fill="#9BA6BC" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="2">SAM DOM DESIGNER</text>
+            </svg>`;
+        }
+
+        /* ==================== ESTADO GLOBAL ==================== */
+        let photos = [];
+        let idbCollectionCache = null;
+        let state = {
+            areaFilter: 'todos',
+            search: '',
+            manageMode: false,
+            activeLightboxId: null,
+            lightboxZoom: false,
+            pendingImage: '',
+            pendingOrientation: 'landscape',
+            isProcessingImage: false,
+            isAutoCompacting: false,
+            draggingPhotoId: null,
+            loadedTimestamp: 0,
+            confirmCallback: null
+        };
+
+        /* ==================== INDEXEDDB (ARMAZENAMENTO ALARGADO SEM LIMITE DE 5 MB) ==================== */
+        function openTerrenoDb() {
+            return new Promise((resolve, reject) => {
+                if (typeof indexedDB === 'undefined') {
+                    reject(new Error('IndexedDB indisponível'));
+                    return;
+                }
+                try {
+                    const req = indexedDB.open(IDB_NAME, 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(IDB_STORE)) {
+                            db.createObjectStore(IDB_STORE);
+                        }
+                    };
+                    req.onsuccess = (e) => resolve(e.target.result);
+                    req.onerror = (e) => reject(e.target.error || new Error('Erro ao abrir IndexedDB'));
+                } catch (err) {
+                    reject(err);
+                }
+            });
+        }
+
+        function idbGetRecord(key) {
+            return openTerrenoDb().then(db => new Promise((resolve, reject) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readonly');
+                    const req = tx.objectStore(IDB_STORE).get(key);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                } catch (err) {
+                    reject(err);
+                }
+            }));
+        }
+
+        function idbSetTerrenoRecord(payload) {
+            return openTerrenoDb().then(db => new Promise((resolve, reject) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).put(payload, IDB_TERRENO_KEY);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => reject(tx.error);
+                } catch (err) {
+                    reject(err);
+                }
+            }));
+        }
+
+        function idbClearTerrenoRecord() {
+            return openTerrenoDb().then(db => new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(IDB_STORE, 'readwrite');
+                    tx.objectStore(IDB_STORE).delete(IDB_TERRENO_KEY);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (err) {
+                    resolve(false);
+                }
+            })).catch(() => false);
+        }
+
+        function getLocalPhotosTimestamp() {
+            try {
+                const ts = localStorage.getItem(STORAGE_KEY + '_ts');
+                return ts ? (Date.parse(ts) || 0) : 0;
+            } catch (err) {
+                return 0;
+            }
+        }
+
+        function getPhotosPayloadSizeMb() {
+            try {
+                return (JSON.stringify(photos).length * 2) / (1024 * 1024);
+            } catch (err) {
+                return 0;
+            }
+        }
+
+        function normalizePhotosList(arr) {
+            return arr.map((p, idx) => ({
+                ...p,
+                id: p.id || `nt-${Date.now()}-${idx}`,
+                title: p.title || '',
+                area: p.area || 'Em Voo / Aeronaves',
+                year: p.year || '',
+                orientation: p.orientation === 'vertical' ? 'vertical' : 'landscape',
+                image: p.image || '',
+                patchLabel: p.patchLabel || '',
+                patchUrl: p.patchUrl || ''
+            }));
+        }
+
+        function updateTerrenoStorageStatusUI(savedVia, sizeMb, showWarning = false, warningMsg = '') {
+            const badge = document.getElementById('storage-status-badge');
+            const banner = document.getElementById('storage-warning-banner');
+            const warnTxt = document.getElementById('storage-warning-text');
+
+            if (badge) {
+                const sizeTxt = `${sizeMb.toFixed(1)} MB`;
+                if (savedVia === 'idb') {
+                    badge.textContent = `Base Local (${photos.length} fotos · ${sizeTxt})`;
+                    badge.className = 'font-mono text-[10px] text-emerald-400 uppercase tracking-wider';
+                } else if (savedVia === 'file') {
+                    badge.textContent = `Carregado de dados-terreno.js (${photos.length})`;
+                    badge.className = 'font-mono text-[10px] text-goldLight uppercase tracking-wider';
+                } else if (savedVia === 'failed') {
+                    badge.textContent = `ERRO AO GRAVAR (${sizeTxt} > 5 MB)`;
+                    badge.className = 'font-mono text-[10px] text-red-400 font-semibold uppercase tracking-wider';
+                } else {
+                    badge.textContent = `Guardado (${photos.length} fotos · ${sizeTxt})`;
+                    badge.className = sizeMb > 4.0
+                        ? 'font-mono text-[10px] text-amber-300 uppercase tracking-wider'
+                        : 'font-mono text-[10px] text-txtMuted uppercase tracking-wider';
+                }
+            }
+            if (banner) {
+                banner.classList.toggle('hidden', !showWarning);
+                if (showWarning && warnTxt && warningMsg) {
+                    warnTxt.textContent = warningMsg;
+                }
+            }
+        }
+
+        function loadPhotos() {
+            let localPhotos = null;
+            const localTs = getLocalPhotosTimestamp();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        localPhotos = normalizePhotosList(parsed);
+                    }
+                }
+            } catch (err) {
+                console.warn('Erro ao ler localStorage:', err);
+            }
+
+            const shared = window.SAMDOM_TERRENO_DATA;
+            const hasShared = shared && Array.isArray(shared.photos) && shared.photos.length > 0;
+            const sharedTs = hasShared && shared.updatedAt ? (Date.parse(shared.updatedAt) || 0) : 0;
+
+            if (localPhotos && (!hasShared || localTs >= sharedTs)) {
+                photos = localPhotos;
+                state.loadedTimestamp = localTs;
+                updateTerrenoStorageStatusUI('local', getPhotosPayloadSizeMb(), false);
+            } else if (hasShared) {
+                photos = normalizePhotosList(shared.photos);
+                state.loadedTimestamp = sharedTs;
+                updateTerrenoStorageStatusUI('file', getPhotosPayloadSizeMb(), false);
+            } else {
+                photos = DEFAULT_PHOTOS.map(p => ({ ...p }));
+                state.loadedTimestamp = 0;
+                updateTerrenoStorageStatusUI('local', getPhotosPayloadSizeMb(), false);
+            }
+        }
+
+        function loadTerrenoAndCollectionFromIndexedDBAsync() {
+            idbGetRecord(IDB_TERRENO_KEY).then(record => {
+                if (!record || !Array.isArray(record.photos) || record.photos.length === 0) return;
+                const idbTs = record.updatedAt ? (Date.parse(record.updatedAt) || 0) : 0;
+                const bestOtherTs = Math.max(state.loadedTimestamp, getLocalPhotosTimestamp());
+                if (idbTs >= bestOtherTs || record.photos.length > photos.length) {
+                    photos = normalizePhotosList(record.photos);
+                    state.loadedTimestamp = Math.max(state.loadedTimestamp, idbTs);
+                    renderGallery();
+                    updateTerrenoStorageStatusUI('idb', getPhotosPayloadSizeMb(), false);
+                }
+            }).catch(() => {});
+
+            idbGetRecord('patches_colecao_v1').then(record => {
+                if (record && Array.isArray(record.folders) && record.folders.length > 0) {
+                    idbCollectionCache = record;
+                    syncCollectionNavMenu();
+                }
+            }).catch(() => {});
+        }
+
+        function savePhotos(allowAutoCompact = true) {
+            const nowIso = new Date().toISOString();
+            state.loadedTimestamp = Date.parse(nowIso) || Date.now();
+            const sizeMb = getPhotosPayloadSizeMb();
+            let localSaved = false;
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
+                localStorage.setItem(STORAGE_KEY + '_ts', nowIso);
+                localSaved = true;
+                updateTerrenoStorageStatusUI('local', sizeMb, false);
+            } catch (err) {
+                console.warn('localStorage cheio ao gravar No Terreno:', err);
+            }
+
+            idbSetTerrenoRecord({ updatedAt: nowIso, photos }).then(() => {
+                updateTerrenoStorageStatusUI('idb', sizeMb, false);
+                if (!localSaved) {
+                    showToast(`Guardado em base alargada (${photos.length} fotos · ${sizeMb.toFixed(1)} MB).`);
+                }
+            }).catch(() => {
+                if (!localSaved) {
+                    if (allowAutoCompact && !state.isAutoCompacting) {
+                        autoCompactAndRetryPhotosSave();
+                    } else {
+                        updateTerrenoStorageStatusUI(
+                            'failed',
+                            sizeMb,
+                            true,
+                            `O espaço local do navegador (5 MB) está cheio (${sizeMb.toFixed(1)} MB)! Clica em "Otimizar Agora" ou "Guardar dados-terreno.js".`
+                        );
+                        showToast('Espaço cheio (5 MB)! Clica em "Otimizar Espaço" ou "Guardar dados-terreno.js".');
+                    }
+                }
+            });
+
+            return localSaved;
+        }
+
+        function recompressPhotoDataUrl(dataUrl, maxDim, quality) {
+            return new Promise(resolve => {
+                if (!dataUrl || !dataUrl.startsWith('data:image/') || dataUrl.startsWith('data:image/svg')) {
+                    resolve(dataUrl);
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => {
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, 0, 0, w, h);
+                    let out;
+                    try {
+                        out = canvas.toDataURL('image/jpeg', quality);
+                    } catch (err) {
+                        out = dataUrl;
+                    }
+                    resolve(out && out.length < dataUrl.length ? out : dataUrl);
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
+            });
+        }
+
+        async function runPhotosCompaction(maxDim, quality) {
+            for (const p of photos) {
+                if (p.image && p.image.startsWith('data:image/') && !p.image.startsWith('data:image/svg')) {
+                    p.image = await recompressPhotoDataUrl(p.image, maxDim, quality);
+                }
+            }
+        }
+
+        async function autoCompactAndRetryPhotosSave() {
+            state.isAutoCompacting = true;
+            showToast('Espaço local cheio — a otimizar fotografias automaticamente para gravar...');
+            try {
+                await runPhotosCompaction(960, 0.78);
+                let ok = savePhotos(false);
+                if (!ok) {
+                    await runPhotosCompaction(760, 0.72);
+                    ok = savePhotos(false);
+                }
+                if (ok) {
+                    renderGallery();
+                    showToast('Espaço libertado e galeria gravada com sucesso!');
+                }
+            } finally {
+                state.isAutoCompacting = false;
+            }
+        }
+
+        async function optimizeAllStoredPhotos() {
+            if (state.isAutoCompacting) return;
+            const beforeMb = getPhotosPayloadSizeMb();
+            state.isAutoCompacting = true;
+            showToast('A otimizar fotografias da galeria...');
+            try {
+                await runPhotosCompaction(1040, 0.80);
+                const afterMb = getPhotosPayloadSizeMb();
+                savePhotos(false);
+                renderGallery();
+                showToast(`Otimização concluída: ${beforeMb.toFixed(1)} MB → ${afterMb.toFixed(1)} MB.`);
+            } finally {
+                state.isAutoCompacting = false;
+            }
+        }
+
+        function downloadSharedTerrenoJs() {
+            try {
+                const payload = {
+                    updatedAt: new Date().toISOString(),
+                    photos
+                };
+                const jsContent =
+`/* =========================================================================
+   SAM DOM DESIGNER — DADOS GUARDADOS DA GALERIA NO TERRENO (dados-terreno.js)
+   -------------------------------------------------------------------------
+   Guarda este ficheiro na pasta principal do site (ao lado de no-terreno.html).
+   Mantém todas as fotografias, links de patches e a ordem personalizada.
+   ========================================================================= */
+
+window.SAMDOM_TERRENO_DATA = ${JSON.stringify(payload, null, 4)};
+`;
+                const blob = new Blob([jsContent], { type: 'application/javascript;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'dados-terreno.js';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`dados-terreno.js descarregado (${photos.length} fotos)! Coloca-o na pasta do site.`);
+            } catch (err) {
+                showToast('Não foi possível gerar o ficheiro dados-terreno.js.');
+            }
+        }
+
+        /* ==================== UTILITÁRIOS ==================== */
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJsAttr(str) {
+            return escapeHtml(String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+        }
+
+        function getPhotoById(id) {
+            return photos.find(p => p.id === id) || null;
+        }
+
+        function styleSvgForLightbox(rawSvg, isVertical) {
+            const lbClass = isVertical
+                ? 'block max-w-full h-[68vh] max-h-[680px] w-auto rounded-xl'
+                : 'block w-full max-w-[760px] max-h-[72vh] h-auto rounded-xl';
+            return rawSvg.replace('class="photo-media"', `class="${lbClass}"`);
+        }
+
+        function handlePhotoImgError(imgEl, photoId, isLightbox) {
+            imgEl.onerror = null;
+            const p = getPhotoById(photoId);
+            if (p && imgEl.parentElement) {
+                const raw = (p.artKey && EDITORIAL_SCENES[p.artKey])
+                    ? EDITORIAL_SCENES[p.artKey]
+                    : buildFallbackPhotoSvg(p);
+                imgEl.parentElement.innerHTML = isLightbox
+                    ? styleSvgForLightbox(raw, p.orientation === 'vertical')
+                    : raw;
+            }
+        }
+
+        function getFilteredPhotos() {
+            const q = state.search.trim().toLowerCase();
+            return photos.filter(p => {
+                if (state.areaFilter !== 'todos' && p.area !== state.areaFilter) return false;
+                if (q) {
+                    const hay = `${p.area || ''} ${p.patchLabel || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function getPhotoMediaMarkup(photo, isLightbox = false) {
+            if (photo.image) {
+                const cls = isLightbox ? 'block max-w-full max-h-[74vh] w-auto h-auto object-contain rounded-xl' : 'photo-media';
+                return `<img src="${escapeHtml(photo.image)}" alt="${escapeHtml(photo.patchLabel || photo.area)}" loading="lazy" class="${cls}" onerror="handlePhotoImgError(this, '${escapeJsAttr(photo.id)}', ${isLightbox ? 'true' : 'false'})">`;
+            }
+            const rawSvg = (photo.artKey && EDITORIAL_SCENES[photo.artKey])
+                ? EDITORIAL_SCENES[photo.artKey]
+                : buildFallbackPhotoSvg(photo);
+            return isLightbox ? styleSvgForLightbox(rawSvg, photo.orientation === 'vertical') : rawSvg;
+        }
+
+        /* ==================== SINCRONIZAÇÃO COM dados-colecao.js (MENU + SELETOR DE PATCHES) ==================== */
+        function getSharedCollectionData() {
+            if (idbCollectionCache && Array.isArray(idbCollectionCache.folders) && idbCollectionCache.folders.length > 0) {
+                return idbCollectionCache;
+            }
+            const shared = window.SAMDOM_COLECAO_DATA;
+            const hasShared = shared && Array.isArray(shared.folders) && shared.folders.length > 0;
+            const sharedTs = hasShared && shared.updatedAt ? Date.parse(shared.updatedAt) || 0 : 0;
+
+            try {
+                const raw = localStorage.getItem(COLECAO_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.folders) && parsed.folders.length > 0) {
+                        const localTs = parsed.updatedAt ? Date.parse(parsed.updatedAt) || 0 : 0;
+                        if (!hasShared || localTs >= sharedTs) {
+                            return parsed;
+                        }
+                    }
+                }
+            } catch (err) {
+                // Ignora erro de localStorage
+            }
+            return hasShared ? shared : null;
+        }
+
+        function syncCollectionNavMenu() {
+            const data = getSharedCollectionData();
+            const folders = data && Array.isArray(data.folders) ? data.folders : null;
+            if (!folders || folders.length === 0) return;
+
+            const fapCats = folders.filter(f => f.parentId === 'af-pt');
+            const airForces = folders.filter(f => !f.parentId && f.rootGroup !== 'other');
+            const otherBranches = folders.filter(f => !f.parentId && f.rootGroup === 'other');
+
+            const fapTitle = document.getElementById('nav-colecao-fap-title');
+            const fapBox = document.getElementById('nav-colecao-fap');
+            if (fapTitle) fapTitle.textContent = `FAP · ${fapCats.length} Categorias`;
+            if (fapBox && fapCats.length > 0) {
+                fapBox.innerHTML = fapCats.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" class="block px-2.5 py-1.5 rounded-lg text-xs text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const afTitle = document.getElementById('nav-colecao-af-title');
+            const afBox = document.getElementById('nav-colecao-af');
+            if (afTitle) afTitle.textContent = `Forças Aéreas (${airForces.length})`;
+            if (afBox && airForces.length > 0) {
+                afBox.innerHTML = airForces.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const othTitle = document.getElementById('nav-colecao-oth-title');
+            const othBox = document.getElementById('nav-colecao-oth');
+            if (othTitle) othTitle.textContent = `Outros Ramos / Outros (${otherBranches.length})`;
+            if (othBox && otherBranches.length > 0) {
+                othBox.innerHTML = otherBranches.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" class="px-2.5 py-1.5 rounded-lg text-[11.5px] text-txtSecondary hover:text-txtPrimary hover:bg-indigoDeep/40 truncate transition-colors" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const mobFapTitle = document.getElementById('mob-col-fap-title');
+            const mobFapBox = document.getElementById('mob-col-fap');
+            if (mobFapTitle) mobFapTitle.textContent = `Força Aérea Portuguesa (${fapCats.length})`;
+            if (mobFapBox && fapCats.length > 0) {
+                mobFapBox.innerHTML = fapCats.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const mobAfTitle = document.getElementById('mob-col-af-title');
+            const mobAfBox = document.getElementById('mob-col-af');
+            if (mobAfTitle) mobAfTitle.textContent = `Forças Aéreas (${airForces.length})`;
+            if (mobAfBox && airForces.length > 0) {
+                mobAfBox.innerHTML = airForces.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+
+            const mobOthTitle = document.getElementById('mob-col-oth-title');
+            const mobOthBox = document.getElementById('mob-col-oth');
+            if (mobOthTitle) mobOthTitle.textContent = `Outros Ramos / Outros (${otherBranches.length})`;
+            if (mobOthBox && otherBranches.length > 0) {
+                mobOthBox.innerHTML = otherBranches.map(f =>
+                    `<a href="colecao.html#${encodeURIComponent(f.id)}" onclick="toggleMobileNav()" class="block px-2 py-1 text-[11px] text-txtSecondary hover:text-white">${escapeHtml(f.name)}</a>`
+                ).join('');
+            }
+        }
+
+        /* ==================== RENDERIZAÇÃO DA GRELHA MASONRY ==================== */
+        function renderGallery() {
+            const uniqueAreas = new Set(photos.map(p => p.area).filter(Boolean)).size;
+            const linkedCount = photos.filter(p => p.patchUrl && p.patchLabel).length;
+            document.getElementById('stat-photos').textContent = photos.length;
+            document.getElementById('stat-photos-label').textContent = photos.length === 1 ? 'Registo' : 'Registos';
+            document.getElementById('stat-areas').textContent = uniqueAreas;
+            document.getElementById('stat-linked').textContent = linkedCount;
+
+            document.querySelectorAll('#area-pills-container .filter-pill').forEach(btn => {
+                const active = btn.getAttribute('data-area') === state.areaFilter;
+                btn.classList.toggle('active', active);
+                btn.classList.toggle('bg-obsidian/80', !active);
+                btn.classList.toggle('text-txtSecondary', !active);
+            });
+
+            const filtered = getFilteredPhotos();
+            const grid = document.getElementById('masonry-gallery');
+            const emptyState = document.getElementById('empty-state');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            const canReorder = state.manageMode && filtered.length > 1;
+            const hintBadge = document.getElementById('reorder-hint-badge');
+            if (hintBadge) {
+                hintBadge.classList.toggle('hidden', !canReorder);
+                if (canReorder) hintBadge.classList.add('hidden', 'md:inline-flex');
+            }
+
+            grid.innerHTML = filtered.map((photo, idx) => {
+                const hasPatchLink = Boolean(photo.patchUrl && photo.patchLabel);
+
+                const manageOverlay = state.manageMode ? `
+                    <div onclick="event.stopPropagation()" class="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity absolute top-3 right-3 z-20 flex items-center gap-1">
+                        <label title="Trocar Fotografia" class="px-2 py-1 rounded-md bg-obsidian/92 hover:bg-indigoDeep border border-gold/55 font-mono text-[10px] text-goldLight cursor-pointer transition-colors">
+                            Foto
+                            <input type="file" accept="image/*" class="hidden" onchange="quickReplacePhotoImage(event, '${escapeJsAttr(photo.id)}')">
+                        </label>
+                        <button type="button" onclick="openPhotoFormModal('${escapeJsAttr(photo.id)}')" class="px-2 py-1 rounded-md bg-obsidian/92 hover:bg-indigoDeep border border-indigoSoft/45 font-mono text-[10px] text-txtPrimary transition-colors">
+                            Editar
+                        </button>
+                        <button type="button" onclick="askDeletePhoto('${escapeJsAttr(photo.id)}')" class="px-2 py-1 rounded-md bg-obsidian/92 hover:bg-red-900/80 border border-red-500/45 font-mono text-[10px] text-red-300 transition-colors">
+                            Eliminar
+                        </button>
+                    </div>
+                ` : `
+                    <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-obsidian/85 border border-white/15 font-mono text-[10px] uppercase tracking-wider text-txtPrimary inline-flex items-center gap-1.5 backdrop-blur-sm">
+                        <span>Abrir</span>
+                        <span class="text-goldLight">⤢</span>
+                    </div>
+                `;
+
+                const reorderControls = canReorder ? `
+                    <div onclick="event.stopPropagation()" class="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1 px-1.5 py-1 rounded-lg bg-obsidian/92 border border-indigoSoft/45 backdrop-blur-sm shadow-md">
+                        <button type="button" onclick="movePhotoInGallery('${escapeJsAttr(photo.id)}', -1)" ${idx === 0 ? 'disabled' : ''} title="Mover para trás" class="w-6 h-6 rounded bg-surfaceElevated hover:bg-indigoDeep disabled:opacity-30 disabled:cursor-not-allowed border border-white/10 hover:border-gold/55 font-mono text-xs text-txtPrimary hover:text-goldLight flex items-center justify-center transition-colors">←</button>
+                        <span class="font-mono text-[10px] text-goldLight px-1 select-none" title="Posição atual na galeria">#${idx + 1}</span>
+                        <button type="button" onclick="movePhotoInGallery('${escapeJsAttr(photo.id)}', 1)" ${idx === filtered.length - 1 ? 'disabled' : ''} title="Mover para a frente" class="w-6 h-6 rounded bg-surfaceElevated hover:bg-indigoDeep disabled:opacity-30 disabled:cursor-not-allowed border border-white/10 hover:border-gold/55 font-mono text-xs text-txtPrimary hover:text-goldLight flex items-center justify-center transition-colors">→</button>
+                    </div>
+                ` : '';
+
+                const dragAttrs = canReorder
+                    ? `draggable="true" ondragstart="onPhotoDragStart(event, '${escapeJsAttr(photo.id)}')" ondragover="onPhotoDragOver(event, '${escapeJsAttr(photo.id)}')" ondragleave="onPhotoDragLeave(event)" ondrop="onPhotoDrop(event, '${escapeJsAttr(photo.id)}')" ondragend="onPhotoDragEnd(event)"`
+                    : '';
+
+                const linkIndicator = hasPatchLink ? `
+                    <span class="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-obsidian/88 border border-gold/45 font-mono text-[10px] uppercase tracking-wider text-goldLight backdrop-blur-sm shadow-md" title="Patch ligado: ${escapeHtml(photo.patchLabel)}">
+                        <span>↗ Patch</span>
+                    </span>
+                ` : '';
+
+                return `
+                    <article id="photo-card-${escapeHtml(photo.id)}" ${dragAttrs} onclick="openLightbox('${escapeJsAttr(photo.id)}')" class="masonry-item photo-card rounded-2xl overflow-hidden ${canReorder ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'} group">
+                        <div class="relative overflow-hidden bg-[#080B12]">
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-obsidian/85 border border-gold/35 font-mono text-[10px] font-semibold tracking-[0.1em] text-goldLight uppercase shadow-md backdrop-blur-sm">
+                                ${escapeHtml(photo.area)}
+                            </span>
+
+                            ${manageOverlay}
+
+                            <div class="w-full overflow-hidden">
+                                ${getPhotoMediaMarkup(photo, false)}
+                            </div>
+
+                            <div class="photo-hover-vignette opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none absolute inset-0"></div>
+
+                            ${reorderControls}
+                            ${linkIndicator}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* ==================== ORDENAÇÃO E INSERÇÃO DE FOTOGRAFIAS EM QUALQUER POSIÇÃO ==================== */
+        function insertPhotoAtPosition(photoObj, targetIndex) {
+            const existingIdx = photos.findIndex(p => p.id === photoObj.id);
+            if (existingIdx !== -1) {
+                photos.splice(existingIdx, 1);
+            }
+            const pos = parseInt(targetIndex, 10);
+            if (isNaN(pos) || pos <= 0) {
+                photos.unshift(photoObj);
+            } else if (pos >= photos.length) {
+                photos.push(photoObj);
+            } else {
+                photos.splice(pos, 0, photoObj);
+            }
+        }
+
+        function movePhotoInGallery(photoId, delta) {
+            const filtered = getFilteredPhotos();
+            const currFilteredIdx = filtered.findIndex(p => p.id === photoId);
+            const nextFilteredIdx = currFilteredIdx + delta;
+            if (currFilteredIdx === -1 || nextFilteredIdx < 0 || nextFilteredIdx >= filtered.length) return;
+
+            const targetPhoto = filtered[nextFilteredIdx];
+            const fromMasterIdx = photos.findIndex(p => p.id === photoId);
+            const toMasterIdx = photos.findIndex(p => p.id === targetPhoto.id);
+            if (fromMasterIdx === -1 || toMasterIdx === -1) return;
+
+            const [moved] = photos.splice(fromMasterIdx, 1);
+            photos.splice(toMasterIdx, 0, moved);
+
+            savePhotos();
+            renderGallery();
+
+            const movedCard = document.getElementById(`photo-card-${photoId}`);
+            if (movedCard) {
+                movedCard.classList.add('card-highlight-pulse');
+                setTimeout(() => movedCard.classList.remove('card-highlight-pulse'), 1400);
+            }
+        }
+
+        function onPhotoDragStart(event, photoId) {
+            state.draggingPhotoId = photoId;
+            if (event.dataTransfer) {
+                event.dataTransfer.effectAllowed = 'move';
+                try { event.dataTransfer.setData('text/plain', photoId); } catch (err) {}
+            }
+            const card = event.currentTarget;
+            if (card) setTimeout(() => card.classList.add('photo-card-dragging'), 0);
+        }
+
+        function onPhotoDragOver(event, targetPhotoId) {
+            if (!state.draggingPhotoId || state.draggingPhotoId === targetPhotoId) return;
+            event.preventDefault();
+            if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+            if (event.currentTarget) event.currentTarget.classList.add('photo-card-drag-over');
+        }
+
+        function onPhotoDragLeave(event) {
+            if (event.currentTarget) event.currentTarget.classList.remove('photo-card-drag-over');
+        }
+
+        function onPhotoDrop(event, targetPhotoId) {
+            event.preventDefault();
+            if (event.currentTarget) event.currentTarget.classList.remove('photo-card-drag-over');
+            const draggedId = state.draggingPhotoId;
+            state.draggingPhotoId = null;
+            if (!draggedId || draggedId === targetPhotoId) return;
+
+            const fromIdx = photos.findIndex(p => p.id === draggedId);
+            const toIdx = photos.findIndex(p => p.id === targetPhotoId);
+            if (fromIdx === -1 || toIdx === -1) return;
+
+            const [draggedPhoto] = photos.splice(fromIdx, 1);
+            photos.splice(toIdx, 0, draggedPhoto);
+
+            savePhotos();
+            renderGallery();
+
+            const newPosInFiltered = getFilteredPhotos().findIndex(p => p.id === draggedId) + 1;
+            showToast(`Fotografia movida para a posição #${newPosInFiltered || (toIdx + 1)}.`);
+
+            setTimeout(() => {
+                const movedCard = document.getElementById(`photo-card-${draggedId}`);
+                if (movedCard) {
+                    movedCard.classList.add('card-highlight-pulse');
+                    setTimeout(() => movedCard.classList.remove('card-highlight-pulse'), 1600);
+                }
+            }, 60);
+        }
+
+        function onPhotoDragEnd(event) {
+            state.draggingPhotoId = null;
+            document.querySelectorAll('.photo-card-dragging, .photo-card-drag-over').forEach(el => {
+                el.classList.remove('photo-card-dragging', 'photo-card-drag-over');
+            });
+        }
+
+        /* ==================== FILTROS & CONTROLO DE MODO PÚBLICO / GESTÃO ==================== */
+        function setAreaFilter(area) {
+            state.areaFilter = area;
+            renderGallery();
+        }
+
+        function setSearch(val) {
+            state.search = val;
+            renderGallery();
+        }
+
+        function resetFilters() {
+            state.areaFilter = 'todos';
+            state.search = '';
+            document.getElementById('gallery-search').value = '';
+            renderGallery();
+        }
+
+        function isEditModeAllowed() {
+            const cfg = window.SAMDOM_CONFIG && window.SAMDOM_CONFIG.modoEdicao;
+            if (cfg === false || cfg === 'false') return false;
+            if (cfg === true || cfg === 'true') return true;
+            if (isPreviewSandbox()) return true;
+            try {
+                const proto = window.location.protocol;
+                const host = (window.location.hostname || '').toLowerCase();
+                if (proto === 'file:') return true;
+                if (host === '' || host === 'localhost' || host === '127.0.0.1' || host === '[::1]') return true;
+                return false;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function applyEditVisibility() {
+            if (!isEditModeAllowed()) {
+                state.manageMode = false;
+                const btn = document.getElementById('btn-manage-mode');
+                const bar = document.getElementById('manage-toolbar');
+                if (btn) btn.classList.add('hidden');
+                if (bar) bar.classList.add('hidden');
+            }
+        }
+
+        function toggleManageMode() {
+            if (!isEditModeAllowed()) return;
+            state.manageMode = !state.manageMode;
+            const btn = document.getElementById('btn-manage-mode');
+            const dot = document.getElementById('manage-dot');
+            const bar = document.getElementById('manage-toolbar');
+
+            btn.classList.toggle('border-gold/70', state.manageMode);
+            btn.classList.toggle('text-goldLight', state.manageMode);
+            btn.classList.toggle('bg-indigoDeep/40', state.manageMode);
+            dot.classList.toggle('bg-gold', state.manageMode);
+            dot.classList.toggle('bg-txtMuted', !state.manageMode);
+            bar.classList.toggle('hidden', !state.manageMode);
+
+            renderGallery();
+            if (state.activeLightboxId) {
+                document.getElementById('lb-manage-actions').classList.toggle('hidden', !state.manageMode);
+            }
+        }
+
+        /* ==================== LIGHTBOX EDITORIAL ==================== */
+        function openLightbox(photoId) {
+            const photo = getPhotoById(photoId);
+            if (!photo) return;
+            state.activeLightboxId = photoId;
+            state.lightboxZoom = false;
+            populateLightbox(photo);
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function populateLightbox(photo) {
+            const filtered = getFilteredPhotos();
+            const idx = filtered.findIndex(p => p.id === photo.id);
+
+            const mediaWrap = document.getElementById('lb-media-target');
+            mediaWrap.innerHTML = getPhotoMediaMarkup(photo, true);
+            mediaWrap.style.transform = 'scale(1)';
+            mediaWrap.classList.add('cursor-zoom-in');
+            mediaWrap.classList.remove('cursor-zoom-out');
+            document.getElementById('lb-zoom-badge').textContent = 'Clicar na foto para ampliar';
+
+            document.getElementById('lb-area').textContent = photo.area;
+
+            document.getElementById('lb-counter').textContent = idx >= 0 ? `${idx + 1} / ${filtered.length}` : '1 / 1';
+
+            const linkBox = document.getElementById('lb-patch-link-box');
+            if (photo.patchUrl && photo.patchLabel) {
+                linkBox.classList.remove('hidden');
+                document.getElementById('lb-patch-name').textContent = photo.patchLabel;
+                document.getElementById('lb-patch-url').href = photo.patchUrl;
+            } else {
+                linkBox.classList.add('hidden');
+            }
+
+            document.getElementById('lb-manage-actions').classList.toggle('hidden', !state.manageMode);
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            state.activeLightboxId = null;
+        }
+
+        function navigateLightbox(step) {
+            const filtered = getFilteredPhotos();
+            if (filtered.length === 0) return;
+            const idx = filtered.findIndex(p => p.id === state.activeLightboxId);
+            const nextIdx = (idx + step + filtered.length) % filtered.length;
+            openLightbox(filtered[nextIdx].id);
+        }
+
+        function toggleLightboxZoom() {
+            state.lightboxZoom = !state.lightboxZoom;
+            const mediaWrap = document.getElementById('lb-media-target');
+            mediaWrap.style.transform = state.lightboxZoom ? 'scale(1.38)' : 'scale(1)';
+            mediaWrap.classList.toggle('cursor-zoom-out', state.lightboxZoom);
+            mediaWrap.classList.toggle('cursor-zoom-in', !state.lightboxZoom);
+            document.getElementById('lb-zoom-badge').textContent = state.lightboxZoom
+                ? 'Ampliado (Clicar para repor)'
+                : 'Clicar na foto para ampliar';
+        }
+
+        function editActiveLightboxPhoto() {
+            if (state.activeLightboxId) openPhotoFormModal(state.activeLightboxId);
+        }
+
+        function replaceActiveLightboxImage(event) {
+            if (state.activeLightboxId) quickReplacePhotoImage(event, state.activeLightboxId);
+        }
+
+        /* ==================== OTIMIZAÇÃO DE FOTOGRAFIAS REAIS & DETEÇÃO LOCAL ==================== */
+        function optimizeRealPhoto(file, callback) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxDim = 1200;
+                    let w = img.width;
+                    let h = img.height;
+                    const orientation = h > w ? 'vertical' : 'landscape';
+
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.imageSmoothingEnabled = true;
+                    ctx.imageSmoothingQuality = 'high';
+                    ctx.drawImage(img, 0, 0, w, h);
+
+                    let dataUrl;
+                    try {
+                        dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+                    } catch (err) {
+                        dataUrl = e.target.result;
+                    }
+                    callback(dataUrl, orientation);
+                };
+                img.onerror = () => callback(e.target.result, 'landscape');
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function probeLocalTerrenoPaths(candidates, index, onFound, onNone) {
+            if (index >= candidates.length) {
+                onNone();
+                return;
+            }
+            const relPath = candidates[index];
+            const probe = new Image();
+            probe.onload = () => {
+                const orient = probe.naturalHeight > probe.naturalWidth ? 'vertical' : 'landscape';
+                onFound(relPath, orient);
+            };
+            probe.onerror = () => probeLocalTerrenoPaths(candidates, index + 1, onFound, onNone);
+            probe.src = relPath;
+        }
+
+        function resolvePhotoFileOrOptimize(file, callback) {
+            if (!file) return;
+            if (!isPreviewSandbox()) {
+                const candidates = [
+                    `imagens/${file.name}`,
+                    `imagens/no-terreno/${file.name}`,
+                    `imagens/terreno/${file.name}`,
+                    `imagens/No Terreno/${file.name}`
+                ];
+                probeLocalTerrenoPaths(
+                    candidates,
+                    0,
+                    (foundPath, orient) => callback(foundPath, orient, `Ficheiro local (0 KB): ${foundPath}`),
+                    () => optimizeRealPhoto(file, (dataUrl, orient) => callback(dataUrl, orient, `Ficheiro otimizado: ${file.name}`))
+                );
+                return;
+            }
+            optimizeRealPhoto(file, (dataUrl, orient) => callback(dataUrl, orient, `Ficheiro otimizado: ${file.name}`));
+        }
+
+        function quickReplacePhotoImage(event, photoId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            resolvePhotoFileOrOptimize(file, (imgSrc, orientation) => {
+                const photo = getPhotoById(photoId);
+                if (!photo) return;
+                photo.image = imgSrc;
+                photo.orientation = orientation;
+                savePhotos();
+                renderGallery();
+                if (state.activeLightboxId === photoId) populateLightbox(photo);
+                showToast('Fotografia atualizada.');
+            });
+            event.target.value = '';
+        }
+
+        /* ==================== SELETOR AUTOMÁTICO DE PATCHES DA COLEÇÃO ==================== */
+        function getAvailableCollectionPatches() {
+            const data = getSharedCollectionData();
+            if (data && Array.isArray(data.patches) && data.patches.length > 0) {
+                const folderMap = new Map((data.folders || []).map(f => [f.id, f.name]));
+                return data.patches.map(p => ({
+                    id: p.id,
+                    title: p.title,
+                    folder: folderMap.get(p.folderId) || 'Coleção'
+                }));
+            }
+            return FALLBACK_COLECAO_PATCHES;
+        }
+
+        function populatePatchPicker(selectedUrl = '') {
+            const picker = document.getElementById('pf-patch-picker');
+            const list = getAvailableCollectionPatches();
+            let html = `<option value="">— Escolher patch da Coleção (ou escrever link abaixo) —</option>`;
+            html += list.map(p => {
+                const url = `colecao.html#patch=${p.id}`;
+                const sel = selectedUrl === url ? 'selected' : '';
+                return `<option value="${escapeHtml(url)}" data-title="${escapeHtml(p.title)}" ${sel}>${escapeHtml(p.title)} (${escapeHtml(p.folder)})</option>`;
+            }).join('');
+            picker.innerHTML = html;
+        }
+
+        function onPickCollectionPatch(url) {
+            if (!url) return;
+            const picker = document.getElementById('pf-patch-picker');
+            const opt = picker.options[picker.selectedIndex];
+            const patchTitle = opt ? opt.getAttribute('data-title') : '';
+            document.getElementById('pf-patch-url').value = url;
+            if (patchTitle) {
+                document.getElementById('pf-patch-label').value = patchTitle;
+            }
+        }
+
+        /* ==================== MODAL ADICIONAR / EDITAR FOTOGRAFIA ==================== */
+        function populatePhotoPositionOptions(editId = '') {
+            const posSelect = document.getElementById('pf-position');
+            if (!posSelect) return;
+            const siblings = photos.filter(p => p.id !== editId);
+            const options = [
+                `<option value="0">Início da galeria (1.º lugar)</option>`
+            ];
+            siblings.forEach((p, idx) => {
+                const rawName = (p.patchLabel && p.patchLabel.trim())
+                    ? `${p.area} — ${p.patchLabel.trim()}`
+                    : (p.area || 'Fotografia');
+                const shortName = rawName.length > 44 ? `${rawName.slice(0, 44)}…` : rawName;
+                const isLast = idx === siblings.length - 1;
+                const label = isLast
+                    ? `Fim da galeria (depois de: ${idx + 1}. ${shortName})`
+                    : `Depois de: ${idx + 1}. ${shortName}`;
+                options.push(`<option value="${idx + 1}">${escapeHtml(label)}</option>`);
+            });
+            posSelect.innerHTML = options.join('');
+
+            if (editId) {
+                const currIdx = photos.findIndex(p => p.id === editId);
+                posSelect.value = currIdx >= 0 ? String(currIdx) : String(siblings.length);
+            } else {
+                posSelect.value = '0';
+            }
+        }
+
+        function toggleFormPatchLinkFields() {
+            const on = document.getElementById('pf-has-link').checked;
+            document.getElementById('pf-link-fields').classList.toggle('hidden', !on);
+        }
+
+        function openPhotoFormModal(editId = null) {
+            const form = document.getElementById('photo-form');
+            form.reset();
+            state.pendingImage = '';
+            state.pendingOrientation = 'landscape';
+            state.isProcessingImage = false;
+            clearPhotoFormImage();
+            document.getElementById('pf-id').value = '';
+            document.getElementById('pf-has-link').checked = false;
+            toggleFormPatchLinkFields();
+
+            if (editId) {
+                const p = getPhotoById(editId);
+                if (!p) return;
+                document.getElementById('photo-modal-title').textContent = 'Editar Fotografia';
+                document.getElementById('pf-id').value = p.id;
+                document.getElementById('pf-area').value = p.area || 'Em Voo / Aeronaves';
+                state.pendingOrientation = p.orientation || 'landscape';
+                populatePatchPicker(p.patchUrl || '');
+
+                if (p.patchUrl && p.patchLabel) {
+                    document.getElementById('pf-has-link').checked = true;
+                    toggleFormPatchLinkFields();
+                    document.getElementById('pf-patch-label').value = p.patchLabel;
+                    document.getElementById('pf-patch-url').value = p.patchUrl;
+                }
+
+                if (p.image) {
+                    state.pendingImage = p.image;
+                    if (!p.image.startsWith('data:')) document.getElementById('pf-image-path').value = p.image;
+                    showPhotoFormPreview(p.image, p.image.startsWith('data:') ? 'Fotografia carregada' : p.image);
+                }
+            } else {
+                document.getElementById('photo-modal-title').textContent = 'Adicionar Fotografia';
+                populatePatchPicker('');
+                if (state.areaFilter !== 'todos') {
+                    document.getElementById('pf-area').value = state.areaFilter;
+                }
+            }
+
+            populatePhotoPositionOptions(editId || '');
+            document.getElementById('photo-form-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePhotoFormModal() {
+            document.getElementById('photo-form-modal').classList.add('hidden');
+            if (!state.activeLightboxId) document.body.style.overflow = '';
+        }
+
+        function showPhotoFormPreview(src, label) {
+            document.getElementById('pf-preview-img').src = src;
+            document.getElementById('pf-preview-info').textContent = label || '';
+            document.getElementById('pf-preview-wrap').classList.remove('hidden');
+            document.getElementById('pf-clear-img-btn').classList.remove('hidden');
+        }
+
+        function clearPhotoFormImage() {
+            state.pendingImage = '';
+            state.pendingOrientation = 'landscape';
+            document.getElementById('pf-image-file').value = '';
+            document.getElementById('pf-image-path').value = '';
+            document.getElementById('pf-preview-img').removeAttribute('src');
+            document.getElementById('pf-preview-wrap').classList.add('hidden');
+            document.getElementById('pf-clear-img-btn').classList.add('hidden');
+        }
+
+        function handlePhotoFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            document.getElementById('pf-image-path').value = '';
+            const submitBtn = document.getElementById('pf-submit-btn');
+            state.isProcessingImage = true;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'A processar fotografia...';
+            }
+            resolvePhotoFileOrOptimize(file, (imgSrc, orientation, label) => {
+                state.pendingImage = imgSrc;
+                state.pendingOrientation = orientation;
+                if (!imgSrc.startsWith('data:')) {
+                    document.getElementById('pf-image-path').value = imgSrc;
+                }
+                showPhotoFormPreview(imgSrc, label);
+                state.isProcessingImage = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Guardar Fotografia';
+                }
+            });
+        }
+
+        function handlePhotoPathInput(val) {
+            const trimmed = val.trim();
+            if (trimmed) {
+                state.pendingImage = trimmed;
+                showPhotoFormPreview(trimmed, trimmed);
+            } else {
+                clearPhotoFormImage();
+            }
+        }
+
+        function submitPhotoForm(event) {
+            event.preventDefault();
+            if (state.isProcessingImage) {
+                showToast('Aguarda um segundo enquanto a fotografia termina de carregar...');
+                return;
+            }
+            const editId = document.getElementById('pf-id').value;
+            const area = document.getElementById('pf-area').value;
+            const posEl = document.getElementById('pf-position');
+            const targetPos = posEl ? parseInt(posEl.value, 10) : 0;
+            const hasLink = document.getElementById('pf-has-link').checked;
+            const patchLabel = hasLink ? document.getElementById('pf-patch-label').value.trim() : '';
+            const patchUrl = (hasLink && patchLabel) ? (document.getElementById('pf-patch-url').value.trim() || 'colecao.html') : '';
+            const pathVal = document.getElementById('pf-image-path').value.trim();
+            const finalImg = pathVal || state.pendingImage || '';
+
+            let targetId = editId;
+            if (editId) {
+                const existing = getPhotoById(editId);
+                if (existing) {
+                    existing.title = '';
+                    existing.area = area;
+                    existing.year = '';
+                    existing.patchLabel = patchLabel;
+                    existing.patchUrl = patchUrl;
+                    existing.image = finalImg;
+                    existing.orientation = state.pendingOrientation || existing.orientation || 'landscape';
+                    insertPhotoAtPosition(existing, targetPos);
+                }
+                showToast('Fotografia atualizada.');
+            } else {
+                targetId = 'nt-' + Date.now();
+                const newPhoto = {
+                    id: targetId,
+                    title: '',
+                    area,
+                    year: '',
+                    orientation: state.pendingOrientation || 'landscape',
+                    image: finalImg,
+                    patchLabel,
+                    patchUrl
+                };
+                insertPhotoAtPosition(newPhoto, targetPos);
+                showToast('Fotografia adicionada à galeria No Terreno.');
+            }
+
+            savePhotos();
+            closePhotoFormModal();
+
+            if (state.areaFilter !== 'todos' && state.areaFilter !== area) {
+                state.areaFilter = 'todos';
+            }
+            renderGallery();
+
+            if (state.activeLightboxId === targetId) {
+                const updated = getPhotoById(targetId);
+                if (updated) populateLightbox(updated);
+            }
+
+            setTimeout(() => {
+                const card = document.getElementById(`photo-card-${targetId}`);
+                if (card) {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.classList.add('card-highlight-pulse');
+                    setTimeout(() => card.classList.remove('card-highlight-pulse'), 3200);
+                }
+            }, 120);
+        }
+
+        function askDeletePhoto(photoId) {
+            const p = getPhotoById(photoId);
+            if (!p) return;
+            openConfirmModal(
+                'Eliminar Fotografia',
+                `Queres mesmo remover esta fotografia (${p.patchLabel || p.area}) da galeria No Terreno?`,
+                () => {
+                    photos = photos.filter(item => item.id !== photoId);
+                    savePhotos();
+                    if (state.activeLightboxId === photoId) closeLightbox();
+                    renderGallery();
+                    showToast('Fotografia removida.');
+                }
+            );
+        }
+
+        /* ==================== EXPORTAR / IMPORTAR / COPIAR JS / REPOR ==================== */
+        function exportGalleryJson() {
+            try {
+                const blob = new Blob([JSON.stringify(photos, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `samdom-no-terreno-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`Galeria exportada (${photos.length} fotografias).`);
+            } catch (err) {
+                showToast('Não foi possível exportar o ficheiro JSON.');
+            }
+        }
+
+        function importGalleryJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const rawList = Array.isArray(parsed)
+                        ? parsed
+                        : (parsed && Array.isArray(parsed.photos) ? parsed.photos : null);
+                    if (!rawList || rawList.length === 0) {
+                        showToast('O ficheiro JSON não contém uma lista válida.');
+                        return;
+                    }
+                    photos = normalizePhotosList(rawList);
+                    savePhotos();
+                    resetFilters();
+                    showToast(`Importadas ${photos.length} fotografias.`);
+                } catch (err) {
+                    showToast('Erro ao interpretar o ficheiro JSON.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function copyGalleryJsCode() {
+            const code = `const DEFAULT_PHOTOS = ${JSON.stringify(photos, null, 4)};`;
+            const ta = document.createElement('textarea');
+            ta.value = code;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Código JS copiado (${photos.length} fotografias).`);
+            } catch (err) {
+                showToast('Não foi possível copiar. Usa "Exportar JSON".');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function askResetDefault() {
+            openConfirmModal(
+                'Repor Originais',
+                'Esta ação vai repor as 7 fotografias de demonstração originais e limpar alterações locais. Continuar?',
+                () => {
+                    localStorage.removeItem(STORAGE_KEY);
+                    localStorage.removeItem(STORAGE_KEY + '_ts');
+                    idbClearTerrenoRecord();
+                    photos = DEFAULT_PHOTOS.map(p => ({ ...p }));
+                    state.loadedTimestamp = 0;
+                    updateTerrenoStorageStatusUI('local', getPhotosPayloadSizeMb(), false);
+                    resetFilters();
+                    showToast('Galeria original reposta.');
+                }
+            );
+        }
+
+        /* ==================== MODAL CONFIRMAÇÃO, TECLADO, NAVBAR, REDES & PREVIEW GUARD ==================== */
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            state.confirmCallback = onConfirm;
+            document.getElementById('confirm-ok-btn').onclick = () => {
+                const cb = state.confirmCallback;
+                closeConfirmModal();
+                if (cb) cb();
+            };
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            state.confirmCallback = null;
+        }
+
+        document.getElementById('lightbox-modal').addEventListener('click', (e) => { if (e.target.id === 'lightbox-modal') closeLightbox(); });
+        document.getElementById('photo-form-modal').addEventListener('click', (e) => { if (e.target.id === 'photo-form-modal') closePhotoFormModal(); });
+        document.getElementById('confirm-modal').addEventListener('click', (e) => { if (e.target.id === 'confirm-modal') closeConfirmModal(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('confirm-modal').classList.contains('hidden')) {
+                if (e.key === 'Escape') closeConfirmModal();
+                return;
+            }
+            if (!document.getElementById('photo-form-modal').classList.contains('hidden')) {
+                if (e.key === 'Escape') closePhotoFormModal();
+                return;
+            }
+            if (!state.activeLightboxId) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') navigateLightbox(1);
+            if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        });
+
+        const navEl = document.getElementById('main-nav');
+        window.addEventListener('scroll', () => {
+            if (navEl) navEl.classList.toggle('is-scrolled', window.scrollY > 18);
+        }, { passive: true });
+
+        function toggleMobileNav() {
+            const mob = document.getElementById('mobile-nav');
+            if (mob) mob.classList.toggle('hidden');
+        }
+
+        function toggleMobileSubmenu(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-3');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-3');
+            }, 3400);
+        }
+
+        function syncFooterSocialLinks() {
+            try {
+                const raw = localStorage.getItem('samdom_sobre_profile_v1');
+                if (!raw) return;
+                const prof = JSON.parse(raw);
+                ['instagram', 'linkedin', 'facebook'].forEach(net => {
+                    const el = document.getElementById(`footer-${net}`);
+                    const url = typeof prof[net] === 'string' ? prof[net].trim() : '';
+                    if (el && url && /^https?:\/\//i.test(url)) el.href = url;
+                });
+            } catch (err) {
+                // Mantém links padrão
+            }
+        }
+
+        function loadExternalScript(src, onDone) {
+            const script = document.createElement('script');
+            script.src = src;
+            script.onload = () => { if (typeof onDone === 'function') onDone(); };
+            script.onerror = () => { if (typeof onDone === 'function') onDone(); };
+            document.body.appendChild(script);
+        }
+
+        function loadSharedScripts(onDone) {
+            if (isPreviewSandbox()) {
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+            let pending = 2;
+            const doneOne = () => {
+                pending--;
+                if (pending <= 0 && typeof onDone === 'function') onDone();
+            };
+
+            if (window.SAMDOM_COLECAO_DATA) doneOne();
+            else loadExternalScript('dados-colecao.js', doneOne);
+
+            if (window.SAMDOM_TERRENO_DATA) doneOne();
+            else loadExternalScript('dados-terreno.js', doneOne);
+        }
+
+        function setupPreviewLinkGuard() {
+            if (!isPreviewSandbox()) return;
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('a[href]');
+                if (!link) return;
+                const href = (link.getAttribute('href') || '').trim();
+                if (!href || href.startsWith('#') || /^https?:\/\//i.test(href) || href.startsWith('mailto:')) {
+                    return;
+                }
+                e.preventDefault();
+                if (href === 'no-terreno.html') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const label = (link.textContent || href).replace(/\s+/g, ' ').trim();
+                    showToast(`Ligação pronta para ${href} (${label}) — ativa ao abrir na pasta local.`);
+                }
+            });
+        }
+
+        /* ==================== INICIALIZAÇÃO ==================== */
+        function initNoTerrenoPage() {
+            initBrandLogos();
+            loadPhotos();
+            applyEditVisibility();
+            renderGallery();
+            syncCollectionNavMenu();
+            syncFooterSocialLinks();
+            setupPreviewLinkGuard();
+            loadTerrenoAndCollectionFromIndexedDBAsync();
+            loadSharedScripts(() => {
+                const shared = window.SAMDOM_TERRENO_DATA;
+                if (shared && Array.isArray(shared.photos) && shared.photos.length > 0) {
+                    const sharedTs = shared.updatedAt ? (Date.parse(shared.updatedAt) || 0) : 0;
+                    if (!state.loadedTimestamp || sharedTs > state.loadedTimestamp) {
+                        photos = normalizePhotosList(shared.photos);
+                        state.loadedTimestamp = sharedTs;
+                        renderGallery();
+                        updateTerrenoStorageStatusUI('file', getPhotosPayloadSizeMb(), false);
+                    }
+                }
+                applyEditVisibility();
+                syncCollectionNavMenu();
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initNoTerrenoPage);
+        } else {
+            initNoTerrenoPage();
+        }
+    </script>
+</body>
+</html>
