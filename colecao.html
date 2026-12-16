@@ -777,13 +777,9 @@
                 </svg>
             </button>
 
-            <!-- Esquerda: Visualizador Grande + Fundos de Contraste -->
+            <!-- Esquerda: Visualizador Grande + Barra Inferior (Zoom + Fundos de Contraste) -->
             <div class="lg:w-[62%] flex flex-col border-b lg:border-b-0 lg:border-r border-white/10">
                 <div id="inspector-stage" class="bg-contrast-obsidian relative flex-1 min-h-[310px] sm:min-h-[450px] flex items-center justify-center p-6 sm:p-10 overflow-hidden select-none cursor-zoom-in" onclick="toggleInspectorZoom()">
-                    <span id="zoom-badge" class="pointer-events-none absolute top-3.5 left-3.5 z-20 px-3 py-1.5 rounded-lg bg-obsidian/85 border border-white/15 font-mono text-[11px] text-txtSecondary">
-                        Zoom: 1.0x (Clicar para ampliar)
-                    </span>
-
                     <button type="button" onclick="event.stopPropagation(); navigateInspector(-1)" aria-label="Patch anterior" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-obsidian/80 hover:bg-indigoDeep border border-white/15 hover:border-gold/50 text-txtPrimary flex items-center justify-center transition-colors">
                         &lsaquo;
                     </button>
@@ -796,12 +792,20 @@
                     </div>
                 </div>
 
-                <!-- Seletores de Contraste -->
-                <div class="bg-obsidian/95 px-4 py-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2.5">
-                    <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-txtMuted">
-                        Contraste de Fundo
-                    </span>
+                <!-- Barra Inferior: Zoom + Contraste de Fundo (4 botões) -->
+                <div class="bg-obsidian/95 px-3.5 sm:px-4 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                    <button type="button" id="zoom-badge" onclick="toggleInspectorZoom()" title="Alternar Zoom (1.0x / 1.45x)" class="px-2.5 py-1.5 rounded-lg border border-white/15 bg-surface/80 hover:border-gold/55 font-mono text-[11px] font-medium text-txtSecondary hover:text-goldLight inline-flex items-center gap-1.5 shrink-0 transition-all">
+                        <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path stroke-linecap="round" d="M20 20l-3.5-3.5M11 8v6M8 11h6"></path>
+                        </svg>
+                        <span id="zoom-badge-text">Zoom: 1.0x</span>
+                    </button>
+
                     <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-txtMuted mr-0.5">
+                            Contraste de Fundo
+                        </span>
                         <button type="button" onclick="setInspectorContrast('bg-contrast-obsidian', this)" class="contrast-btn active px-2.5 py-1.5 rounded-lg border border-white/15 bg-surface/80 text-[11px] font-medium text-txtSecondary inline-flex items-center gap-1.5 transition-all">
                             <span class="w-3 h-3 rounded-full bg-[#07090F] border border-indigoSoft/60"></span>
                             <span>Obsidiana</span>
@@ -1129,6 +1133,7 @@
             { id: 'af-de', parentId: null, rootGroup: 'airforces', name: 'Luftwaffe', subtitle: 'Alemanha', iconType: 'flag', iconKey: 'de', image: '' },
             { id: 'af-br', parentId: null, rootGroup: 'airforces', name: 'Força Aérea Brasileira', subtitle: 'Brasil', iconType: 'flag', iconKey: 'br', image: '' },
             { id: 'af-cz', parentId: null, rootGroup: 'airforces', name: 'Vzdušné síly AČR', subtitle: 'República Checa', iconType: 'flag', iconKey: 'cz', image: '' },
+            { id: 'af-no', parentId: null, rootGroup: 'airforces', name: 'Luftforsvaret', subtitle: 'Noruega', iconType: 'flag', iconKey: 'no', image: '' },
             { id: 'af-nato', parentId: null, rootGroup: 'airforces', name: 'NATO', subtitle: 'Aliança Atlântica', iconType: 'flag', iconKey: 'nato', image: '' },
 
             // ==================== NÍVEL 1: OUTROS RAMOS / OUTROS (2) ====================
@@ -1247,6 +1252,12 @@
             de: { url: 'https://flagcdn.com/de.svg', bg: '#0B0D12', fit: 'cover' },
             br: { url: 'https://flagcdn.com/br.svg', bg: '#009739', fit: 'cover' },
             cz: { url: 'https://flagcdn.com/cz.svg', bg: '#11457E', fit: 'cover' },
+            no: {
+                url: 'https://flagcdn.com/no.svg',
+                altUrl: 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Flag_of_Norway.svg',
+                bg: '#BA0C2F',
+                fit: 'cover'
+            },
             nato: {
                 url: 'https://upload.wikimedia.org/wikipedia/commons/3/37/Flag_of_NATO.svg',
                 bg: '#004990',
@@ -1692,6 +1703,65 @@
             return true;
         }
 
+        /* Garante bandeira oficial HD da Noruega (Luftforsvaret) e limpa imagem de origem residual */
+        function normalizeCollectionFolders() {
+            const normText = (s) => String(s || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+
+            const flagAliasMap = {
+                'luftforsvaret': 'no',
+                'noruega': 'no',
+                'norway': 'no',
+                'rnoaf': 'no',
+                'royal norwegian air force': 'no'
+            };
+
+            const optionByNormLabel = new Map();
+            if (Array.isArray(OFFICIAL_FLAG_OPTIONS)) {
+                for (const opt of OFFICIAL_FLAG_OPTIONS) {
+                    optionByNormLabel.set(normText(opt.label), opt.key);
+                }
+            }
+
+            let changed = false;
+            for (const f of folders) {
+                if (!f) continue;
+                const combined = `${normText(f.name)} ${normText(f.subtitle)}`;
+                const isNorway = f.id === 'af-no' ||
+                    f.iconKey === 'no' ||
+                    /\b(luftforsvaret|noruega|norway|rnoaf|royal norwegian air force)\b/.test(combined);
+
+                if (isNorway) {
+                    if (f.iconType !== 'flag' || f.iconKey !== 'no' || (f.image && f.image !== '')) {
+                        f.iconType = 'flag';
+                        f.iconKey = 'no';
+                        f.image = '';
+                        changed = true;
+                    }
+                    continue;
+                }
+
+                if (!f.parentId && (!f.iconKey || f.iconKey === 'custom') && !f.image) {
+                    const nName = normText(f.name);
+                    const nSub = normText(f.subtitle);
+                    const inferredKey = flagAliasMap[nName] ||
+                        flagAliasMap[nSub] ||
+                        optionByNormLabel.get(nName) ||
+                        optionByNormLabel.get(nSub) ||
+                        '';
+                    if (inferredKey) {
+                        f.iconType = 'flag';
+                        f.iconKey = inferredKey;
+                        changed = true;
+                    }
+                }
+            }
+            return changed;
+        }
+
         /* ==================== INDEXEDDB (ARMAZENAMENTO AMPLO SEM LIMITE DE 5 MB) ==================== */
         function openCollectionDb() {
             return new Promise((resolve, reject) => {
@@ -1842,6 +1912,7 @@
                 state.loadedTimestamp = 0;
             }
             ensureCzechAirForceFolder();
+            normalizeCollectionFolders();
             updateCollectionStorageStatusUI('local', getCollectionPayloadSizeMb(), false);
         }
 
@@ -1859,6 +1930,7 @@
                     folders = record.folders.map(f => ({ ...f }));
                     patches = record.patches.map(p => ({ ...p }));
                     ensureCzechAirForceFolder();
+                    normalizeCollectionFolders();
                     state.loadedTimestamp = Math.max(state.loadedTimestamp, idbTs);
                     syncCollectionNavMenu();
                     renderPage();
@@ -3918,7 +3990,7 @@
             const target = document.getElementById('inspector-patch-target');
             target.innerHTML = getPatchArtworkMarkup(patch);
             target.style.transform = 'scale(1)';
-            document.getElementById('zoom-badge').textContent = 'Zoom: 1.0x (Clicar para ampliar)';
+            updateZoomBadgeUI(false);
             document.getElementById('inspector-stage').classList.add('cursor-zoom-in');
             document.getElementById('inspector-stage').classList.remove('cursor-zoom-out');
 
@@ -3977,14 +4049,24 @@
             if (btn) btn.classList.add('active');
         }
 
+        function updateZoomBadgeUI(isZoomed) {
+            const badgeBtn = document.getElementById('zoom-badge');
+            const badgeText = document.getElementById('zoom-badge-text');
+            if (badgeText) {
+                badgeText.textContent = isZoomed ? 'Zoom: 1.45x' : 'Zoom: 1.0x';
+            }
+            if (badgeBtn) {
+                badgeBtn.classList.toggle('active', isZoomed);
+                badgeBtn.classList.toggle('contrast-btn', isZoomed);
+            }
+        }
+
         function toggleInspectorZoom() {
             state.inspectorZoom = !state.inspectorZoom;
             const target = document.getElementById('inspector-patch-target');
             const stage = document.getElementById('inspector-stage');
             target.style.transform = state.inspectorZoom ? 'scale(1.45)' : 'scale(1)';
-            document.getElementById('zoom-badge').textContent = state.inspectorZoom
-                ? 'Zoom: 1.45x (Clicar para reduzir)'
-                : 'Zoom: 1.0x (Clicar para ampliar)';
+            updateZoomBadgeUI(state.inspectorZoom);
             stage.classList.toggle('cursor-zoom-out', state.inspectorZoom);
             stage.classList.toggle('cursor-zoom-in', !state.inspectorZoom);
         }
@@ -4084,6 +4166,7 @@ window.SAMDOM_COLECAO_DATA = ${JSON.stringify(payload, null, 4)};
                     }
                     folders = parsed.folders;
                     patches = parsed.patches;
+                    normalizeCollectionFolders();
                     saveData();
                     navigateToFolder(null, true);
                     showToast(`Importadas ${folders.length} pastas e ${patches.length} patches.`);
@@ -4301,6 +4384,7 @@ window.SAMDOM_COLECAO_DATA = ${JSON.stringify(payload, null, 4)};
                         folders = shared.folders.map(f => ({ ...f }));
                         patches = shared.patches.map(p => ({ ...p }));
                         ensureCzechAirForceFolder();
+                        normalizeCollectionFolders();
                         state.loadedTimestamp = sharedTs;
                     }
                 }
