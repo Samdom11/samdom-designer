@@ -80,15 +80,15 @@
 
         /* ==================== NAVBAR SLIM (64px) ==================== */
         .nav-bar {
-            background: transparent;
-            border-bottom: 1px solid transparent;
-            transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
-        }
-        .nav-bar.is-scrolled {
-            background: rgba(7, 9, 15, 0.88);
+            background: rgba(7, 9, 15, 0.85);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border-bottom-color: rgba(139, 114, 255, 0.16);
+            border-bottom: 1px solid rgba(139, 114, 255, 0.15);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+        .nav-bar.is-scrolled {
+            background: rgba(7, 9, 15, 0.95);
+            border-bottom-color: rgba(139, 114, 255, 0.25);
         }
 
         .nav-active-underline {
@@ -110,9 +110,9 @@
 
         /* ==================== HERO COMPACTO DE ALTA NITIDEZ ==================== */
         .hero-section {
-            height: 58vh;
-            min-height: 430px;
-            max-height: 510px;
+            height: 54vh;
+            min-height: 390px;
+            max-height: 470px;
         }
 
         /* Modo Nitidez Máxima (1:1): nunca amplia a imagem acima dos seus píxeis reais e funde suavemente as bordas */
@@ -162,6 +162,23 @@
 
         .quote-vertical-bar {
             background: linear-gradient(180deg, #5B3FD9 0%, #8B72FF 38%, #D4AF37 100%);
+        }
+
+        /* Modo de Reposicionamento Interativo do Hero (estilo Cover do Facebook) */
+        .hero-section.is-repositioning {
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            box-shadow: inset 0 0 0 2px rgba(212, 175, 55, 0.72);
+        }
+        .hero-section.is-repositioning.is-dragging {
+            cursor: grabbing;
+        }
+        .hero-section.is-repositioning #hero-content-wrap {
+            opacity: 0.28;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
         }
 
         /* Botão Primário CTA */
@@ -398,7 +415,7 @@
 
             <!-- Esquerda: Logo Original SAM DOM + Wordmark -->
             <a href="index.html" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
-                <div id="brand-slot-nav" data-variant="icon" class="brand-logo-slot w-9 h-9 rounded-lg bg-black border border-gold/40 group-hover:border-gold p-0.5 flex items-center justify-center overflow-hidden transition-colors"></div>
+                <div id="brand-slot-nav" data-variant="icon" class="w-9 h-9 rounded-lg bg-transparent border border-gold/40 group-hover:border-gold p-0.5 flex items-center justify-center overflow-hidden transition-colors"></div>
                 <span class="font-display font-bold text-lg sm:text-xl tracking-[0.12em] uppercase text-txtPrimary group-hover:text-goldLight transition-colors">
                     SAM DOM <span class="text-gold">DESIGNER</span>
                 </span>
@@ -608,7 +625,7 @@
     <main class="flex-1">
 
         <!-- ==================== 2. HERO CINEMATOGRÁFICO DE ALTA NITIDEZ ==================== -->
-        <section id="hero" class="hero-section relative w-full flex items-center overflow-hidden pt-16 bg-[#07090F]">
+        <section id="hero" class="hero-section relative w-full flex items-center overflow-hidden mt-16 bg-[#07090F]">
 
             <!-- Camada da Foto Real do Hero (Carrega diretamente o ficheiro original sem imagem inicial por trás) -->
             <div id="hero-custom-layer" class="hidden absolute inset-0 bg-[#07090F] flex items-center justify-end overflow-hidden">
@@ -619,7 +636,7 @@
             <div class="absolute inset-0 hero-left-gradient pointer-events-none"></div>
 
             <!-- Conteúdo Principal Alinhado à Esquerda -->
-            <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6">
+            <div id="hero-content-wrap" class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 transition-opacity duration-200">
                 <div class="max-w-2xl space-y-5">
                     <!-- Eyebrow -->
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface/85 border border-indigoGlow/35 backdrop-blur-sm">
@@ -659,11 +676,55 @@
                 </div>
             </div>
 
-            <!-- Botão de Edição do Hero (APENAS visível quando "Gerir Página" está ligado) -->
-            <div id="hero-manage-controls" class="hidden absolute bottom-4 right-4 sm:right-6 z-20">
+            <!-- Botões de Edição do Hero (APENAS visíveis quando "Gerir Página" está ligado) -->
+            <div id="hero-manage-controls" class="hidden absolute bottom-4 right-4 sm:right-6 z-20 flex flex-wrap items-center gap-2">
+                <button type="button" onclick="startHeroRepositionMode()" class="px-3.5 py-1.5 rounded-lg bg-indigoDeep/90 hover:bg-indigoGlow border border-gold/60 font-mono text-[11px] text-goldLight backdrop-blur-md inline-flex items-center gap-1.5 transition-all shadow-lg">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-3 3m3-3l3 3m-3 15l-3-3m3 3l3-3M3 12h18M3 12l3-3m-3 3l3 3m15-3l-3-3m3 3l-3 3"/>
+                    </svg>
+                    <span>Reposicionar Fundo</span>
+                </button>
                 <button type="button" onclick="openMediaModal('hero')" class="px-3.5 py-1.5 rounded-lg bg-obsidian/90 hover:bg-indigoDeep border border-gold/55 font-mono text-[11px] text-goldLight backdrop-blur-md transition-all">
                     Editar Fundo do Hero
                 </button>
+            </div>
+
+            <!-- Barra Flutuante de Reposicionamento Interativo do Hero (estilo Cover do Facebook) -->
+            <div id="hero-reposition-tip" class="hidden pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-full bg-obsidian/90 border border-gold/60 shadow-2xl backdrop-blur-md inline-flex items-center gap-2 text-xs font-mono text-goldLight">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-3 3m3-3l3 3m-3 15l-3-3m3 3l3-3M3 12h18M3 12l3-3m-3 3l3 3m15-3l-3-3m3 3l-3 3"/>
+                </svg>
+                <span>Arrasta a imagem para posicionar</span>
+                <span id="hero-reposition-coords" class="hidden sm:inline text-[10px] text-txtSecondary border-l border-white/15 pl-2">100% · 50%</span>
+            </div>
+
+            <div id="hero-reposition-bar" onpointerdown="event.stopPropagation()" class="hidden absolute bottom-3.5 inset-x-3 sm:inset-x-6 z-30 flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-obsidian/95 border border-gold/55 shadow-[0_18px_40px_rgba(0,0,0,0.9)] backdrop-blur-md">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Modo de Encaixe -->
+                    <div class="inline-flex items-center rounded-lg bg-surface border border-white/15 p-0.5 font-mono text-[10px] uppercase tracking-wider">
+                        <button type="button" id="repo-fit-native" onclick="setHeroRepositionFit('native')" class="px-2.5 py-1 rounded-md text-txtSecondary hover:text-white transition-colors">Nitidez 1:1</button>
+                        <button type="button" id="repo-fit-cover" onclick="setHeroRepositionFit('cover')" class="px-2.5 py-1 rounded-md text-txtSecondary hover:text-white transition-colors">Preencher</button>
+                    </div>
+
+                    <!-- Controlo de Zoom -->
+                    <label class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface border border-white/10 font-mono text-[10px] text-txtSecondary">
+                        <span class="uppercase tracking-wider">Zoom</span>
+                        <input id="hero-reposition-zoom" type="range" min="60" max="180" step="1" value="100" oninput="setHeroRepositionZoom(this.value)" class="w-24 sm:w-28 accent-[#D4AF37] cursor-pointer">
+                        <span id="hero-reposition-zoom-val" class="text-goldLight w-9 text-right">100%</span>
+                    </label>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="resetHeroRepositionDraft()" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-indigoDeep/50 border border-white/15 hover:border-indigoSoft/55 font-mono text-[11px] text-txtSecondary hover:text-white transition-colors">
+                        Centrar
+                    </button>
+                    <button type="button" onclick="cancelHeroRepositionMode()" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-red-950/60 border border-white/15 hover:border-red-400/50 font-mono text-[11px] text-txtSecondary hover:text-red-200 transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="button" onclick="saveHeroRepositionMode()" class="px-4 py-1.5 rounded-lg bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/65 font-mono text-[11px] font-semibold text-white transition-all shadow-md">
+                        Guardar Posição
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -674,9 +735,16 @@
                     <span class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-gold/65 rounded-tl-2xl pointer-events-none" aria-hidden="true"></span>
                     <span class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-gold/65 rounded-br-2xl pointer-events-none" aria-hidden="true"></span>
 
-                    <!-- Esquerda: Logo Original SAM DOM (carregado automaticamente, sem opção de trocar foto) -->
-                    <div class="relative shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-black border border-indigoSoft/30 p-1 flex items-center justify-center shadow-inner overflow-hidden">
-                        <div id="brand-slot-manifesto" data-variant="full" class="brand-logo-slot w-full h-full flex items-center justify-center"></div>
+                    <!-- Botão Editar Logo do Manifesto (APENAS visível quando "Gerir Página" está ligado) -->
+                    <div class="manage-card-actions hidden absolute top-3 right-3 z-20">
+                        <button type="button" onclick="openMediaModal('manifestoLogo')" class="px-2.5 py-1 rounded-md bg-obsidian/92 hover:bg-indigoDeep border border-gold/55 font-mono text-[10px] text-goldLight transition-colors">
+                            Editar Logo
+                        </button>
+                    </div>
+
+                    <!-- Esquerda: Logo do Manifesto (fundo igual à barra, carregável via Gerir Página) -->
+                    <div class="relative shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-transparent border border-indigoSoft/30 p-1 flex items-center justify-center overflow-hidden">
+                        <div id="brand-slot-manifesto" data-variant="full" class="w-full h-full flex items-center justify-center"></div>
                     </div>
 
                     <!-- Divisória Vertical -->
@@ -720,7 +788,11 @@
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="openMediaModal()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigoDeep to-indigoGlow hover:brightness-110 border border-gold/60 text-xs font-semibold text-white inline-flex items-center gap-1.5 shadow-md transition-all">
                             <span class="text-goldLight font-bold text-sm leading-none">+</span>
-                            <span>Gerir Imagens (Hero &amp; Categorias)</span>
+                            <span>Gerir Imagens (Logos, Hero &amp; Categorias)</span>
+                        </button>
+
+                        <button type="button" onclick="startHeroRepositionMode()" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/55 border border-gold/45 hover:border-gold/80 font-mono text-[11px] text-goldLight transition-colors">
+                            Reposicionar Hero
                         </button>
 
                         <button type="button" onclick="openReviewsConfigModal()" class="px-3 py-1.5 rounded-lg bg-surfaceElevated hover:bg-indigoDeep/55 border border-indigoSoft/45 hover:border-gold/65 font-mono text-[11px] text-indigoSoft hover:text-goldLight transition-colors">
@@ -1037,7 +1109,7 @@
             <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
                 <div>
                     <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">Gerir Página Inicial</span>
-                    <h3 id="media-modal-title" class="font-display font-bold text-2xl uppercase tracking-wider text-txtPrimary">Imagens do Hero &amp; Categorias</h3>
+                    <h3 id="media-modal-title" class="font-display font-bold text-2xl uppercase tracking-wider text-txtPrimary">Logos, Hero &amp; Categorias</h3>
                 </div>
                 <button type="button" onclick="closeMediaModal()" aria-label="Fechar" class="w-8 h-8 rounded-lg bg-obsidian border border-white/10 text-txtMuted hover:text-white flex items-center justify-center">&times;</button>
             </div>
@@ -1047,11 +1119,46 @@
                     Escolhe os ficheiros da tua pasta <code class="font-mono text-goldLight">imagens/</code> (mantém os patches em <strong class="text-txtPrimary">PNG</strong> sem fundo; para o Hero, se pesar muitos MB, convém reduzir em JPG/WebP antes de publicar) ou indica o caminho relativo.
                 </p>
 
-                <!-- 1. Fundo do Hero -->
-                <div id="slot-box-hero" class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-2.5">
+                <!-- 1. Logo da Barra Superior (Canto Superior Esquerdo) -->
+                <div id="slot-box-navLogo" class="rounded-xl bg-obsidian/70 border border-gold/25 p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">1. Fundo do Hero</span>
-                        <button type="button" id="clear-hero-btn" onclick="clearSlotMedia('hero')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor padrão</button>
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">1. Logo da Barra Superior (Canto Superior Esquerdo)</span>
+                        <button type="button" id="clear-navLogo-btn" onclick="clearSlotMedia('navLogo')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Limpar</button>
+                    </div>
+                    <input type="file" id="file-navLogo" accept="image/*,.svg" onchange="handleSlotFile(event, 'navLogo')" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
+                    <input type="text" id="path-navLogo" oninput="handleSlotPath(this.value, 'navLogo')" placeholder="Ou caminho relativo: imagens/New_Logo.png" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                    <div id="preview-navLogo-wrap" class="hidden flex items-center gap-3 pt-1">
+                        <div class="w-11 h-11 rounded-lg bg-[#07090F] border border-gold/40 p-1 flex items-center justify-center shrink-0">
+                            <img id="preview-navLogo-img" alt="Logo da Barra Superior" class="max-w-full max-h-full object-contain">
+                        </div>
+                        <span id="preview-navLogo-info" class="font-mono text-[10px] text-txtMuted break-all"></span>
+                    </div>
+                </div>
+
+                <!-- 2. Logo do Manifesto ("Desenhar o Legado") -->
+                <div id="slot-box-manifestoLogo" class="rounded-xl bg-obsidian/70 border border-indigoSoft/30 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">2. Logo do Manifesto (&ldquo;Desenhar o Legado&rdquo;)</span>
+                        <button type="button" id="clear-manifestoLogo-btn" onclick="clearSlotMedia('manifestoLogo')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Limpar</button>
+                    </div>
+                    <input type="file" id="file-manifestoLogo" accept="image/*,.svg" onchange="handleSlotFile(event, 'manifestoLogo')" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
+                    <input type="text" id="path-manifestoLogo" oninput="handleSlotPath(this.value, 'manifestoLogo')" placeholder="Ou caminho relativo: imagens/New_Logo.png" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
+                    <div id="preview-manifestoLogo-wrap" class="hidden flex items-center gap-3 pt-1">
+                        <div class="w-12 h-12 rounded-lg bg-[#0D111E] border border-indigoSoft/35 p-1 flex items-center justify-center shrink-0">
+                            <img id="preview-manifestoLogo-img" alt="Logo do Manifesto" class="max-w-full max-h-full object-contain">
+                        </div>
+                        <span id="preview-manifestoLogo-info" class="font-mono text-[10px] text-txtMuted break-all"></span>
+                    </div>
+                </div>
+
+                <!-- 3. Fundo do Hero -->
+                <div id="slot-box-hero" class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">3. Fundo do Hero</span>
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="openHeroRepositionFromModal()" class="font-mono text-[10px] text-indigoSoft hover:text-goldLight underline underline-offset-2 transition-colors">Reposicionar no Hero (Arrastar)</button>
+                            <button type="button" id="clear-hero-btn" onclick="clearSlotMedia('hero')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Limpar</button>
+                        </div>
                     </div>
                     <input type="file" id="file-hero" accept="image/*" onchange="handleSlotFile(event, 'hero')" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
                     <input type="text" id="path-hero" oninput="handleSlotPath(this.value, 'hero')" placeholder="Ou caminho relativo: imagens/Fundo Hero.jpg" class="w-full px-3 py-2 rounded-lg bg-surface border border-white/15 text-xs font-mono text-txtPrimary placeholder:text-txtMuted focus:outline-none focus:border-gold">
@@ -1083,7 +1190,7 @@
                 <!-- 2. Cartão 1: Patches Designs -->
                 <div id="slot-box-designs" class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">2. Cartão — Patches Designs</span>
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">4. Cartão — Patches Designs</span>
                         <button type="button" id="clear-designs-btn" onclick="clearSlotMedia('designs')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor padrão</button>
                     </div>
                     <input type="file" id="file-designs" accept="image/*,.svg" onchange="handleSlotFile(event, 'designs')" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
@@ -1100,7 +1207,7 @@
                 <div id="slot-box-coinFront" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div class="rounded-xl bg-obsidian/70 border border-gold/25 p-3.5 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">3A. Coin — Anverso (Frente)</span>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">5A. Coin — Anverso (Frente)</span>
                             <button type="button" id="clear-coinFront-btn" onclick="clearSlotMedia('coinFront')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor</button>
                         </div>
                         <input type="file" id="file-coinFront" accept="image/*,.svg" onchange="handleSlotFile(event, 'coinFront')" class="w-full text-[11px] text-txtSecondary file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[10px] hover:file:bg-indigoGlow cursor-pointer">
@@ -1115,7 +1222,7 @@
 
                     <div class="rounded-xl bg-obsidian/70 border border-indigoSoft/30 p-3.5 space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <span class="font-mono text-[10px] uppercase tracking-wider text-indigoSoft">3B. Coin — Reverso (Verso)</span>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-indigoSoft">5B. Coin — Reverso (Verso)</span>
                             <button type="button" id="clear-coinBack-btn" onclick="clearSlotMedia('coinBack')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor</button>
                         </div>
                         <input type="file" id="file-coinBack" accept="image/*,.svg" onchange="handleSlotFile(event, 'coinBack')" class="w-full text-[11px] text-txtSecondary file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[10px] hover:file:bg-indigoGlow cursor-pointer">
@@ -1132,7 +1239,7 @@
                 <!-- 4. Cartão 3: Coleção de Patches -->
                 <div id="slot-box-colecao" class="rounded-xl bg-obsidian/70 border border-white/10 p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between">
-                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">4. Cartão — Coleção de Patches</span>
+                        <span class="font-mono text-[10px] uppercase tracking-wider text-goldLight">6. Cartão — Coleção de Patches</span>
                         <button type="button" id="clear-colecao-btn" onclick="clearSlotMedia('colecao')" class="hidden font-mono text-[10px] text-red-300 hover:text-red-200">Repor padrão</button>
                     </div>
                     <input type="file" id="file-colecao" accept="image/*,.svg" onchange="handleSlotFile(event, 'colecao')" class="w-full text-txtSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigoDeep file:text-goldLight file:font-mono file:text-[11px] hover:file:bg-indigoGlow cursor-pointer">
@@ -1335,8 +1442,15 @@
            em qualidade 100% original (sem compressão nem zoom forçado).
            ========================================================================= */
         const DEFAULT_HOME_MEDIA = {
+            navLogo: '',
+            manifestoLogo: '',
             hero: '',
             heroFit: 'native',
+            heroPosX: 100,
+            heroPosY: 50,
+            heroOffsetX: 0,
+            heroOffsetY: 0,
+            heroZoom: 100,
             designs: '',
             coinFront: '',
             coinBack: '',
@@ -1352,7 +1466,7 @@
         ];
 
         const HOME_MEDIA_STORAGE_KEY = 'samdom_home_media_v2';
-        const MEDIA_SLOTS = ['hero', 'designs', 'coinFront', 'coinBack', 'colecao'];
+        const MEDIA_SLOTS = ['navLogo', 'manifestoLogo', 'hero', 'designs', 'coinFront', 'coinBack', 'colecao'];
         const IDB_NAME = 'SamDomDesignerDB';
         const IDB_STORE = 'catalogs';
         const IDB_HOME_KEY = 'home_media_v2';
@@ -1363,6 +1477,11 @@
         let manageMode = false;
         let isProcessingHomeImage = false;
         let confirmCallback = null;
+
+        // Estado do modo de reposicionamento do Hero (estilo Cover do Facebook)
+        let heroRepositionMode = false;
+        let heroRepositionDraft = null;
+        let heroDragState = null;
 
         // Estado das Opiniões dos Visitantes
         let approvedReviews = [];
@@ -2022,7 +2141,7 @@
    SAM DOM DESIGNER — DADOS GUARDADOS DA PÁGINA INICIAL (dados-home.js)
    -------------------------------------------------------------------------
    Guarda este ficheiro na pasta principal do site (ao lado de index.html).
-   Fixa o Fundo do Hero, as imagens das 3 categorias e o URL das Opiniões.
+   Fixa os Logos (barra superior e manifesto), o Fundo e enquadramento do Hero, as imagens das 3 categorias e o URL das Opiniões.
    ========================================================================= */
 
 window.SAMDOM_HOME_DATA = ${JSON.stringify(payload, null, 4)};
@@ -2057,18 +2176,71 @@ window.SAMDOM_HOME_DATA = ${JSON.stringify(payload, null, 4)};
             }
         }
 
+        function clampNumber(val, min, max) {
+            const n = Number(val);
+            if (!Number.isFinite(n)) return min;
+            return Math.max(min, Math.min(max, n));
+        }
+
+        function applyHeroPositionStyles(sourceObj) {
+            const src = sourceObj || (heroRepositionMode && heroRepositionDraft ? heroRepositionDraft : homeMedia);
+            const customImg = document.getElementById('hero-custom-img');
+            if (!customImg) return;
+
+            const useCover = src.heroFit === 'cover';
+            customImg.className = (useCover ? 'hero-img-cover' : 'hero-img-native') + ' pointer-events-none';
+
+            if (useCover) {
+                const px = clampNumber(src.heroPosX ?? 100, 0, 100);
+                const py = clampNumber(src.heroPosY ?? 50, 0, 100);
+                const zoom = clampNumber(src.heroZoom ?? 100, 100, 180);
+                customImg.style.objectPosition = `${px}% ${py}%`;
+                customImg.style.transformOrigin = `${px}% ${py}%`;
+                customImg.style.transform = zoom !== 100 ? `scale(${(zoom / 100).toFixed(3)})` : '';
+            } else {
+                const ox = clampNumber(src.heroOffsetX ?? 0, -60, 60);
+                const oy = clampNumber(src.heroOffsetY ?? 0, -60, 60);
+                const zoom = clampNumber(src.heroZoom ?? 100, 60, 180);
+                customImg.style.objectPosition = '';
+                customImg.style.transformOrigin = 'center center';
+                customImg.style.transform = (ox !== 0 || oy !== 0 || zoom !== 100)
+                    ? `translate(${ox}%, ${oy}%) scale(${(zoom / 100).toFixed(3)})`
+                    : '';
+            }
+        }
+
         function renderHomeMedia() {
+            const navLogoEl = document.getElementById('brand-slot-nav');
+            if (navLogoEl) {
+                navLogoEl.innerHTML = homeMedia.navLogo
+                    ? `<img src="${escapeHtml(homeMedia.navLogo)}" alt="SAM DOM DESIGNER" class="w-full h-full object-contain" onerror="handlePillarImgError(this)">`
+                    : '';
+            }
+
+            const manifestoLogoEl = document.getElementById('brand-slot-manifesto');
+            if (manifestoLogoEl) {
+                manifestoLogoEl.innerHTML = homeMedia.manifestoLogo
+                    ? `<img src="${escapeHtml(homeMedia.manifestoLogo)}" alt="SAM DOM DESIGNER" class="w-full h-full object-contain" onerror="handlePillarImgError(this)">`
+                    : '';
+            }
+
             const customLayer = document.getElementById('hero-custom-layer');
             const customImg = document.getElementById('hero-custom-img');
             if (homeMedia.hero) {
                 if (customImg) {
-                    const useCover = homeMedia.heroFit === 'cover';
-                    customImg.className = (useCover ? 'hero-img-cover' : 'hero-img-native') + ' pointer-events-none';
-                    customImg.src = homeMedia.hero;
+                    applyHeroPositionStyles(heroRepositionMode && heroRepositionDraft ? heroRepositionDraft : homeMedia);
+                    if (customImg.getAttribute('src') !== homeMedia.hero) {
+                        customImg.src = homeMedia.hero;
+                    }
                 }
                 if (customLayer) customLayer.classList.remove('hidden');
             } else {
-                if (customImg) customImg.removeAttribute('src');
+                if (customImg) {
+                    customImg.removeAttribute('src');
+                    customImg.style.objectPosition = '';
+                    customImg.style.transformOrigin = '';
+                    customImg.style.transform = '';
+                }
                 if (customLayer) customLayer.classList.add('hidden');
             }
 
@@ -2122,9 +2294,239 @@ window.SAMDOM_HOME_DATA = ${JSON.stringify(payload, null, 4)};
             if (bar) bar.classList.toggle('hidden', !manageMode);
             if (heroCtrl) heroCtrl.classList.toggle('hidden', !manageMode);
 
+            if (!manageMode && heroRepositionMode) {
+                cancelHeroRepositionMode(true);
+            }
+
             document.querySelectorAll('.manage-card-actions').forEach(el => {
                 el.classList.toggle('hidden', !manageMode);
             });
+        }
+
+        /* ==================== REPOSICIONAMENTO INTERATIVO DO HERO (ESTILO COVER FACEBOOK) ==================== */
+        function syncHeroRepositionControlsUI() {
+            if (!heroRepositionDraft) return;
+            const useCover = heroRepositionDraft.heroFit === 'cover';
+            const btnNative = document.getElementById('repo-fit-native');
+            const btnCover = document.getElementById('repo-fit-cover');
+            const zoomInput = document.getElementById('hero-reposition-zoom');
+            const zoomVal = document.getElementById('hero-reposition-zoom-val');
+            const coordsEl = document.getElementById('hero-reposition-coords');
+
+            if (btnNative) {
+                btnNative.className = !useCover
+                    ? 'px-2.5 py-1 rounded-md bg-indigoDeep text-goldLight transition-colors'
+                    : 'px-2.5 py-1 rounded-md text-txtSecondary hover:text-white transition-colors';
+            }
+            if (btnCover) {
+                btnCover.className = useCover
+                    ? 'px-2.5 py-1 rounded-md bg-indigoDeep text-goldLight transition-colors'
+                    : 'px-2.5 py-1 rounded-md text-txtSecondary hover:text-white transition-colors';
+            }
+            if (zoomInput) {
+                zoomInput.min = useCover ? '100' : '60';
+                zoomInput.max = '180';
+                const clampedZoom = clampNumber(heroRepositionDraft.heroZoom ?? 100, useCover ? 100 : 60, 180);
+                heroRepositionDraft.heroZoom = clampedZoom;
+                zoomInput.value = String(Math.round(clampedZoom));
+            }
+            if (zoomVal) {
+                zoomVal.textContent = `${Math.round(heroRepositionDraft.heroZoom ?? 100)}%`;
+            }
+            if (coordsEl) {
+                if (useCover) {
+                    coordsEl.textContent = `X: ${Math.round(heroRepositionDraft.heroPosX ?? 100)}% · Y: ${Math.round(heroRepositionDraft.heroPosY ?? 50)}%`;
+                } else {
+                    const ox = Math.round(heroRepositionDraft.heroOffsetX ?? 0);
+                    const oy = Math.round(heroRepositionDraft.heroOffsetY ?? 0);
+                    coordsEl.textContent = `X: ${ox > 0 ? '+' : ''}${ox}% · Y: ${oy > 0 ? '+' : ''}${oy}%`;
+                }
+            }
+        }
+
+        function startHeroRepositionMode() {
+            if (!isEditModeAllowed()) return;
+            if (!homeMedia.hero) {
+                showToastMessage('Carrega primeiro uma imagem de fundo do Hero antes de reposicionar.');
+                openMediaModal('hero');
+                return;
+            }
+            if (!manageMode) {
+                toggleManageMode();
+            }
+
+            heroRepositionMode = true;
+            heroRepositionDraft = {
+                heroFit: homeMedia.heroFit === 'cover' ? 'cover' : 'native',
+                heroPosX: Number.isFinite(Number(homeMedia.heroPosX)) ? Number(homeMedia.heroPosX) : 100,
+                heroPosY: Number.isFinite(Number(homeMedia.heroPosY)) ? Number(homeMedia.heroPosY) : 50,
+                heroOffsetX: Number.isFinite(Number(homeMedia.heroOffsetX)) ? Number(homeMedia.heroOffsetX) : 0,
+                heroOffsetY: Number.isFinite(Number(homeMedia.heroOffsetY)) ? Number(homeMedia.heroOffsetY) : 0,
+                heroZoom: Number.isFinite(Number(homeMedia.heroZoom)) ? Number(homeMedia.heroZoom) : 100
+            };
+
+            const heroEl = document.getElementById('hero');
+            const manageCtrls = document.getElementById('hero-manage-controls');
+            const repoTip = document.getElementById('hero-reposition-tip');
+            const repoBar = document.getElementById('hero-reposition-bar');
+
+            if (heroEl) heroEl.classList.add('is-repositioning');
+            if (manageCtrls) manageCtrls.classList.add('hidden');
+            if (repoTip) repoTip.classList.remove('hidden');
+            if (repoBar) repoBar.classList.remove('hidden');
+
+            syncHeroRepositionControlsUI();
+            applyHeroPositionStyles(heroRepositionDraft);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openHeroRepositionFromModal() {
+            const pathVal = (document.getElementById('path-hero')?.value || '').trim();
+            const modalHero = pathVal || pendingMedia.hero || '';
+            const fitChecked = document.querySelector('input[name="hero-fit"]:checked');
+            const modalFit = fitChecked ? fitChecked.value : (homeMedia.heroFit || 'native');
+
+            if (!modalHero) {
+                showToastMessage('Carrega primeiro uma imagem para o Fundo do Hero.');
+                return;
+            }
+            homeMedia.hero = modalHero;
+            homeMedia.heroFit = modalFit;
+            renderHomeMedia();
+            closeMediaModal();
+            startHeroRepositionMode();
+        }
+
+        function setHeroRepositionFit(fit) {
+            if (!heroRepositionMode || !heroRepositionDraft) return;
+            heroRepositionDraft.heroFit = fit === 'cover' ? 'cover' : 'native';
+            if (heroRepositionDraft.heroFit === 'cover' && heroRepositionDraft.heroZoom < 100) {
+                heroRepositionDraft.heroZoom = 100;
+            }
+            syncHeroRepositionControlsUI();
+            applyHeroPositionStyles(heroRepositionDraft);
+        }
+
+        function setHeroRepositionZoom(val) {
+            if (!heroRepositionMode || !heroRepositionDraft) return;
+            const minZoom = heroRepositionDraft.heroFit === 'cover' ? 100 : 60;
+            heroRepositionDraft.heroZoom = clampNumber(val, minZoom, 180);
+            syncHeroRepositionControlsUI();
+            applyHeroPositionStyles(heroRepositionDraft);
+        }
+
+        function resetHeroRepositionDraft() {
+            if (!heroRepositionMode || !heroRepositionDraft) return;
+            heroRepositionDraft.heroPosX = 100;
+            heroRepositionDraft.heroPosY = 50;
+            heroRepositionDraft.heroOffsetX = 0;
+            heroRepositionDraft.heroOffsetY = 0;
+            heroRepositionDraft.heroZoom = 100;
+            syncHeroRepositionControlsUI();
+            applyHeroPositionStyles(heroRepositionDraft);
+        }
+
+        function exitHeroRepositionUI() {
+            heroRepositionMode = false;
+            heroDragState = null;
+            const heroEl = document.getElementById('hero');
+            const manageCtrls = document.getElementById('hero-manage-controls');
+            const repoTip = document.getElementById('hero-reposition-tip');
+            const repoBar = document.getElementById('hero-reposition-bar');
+
+            if (heroEl) heroEl.classList.remove('is-repositioning', 'is-dragging');
+            if (repoTip) repoTip.classList.add('hidden');
+            if (repoBar) repoBar.classList.add('hidden');
+            if (manageCtrls && manageMode) manageCtrls.classList.remove('hidden');
+        }
+
+        function cancelHeroRepositionMode(silent = false) {
+            heroRepositionDraft = null;
+            exitHeroRepositionUI();
+            applyHeroPositionStyles(homeMedia);
+            if (!silent) showToastMessage('Reposicionamento cancelado.');
+        }
+
+        function saveHeroRepositionMode() {
+            if (!heroRepositionDraft) return;
+            homeMedia.heroFit = heroRepositionDraft.heroFit;
+            homeMedia.heroPosX = Number(heroRepositionDraft.heroPosX.toFixed(1));
+            homeMedia.heroPosY = Number(heroRepositionDraft.heroPosY.toFixed(1));
+            homeMedia.heroOffsetX = Number(heroRepositionDraft.heroOffsetX.toFixed(1));
+            homeMedia.heroOffsetY = Number(heroRepositionDraft.heroOffsetY.toFixed(1));
+            homeMedia.heroZoom = Math.round(heroRepositionDraft.heroZoom);
+            heroRepositionDraft = null;
+
+            saveHomeMedia();
+            exitHeroRepositionUI();
+            applyHeroPositionStyles(homeMedia);
+            showToastMessage('Posição do Hero guardada! Exporta "dados-home.js" para publicar online.');
+        }
+
+        function setupHeroRepositionDrag() {
+            const heroEl = document.getElementById('hero');
+            if (!heroEl) return;
+
+            heroEl.addEventListener('pointerdown', (e) => {
+                if (!heroRepositionMode || !heroRepositionDraft) return;
+                if (e.target.closest('#hero-reposition-bar') || e.target.closest('button') || e.target.closest('input')) return;
+                e.preventDefault();
+                try { heroEl.setPointerCapture(e.pointerId); } catch (err) {}
+                heroEl.classList.add('is-dragging');
+                heroDragState = {
+                    pointerId: e.pointerId,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    posX: heroRepositionDraft.heroPosX,
+                    posY: heroRepositionDraft.heroPosY,
+                    offsetX: heroRepositionDraft.heroOffsetX,
+                    offsetY: heroRepositionDraft.heroOffsetY
+                };
+            });
+
+            heroEl.addEventListener('pointermove', (e) => {
+                if (!heroRepositionMode || !heroDragState || !heroRepositionDraft) return;
+                if (e.pointerId !== heroDragState.pointerId) return;
+                const dx = e.clientX - heroDragState.startX;
+                const dy = e.clientY - heroDragState.startY;
+                const rect = heroEl.getBoundingClientRect();
+                const cw = Math.max(1, rect.width);
+                const ch = Math.max(1, rect.height);
+
+                if (heroRepositionDraft.heroFit === 'cover') {
+                    const imgEl = document.getElementById('hero-custom-img');
+                    const nw = (imgEl && imgEl.naturalWidth) || cw;
+                    const nh = (imgEl && imgEl.naturalHeight) || ch;
+                    const baseScale = Math.max(cw / nw, ch / nh);
+                    const z = clampNumber(heroRepositionDraft.heroZoom ?? 100, 100, 180) / 100;
+                    const rangeX = nw * baseScale * z - cw;
+                    const rangeY = nh * baseScale * z - ch;
+
+                    if (rangeX > 1) {
+                        heroRepositionDraft.heroPosX = clampNumber(heroDragState.posX - (dx / rangeX) * 100, 0, 100);
+                    }
+                    if (rangeY > 1) {
+                        heroRepositionDraft.heroPosY = clampNumber(heroDragState.posY - (dy / rangeY) * 100, 0, 100);
+                    }
+                } else {
+                    heroRepositionDraft.heroOffsetX = clampNumber(heroDragState.offsetX + (dx / cw) * 100, -60, 60);
+                    heroRepositionDraft.heroOffsetY = clampNumber(heroDragState.offsetY + (dy / ch) * 100, -60, 60);
+                }
+
+                syncHeroRepositionControlsUI();
+                applyHeroPositionStyles(heroRepositionDraft);
+            });
+
+            const finishDrag = (e) => {
+                if (!heroDragState) return;
+                if (e && e.pointerId !== undefined && e.pointerId !== heroDragState.pointerId) return;
+                try { heroEl.releasePointerCapture(heroDragState.pointerId); } catch (err) {}
+                heroDragState = null;
+                heroEl.classList.remove('is-dragging');
+            };
+
+            heroEl.addEventListener('pointerup', finishDrag);
+            heroEl.addEventListener('pointercancel', finishDrag);
         }
 
         /* Lê a imagem sem perda para o Hero e com alta definição para os cartões */
@@ -2412,7 +2814,7 @@ window.SAMDOM_HOME_DATA = ${JSON.stringify(payload, null, 4)};
         function askResetDefaultMedia() {
             openConfirmModal(
                 'Limpar Imagens da Página Inicial',
-                'Queres limpar as imagens personalizadas do Hero e dos 3 cartões de categoria? As alterações guardadas localmente serão removidas.',
+                'Queres limpar as imagens personalizadas dos Logos, do Hero (e a sua posição) e dos 3 cartões de categoria? As alterações guardadas localmente serão removidas.',
                 () => {
                     localStorage.removeItem(HOME_MEDIA_STORAGE_KEY);
                     localStorage.removeItem(HOME_MEDIA_STORAGE_KEY + '_ts');
@@ -2592,6 +2994,7 @@ window.SAMDOM_HOME_DATA = ${JSON.stringify(payload, null, 4)};
                 else if (reviewsConfigModalEl && !reviewsConfigModalEl.classList.contains('hidden')) closeReviewsConfigModal();
                 else if (reviewModalEl && !reviewModalEl.classList.contains('hidden')) closeReviewModal();
                 else if (mediaModalEl && !mediaModalEl.classList.contains('hidden')) closeMediaModal();
+                else if (heroRepositionMode) cancelHeroRepositionMode();
             }
         });
 
@@ -2672,6 +3075,7 @@ window.SAMDOM_HOME_DATA = ${JSON.stringify(payload, null, 4)};
         /* ==================== INICIALIZAÇÃO ==================== */
         function initHomePage() {
             initBrandLogos();
+            setupHeroRepositionDrag();
             loadHomeMedia();
             renderHomeMedia();
             autoDetectLocalHeroImage();
