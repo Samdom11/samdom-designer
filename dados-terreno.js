@@ -6,7 +6,7 @@
    ========================================================================= */
 
 window.SAMDOM_TERRENO_DATA = {
-    "updatedAt": "2026-12-10T19:46:17.999Z",
+    "updatedAt": "2026-12-31T13:43:55.250Z",
     "photos": [
         {
             "id": "nt-01",
@@ -20,13 +20,13 @@ window.SAMDOM_TERRENO_DATA = {
             "patchUrl": ""
         },
         {
-            "id": "nt-02",
+            "id": "nt-08",
             "title": "",
             "area": "Exercícios & Missões",
-            "year": "",
+            "year": 2025,
             "orientation": "landscape",
-            "artKey": "scene-cockpit-flight",
-            "image": "imagens/No Terreno/Space Ex.jpg",
+            "artKey": "scene-civil-festival",
+            "image": "imagens/No Terreno/eAP26.png",
             "patchLabel": "",
             "patchUrl": ""
         },
@@ -41,13 +41,12 @@ window.SAMDOM_TERRENO_DATA = {
             "patchUrl": ""
         },
         {
-            "id": "nt-08",
+            "id": "nt-1798658544643",
             "title": "",
             "area": "Exercícios & Missões",
-            "year": 2025,
+            "year": "",
             "orientation": "landscape",
-            "artKey": "scene-civil-festival",
-            "image": "imagens/No Terreno/eAP26.png",
+            "image": "imagens/No Terreno/Space Ex.png",
             "patchLabel": "",
             "patchUrl": ""
         },
@@ -70,6 +69,17 @@ window.SAMDOM_TERRENO_DATA = {
             "orientation": "landscape",
             "artKey": "scene-falcon-leap",
             "image": "imagens/No Terreno/GAS BA5.jpg",
+            "patchLabel": "",
+            "patchUrl": ""
+        },
+        {
+            "id": "nt-02",
+            "title": "",
+            "area": "Exercícios & Missões",
+            "year": "",
+            "orientation": "landscape",
+            "artKey": "scene-cockpit-flight",
+            "image": "imagens/No Terreno/Space Ex.jpg",
             "patchLabel": "",
             "patchUrl": ""
         },
